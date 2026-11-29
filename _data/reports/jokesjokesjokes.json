@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-11-28T09:20:01.957Z",
+ "generated_at": "2026-11-29T10:55:00.754Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-11-28",
- "complete_through": "2026-11-26",
+ "through": "2026-11-29",
+ "complete_through": "2026-11-27",
  "totals": {
-  "clicks": 1447,
-  "redirect": 1300,
-  "click": 147,
-  "clicks_30d": 979,
-  "redirect_30d": 916,
-  "click_30d": 63,
-  "views": 216,
-  "views_30d": 96,
-  "sessions": 208,
-  "sessions_30d": 93,
+  "clicks": 1494,
+  "redirect": 1346,
+  "click": 148,
+  "clicks_30d": 999,
+  "redirect_30d": 935,
+  "click_30d": 64,
+  "views": 217,
+  "views_30d": 97,
+  "sessions": 209,
+  "sessions_30d": 94,
   "broken_links": 0,
   "untagged": 0
  },
@@ -772,14 +772,22 @@
    "redirect": 10,
    "click": 0,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-11-28",
-   "redirect": 0,
+   "redirect": 31,
    "click": 0,
    "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-11-29",
+   "redirect": 15,
+   "click": 1,
+   "views": 1,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -788,14 +796,14 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1253,
+   "clicks": 1299,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 71,
+   "clicks": 72,
    "views": 58,
    "sessions": 57
   },
@@ -810,8 +818,8 @@
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 25,
-   "views": 57,
-   "sessions": 57
+   "views": 58,
+   "sessions": 58
   },
   {
    "source": "guidle",
@@ -903,13 +911,17 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 785,
+   "clicks": 831,
    "first": "2026-10-13",
-   "last": "2026-11-27",
+   "last": "2026-11-29",
    "content": [
     {
      "content": "52679097035400",
-     "clicks": 629
+     "clicks": 634
+    },
+    {
+     "content": "52686062235600",
+     "clicks": 38
     },
     {
      "content": "52683271279600",
@@ -920,12 +932,8 @@
      "clicks": 28
     },
     {
-     "content": "52686062235600",
-     "clicks": 9
-    },
-    {
      "content": "52691430067000",
-     "clicks": 5
+     "clicks": 10
     }
    ]
   },

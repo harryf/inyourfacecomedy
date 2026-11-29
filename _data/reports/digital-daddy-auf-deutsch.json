@@ -3,11 +3,11 @@
  "title": "Digital Daddy (auf Deutsch)",
  "ticket_url": "https://eventfrog.ch/de/p/comedy/comedy-kabarett/digital-daddy-auf-deutsch-zuerich-7521622525819769980.html",
  "event_type": "one-off",
- "generated_at": "2026-11-28T09:20:01.957Z",
+ "generated_at": "2026-11-29T10:55:00.754Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-11-28",
- "complete_through": "2026-11-26",
+ "through": "2026-11-29",
+ "complete_through": "2026-11-27",
  "totals": {
   "clicks": 0,
   "redirect": 0,
@@ -16,9 +16,9 @@
   "redirect_30d": 0,
   "click_30d": 0,
   "views": 7,
-  "views_30d": 7,
+  "views_30d": 6,
   "sessions": 8,
-  "sessions_30d": 8,
+  "sessions_30d": 7,
   "broken_links": 0,
   "untagged": 0
  },
@@ -772,11 +772,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-11-28",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-11-29",
    "redirect": 0,
    "click": 0,
    "views": 0,
