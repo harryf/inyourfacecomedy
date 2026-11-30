@@ -5,7 +5,7 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-11-29T10:52:30+00:00'
+generated_at: '2026-11-30T08:00:02+00:00'
 event_count: 57
 events:
 - show: jokesjokesjokes
@@ -249,9 +249,9 @@ events:
   name: The NERDY COMEDY Show
   title: The NERDY COMEDY Show - English Standup Comedy in ZURICH
   url: "/nerdycomedyshow/"
-  date: '2026-12-26'
-  start: '2026-12-26T20:00:00+01:00'
-  end: '2026-12-26T22:00:00+01:00'
+  date: '2026-12-27'
+  start: '2026-12-27T20:00:00+01:00'
+  end: '2026-12-27T22:00:00+01:00'
   venue: robins
   venue_name: ROBIN's
   location: ROBIN's Coffee
