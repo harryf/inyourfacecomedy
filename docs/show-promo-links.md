@@ -199,10 +199,11 @@ The order screen gives every act and every host spot its minutes, shows clock ti
 | `shape` | `shape=brew` | How the time is shared out: `brew`, `even`, `bill`, `double`. Absent: the show's `lineup_shape`, else `even`. |
 | `start`, `end` | `start=1950&end=2200` | When the host walks on and when the show ends, HHMM. Defaults: the post's `lineup_start` (else the next date's Eventfrog start, which is often the doors) and the next date's Eventfrog end. |
 | `brk`, `gap` | `brk=15&gap=1` | Break minutes; changeover minutes counted once after every act. |
-| `mins` | `mins=@1:13,@2:12,woocash:7,guest:Bob Smith:5` | `key:minutes`, split at the last colon. `@1` and `@2` are the host spots that open half 1 and half 2. Every act and spot is listed, so a reader needs no solver. |
-| `pin` | `pin=@1,woocash` | Times set by hand. The solver never changes them. |
+| minutes on a name | `first=woocash:7,guest:Bob Smith:5` | In `first`, `second` and `lineup` each name may carry its minutes: the number after the last colon. Optional per name; the tool writes it for every act, so a reader needs no solver. A name is written once. Promo and ticket links never carry minutes. |
+| `open` | `open=13,12` | Minutes of the spot that opens half 1 and half 2: the host, or on a double bill the other headliner. Either side may be blank (`open=,12`). |
+| `pin` | `pin=@1,woocash` | Times set by hand. The solver never changes them. `@1` and `@2` name the two opening spots. |
 | `want1`, `want2` | `want2=joana` | Acts who asked for the first or second half. |
-| `times` | `times=0` | Set times hidden: no `mins`, the old text. |
+| `times` | `times=0` | Set times hidden: no minutes on the names, no `open`, the old text. |
 
 **Per show, on the post:** `lineup_shape: brew` (the usual shape, shown first on the shape step) and `lineup_start: "19:50"` (the real stage start). Both reach the tool through `_includes/iyf-catalogs.liquid` (`shape`, `stage`, plus `start` and `end` of the next calendar date).
 

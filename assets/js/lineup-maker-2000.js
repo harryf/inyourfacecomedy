@@ -71,7 +71,7 @@
   // The person always wins: a time set by hand (a pin) is never changed here.
   // docs/show-promo-links.md, "Set times", has the rules in words.
   // =========================================================================
-  var HOST_KEYS = ['@1', '@2'];   // the host spot that opens half 1 / half 2, as keys in mins= and pin=
+  var HOST_KEYS = ['@1', '@2'];   // the host spot that opens half 1 / half 2, as keys in pin= (their minutes ride in open=)
 
   // host: [min, max] minutes for the spot that opens each half; the solver flexes inside it.
   function shapeDef(name) {
@@ -342,20 +342,41 @@
     if (e == null || e === s) e = (s + 120) % 1440;
     return { start: s, end: e, brk: 15, gap: 1 };
   }
-  // mins=@1:12,woocash:7,guest:Bob Smith:5 as {key: minutes}; the key ends at the LAST colon.
-  function parseMins(str) {
-    var out = {};
+  // A name in a bill list may carry its minutes: woocash:7, guest:Bob Smith:5. The minutes are
+  // what follows the LAST colon, when that is a number (so a guest called "007" stays a name).
+  function splitTimed(token) {
+    var t = String(token || '').trim(), m = /^(.+):(\d+(?:\.\d+)?)$/.exec(t);
+    if (!m || /^guest$/i.test(m[1].trim())) return { key: t, min: null };
+    var v = parseFloat(m[2]);
+    return { key: m[1].trim(), min: v <= 180 ? v : null };
+  }
+  // first=woocash:7,joana,guest:Bob Smith:5 as { keys: [names in order], mins: {name: minutes} }.
+  function parseTimed(str) {
+    var out = { keys: [], mins: {} };
     String(str || '').split(',').forEach(function (part) {
-      var i = part.lastIndexOf(':');
-      if (i < 1) return;
-      var key = part.slice(0, i).trim(), v = parseFloat(part.slice(i + 1));
-      if (key && isFinite(v) && v >= 0 && v <= 180) out[key] = v;
+      var t = splitTimed(part);
+      if (!t.key) return;
+      out.keys.push(t.key);
+      if (t.min != null) out.mins[t.key] = t.min;
     });
     return out;
   }
-  function buildMins(keys, mins) {
-    return keys.filter(function (k) { return mins[k] != null; })
-      .map(function (k) { return (k.charAt(0) === '@' ? k : encodeURIComponent(k)) + ':' + mins[k]; }).join(',');
+  function buildTimed(keys, mins) {
+    return keys.map(function (k) { return encodeURIComponent(k) + (mins && mins[k] != null ? ':' + mins[k] : ''); }).join(',');
+  }
+  // open=13,12: the minutes of the spot that opens half 1 and half 2 (the host, or the
+  // other headliner on a double bill). Either side may be blank.
+  function parseOpen(str) {
+    var out = {};
+    String(str || '').split(',').slice(0, 2).forEach(function (part, i) {
+      var v = /^\s*\d+(\.\d+)?\s*$/.test(part) ? parseFloat(part) : NaN;
+      if (isFinite(v) && v <= 180) out[HOST_KEYS[i]] = v;
+    });
+    return out;
+  }
+  function buildOpen(mins) {
+    var a = mins && mins['@1'] != null ? String(mins['@1']) : '', b = mins && mins['@2'] != null ? String(mins['@2']) : '';
+    return b ? a + ',' + b : a;
   }
 
   // The running order as plain text for WhatsApp.
@@ -420,7 +441,7 @@
       lineupUtm: lineupUtm, ticketQuery: ticketQuery, toonPixels: toonPixels,
       shapeDef: shapeDef, shapeNames: shapeNames, priNum: priNum, setLadder: setLadder, fitTimes: fitTimes,
       arrange: arrange, placeAct: placeAct, parseHHMM: parseHHMM, fmtClock: fmtClock, clockOf: clockOf,
-      defaultWindow: defaultWindow, parseMins: parseMins, buildMins: buildMins, orderText: orderText
+      defaultWindow: defaultWindow, splitTimed: splitTimed, parseTimed: parseTimed, buildTimed: buildTimed, parseOpen: parseOpen, buildOpen: buildOpen, orderText: orderText
     };
     return;
   }
@@ -552,14 +573,21 @@
     var v = parseFloat(raw);
     return (isFinite(v) && v >= lo && v <= hi) ? v : null;
   }
+  // The bill lists carry the minutes on each name (first=woocash:7,...); split them here so
+  // everything downstream sees plain names plus one minutes map.
+  var billIn = { lineup: parseTimed(params.get('lineup')), first: parseTimed(params.get('first')), second: parseTimed(params.get('second')) };
+  var minsIn = parseOpen(params.get('open'));
+  ['lineup', 'first', 'second'].forEach(function (n) {
+    Object.keys(billIn[n].mins).forEach(function (k) { minsIn[k] = billIn[n].mins[k]; });
+  });
   var state = {
     show: (params.get('show') || '').trim(),
     type: (params.get('type') || '').trim().toLowerCase(),
     host: listParam('host'),
     headliner: listParam('headliner'),
-    lineup: listParam('lineup'),
-    first: listParam('first'),
-    second: listParam('second'),
+    lineup: billIn.lineup.keys,
+    first: billIn.first.keys,
+    second: billIn.second.keys,
     stage: (params.get('stage') || '').trim().toLowerCase(),
     // set times (all optional; docs/show-promo-links.md, "Set times")
     shape: (params.get('shape') || '').trim().toLowerCase(),
@@ -568,7 +596,7 @@
     end: parseHHMM(params.get('end')),
     brk: numParam('brk', 0, 60),
     gap: numParam('gap', 0, 10),
-    mins: parseMins(params.get('mins')),
+    mins: minsIn,
     pin: listParam('pin'),
     want1: listParam('want1'),
     want2: listParam('want2')
@@ -600,13 +628,15 @@
 
   // --- URL builders ----------------------------------------------------------
   function origin() { return (root || weekRoot || adRoot).getAttribute('data-origin') || window.location.origin; }
-  function billParts(st) {
-    var parts = [];
+  // timed: an editing link, where each name carries its minutes. Promo links never do.
+  function billParts(st, timed) {
+    var parts = [], mins = (timed && st.times !== false && st.mins) || null;
+    function names(list) { return buildTimed(list, mins); }
     if (st.type === 'split') {
-      if (st.first.length) parts.push('first=' + st.first.map(enc).join(','));
-      if (st.second.length) parts.push('second=' + st.second.map(enc).join(','));
+      if (st.first.length) parts.push('first=' + names(st.first));
+      if (st.second.length) parts.push('second=' + names(st.second));
     } else if (st.lineup.length) {
-      parts.push('lineup=' + st.lineup.map(enc).join(','));
+      parts.push('lineup=' + names(st.lineup));
     }
     return parts;
   }
@@ -616,7 +646,7 @@
     if (st.type) parts.push('type=' + enc(st.type));
     if (st.host.length) parts.push('host=' + st.host.map(enc).join(','));
     if (st.headliner.length) parts.push('headliner=' + st.headliner.map(enc).join(','));
-    parts = parts.concat(billParts(st), timeParts(st));
+    parts = parts.concat(billParts(st, true), timeParts(st));
     if (stage) parts.push('stage=' + enc(stage));
     return parts.join('&');
   }
@@ -632,11 +662,8 @@
     if (st.end != null) parts.push('end=' + fmtClock(st.end).replace(':', ''));
     if (st.brk != null) parts.push('brk=' + st.brk);
     if (st.gap != null) parts.push('gap=' + st.gap);
-    if (st.mins) {
-      var bill = st.type === 'split' ? (st.first || []).concat(st.second || []) : (st.lineup || []);
-      var m = buildMins(HOST_KEYS.concat(bill), st.mins);
-      if (m) parts.push('mins=' + m);
-    }
+    var open = buildOpen(st.mins);
+    if (open) parts.push('open=' + open);
     if (st.pin && st.pin.length) parts.push('pin=' + keyList(st.pin));
     return parts;
   }

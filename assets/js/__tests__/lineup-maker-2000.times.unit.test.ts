@@ -13,8 +13,11 @@ const lm = require("../lineup-maker-2000.js") as {
   parseHHMM: (s: string) => number | null;
   fmtClock: (m: number) => string;
   defaultWindow: (stage: string | undefined, s: string, e: string) => { start: number; end: number; brk: number; gap: number };
-  parseMins: (s: string) => Record<string, number>;
-  buildMins: (keys: string[], mins: Record<string, number>) => string;
+  splitTimed: (s: string) => { key: string; min: number | null };
+  parseTimed: (s: string | null) => { keys: string[]; mins: Record<string, number> };
+  buildTimed: (keys: string[], mins: Record<string, number> | null) => string;
+  parseOpen: (s: string | null) => Record<string, number>;
+  buildOpen: (mins: Record<string, number> | null) => string;
   priNum: (p: unknown) => number;
   shapeNames: () => string[];
   shapeDef: (n: string) => { host: number[][] } | null;
@@ -244,14 +247,30 @@ describe("URL helpers", () => {
     expect(lm.defaultWindow("", "2026-12-03T19:30:00+01:00", "")).toEqual({ start: 1170, end: 1290, brk: 15, gap: 1 });
     expect(lm.defaultWindow(undefined, "", "")).toEqual({ start: 1200, end: 1320, brk: 15, gap: 1 });
   });
-  test("mins round-trips, guests and host keys included", () => {
-    const mins = { "@1": 12, "@2": 10, woocash: 7, "guest:Bob Smith": 5 };
-    const s = lm.buildMins(["@1", "@2", "woocash", "guest:Bob Smith", "missing"], mins);
-    expect(s).toBe("@1:12,@2:10,woocash:7,guest%3ABob%20Smith:5");
-    expect(lm.parseMins(new URLSearchParams("mins=" + s).get("mins")!)).toEqual(mins);
+  test("a bill list round-trips with the minutes on each name, guests included", () => {
+    const mins = { "@1": 12, woocash: 7, "guest:Bob Smith": 5, "j.doe": 7.5 };
+    const keys = ["woocash", "guest:Bob Smith", "plain", "j.doe"];
+    const s = lm.buildTimed(keys, mins);
+    expect(s).toBe("woocash:7,guest%3ABob%20Smith:5,plain,j.doe:7.5");
+    expect(lm.parseTimed(new URLSearchParams("first=" + s).get("first"))).toEqual({ keys, mins: { woocash: 7, "guest:Bob Smith": 5, "j.doe": 7.5 } });
+    expect(lm.buildTimed(keys, null)).toBe("woocash,guest%3ABob%20Smith,plain,j.doe");
   });
-  test("parseMins drops junk", () => {
-    expect(lm.parseMins("a:x,:5,b:999,c:-1,d:7")).toEqual({ d: 7 });
+  test("the minutes are optional, and only a number after the last colon counts", () => {
+    expect(lm.parseTimed("a,b:5, c ,,d:x")).toEqual({ keys: ["a", "b", "c", "d:x"], mins: { b: 5 } });
+    expect(lm.splitTimed("guest:007")).toEqual({ key: "guest:007", min: null });      // a guest called 007, not seven minutes
+    expect(lm.splitTimed("guest:007:5")).toEqual({ key: "guest:007", min: 5 });
+    expect(lm.splitTimed("b:999")).toEqual({ key: "b", min: null });
+    expect(lm.parseTimed(null)).toEqual({ keys: [], mins: {} });
+  });
+  test("open= carries the two opening spots, either one may be blank", () => {
+    expect(lm.buildOpen({ "@1": 13, "@2": 12, a: 5 })).toBe("13,12");
+    expect(lm.buildOpen({ "@1": 13 })).toBe("13");
+    expect(lm.buildOpen({ "@2": 12 })).toBe(",12");
+    expect(lm.buildOpen({ a: 5 })).toBe("");
+    expect(lm.parseOpen("13,12")).toEqual({ "@1": 13, "@2": 12 });
+    expect(lm.parseOpen(",12")).toEqual({ "@2": 12 });
+    expect(lm.parseOpen("x,-3,9")).toEqual({});
+    expect(lm.parseOpen(null)).toEqual({});
   });
   test("priNum: guests and blanks count as Low", () => {
     expect([lm.priNum("High"), lm.priNum("medium"), lm.priNum("Low"), lm.priNum(null), lm.priNum("")]).toEqual([3, 2, 1, 1, 1]);

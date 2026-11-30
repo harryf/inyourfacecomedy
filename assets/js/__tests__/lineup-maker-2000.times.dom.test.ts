@@ -175,7 +175,12 @@ describe("order step • set times", () => {
     expect(q.get("end")).toBe("2200");
     expect(q.get("brk")).toBe("15");
     expect(q.get("pin")).toBe("h4");
-    expect(q.get("mins")).toBe("@1:10,@2:10,m1:7,l1:5,l2:5,m2:5,l3:5,l4:5,m3:7,h1:10,h2:10,h3:10,h4:15");
+    // each name is written once, with its minutes; the host spots ride in open=
+    expect(q.get("first")).toBe("m1:7,l1:5,l2:5,m2:5,l3:5,l4:5,m3:7");
+    expect(q.get("second")).toBe("h1:10,h2:10,h3:10,h4:15");
+    expect(q.get("open")).toBe("10,10");
+    expect(q.has("mins")).toBe(false);
+    expect(new URL(copyText(/promo/i)).search).not.toMatch(/%3A|:\d|open=/);
     expect(copyText(/Stage Timer link/)).toBe(link);
     boot(new URL(link).search);
     expect(time("h4")).toBe("15 min");
@@ -184,7 +189,7 @@ describe("order step • set times", () => {
   });
 
   test("a link that names every time is shown as it is, even where the solver would differ", () => {
-    boot("?show=brew&type=split&shape=brew&start=1950&end=2200&brk=15&gap=1&first=m1,l1&second=h1&mins=@1:11,@2:11,m1:6,l1:4,h1:9&stage=order");
+    boot("?show=brew&type=split&shape=brew&start=1950&end=2200&brk=15&gap=1&first=m1:6,l1:4&second=h1:9&open=11,11&stage=order");
     expect([time("@1"), time("m1"), time("l1"), time("h1")]).toEqual(["11 min", "6 min", "4 min", "9 min"]);
     expect($('[data-time="m1"]')!.className).not.toContain("is-pinned");
   });
