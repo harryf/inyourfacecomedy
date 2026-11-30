@@ -3,22 +3,22 @@
  "title": "Comedy Brew",
  "ticket_url": "https://eventfrog.ch/en/p/groups/comedy-brew-english-stand-up-open-mic-every-thursday-7132091334890862636.html",
  "event_type": "series",
- "generated_at": "2026-11-29T10:55:00.754Z",
+ "generated_at": "2026-11-30T09:20:01.809Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-11-29",
- "complete_through": "2026-11-27",
+ "through": "2026-11-30",
+ "complete_through": "2026-11-28",
  "totals": {
-  "clicks": 7054,
-  "redirect": 6604,
-  "click": 450,
-  "clicks_30d": 2676,
-  "redirect_30d": 2554,
-  "click_30d": 122,
-  "views": 1113,
-  "views_30d": 363,
-  "sessions": 1050,
-  "sessions_30d": 344,
+  "clicks": 7098,
+  "redirect": 6645,
+  "click": 453,
+  "clicks_30d": 2667,
+  "redirect_30d": 2544,
+  "click_30d": 123,
+  "views": 1117,
+  "views_30d": 359,
+  "sessions": 1055,
+  "sessions_30d": 343,
   "broken_links": 0,
   "untagged": 0
  },
@@ -780,12 +780,20 @@
    "redirect": 44,
    "click": 1,
    "views": 2,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-11-29",
-   "redirect": 14,
+   "redirect": 49,
+   "click": 3,
+   "views": 4,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-11-30",
+   "redirect": 6,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -796,30 +804,37 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 6454,
+   "clicks": 6494,
    "views": 9,
    "sessions": 9
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 219,
-   "views": 430,
-   "sessions": 402
+   "clicks": 221,
+   "views": 432,
+   "sessions": 404
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 142,
-   "views": 65,
-   "sessions": 58
+   "clicks": 143,
+   "views": 66,
+   "sessions": 59
   },
   {
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 113,
-   "views": 358,
-   "sessions": 334
+   "views": 359,
+   "sessions": 336
+  },
+  {
+   "source": "meetup",
+   "medium": "referral",
+   "clicks": 34,
+   "views": 3,
+   "sessions": 3
   },
   {
    "source": "guidle",
@@ -827,13 +842,6 @@
    "clicks": 33,
    "views": 15,
    "sessions": 14
-  },
-  {
-   "source": "meetup",
-   "medium": "referral",
-   "clicks": 33,
-   "views": 3,
-   "sessions": 3
   },
   {
    "source": "chatgpt.com",
@@ -1002,13 +1010,71 @@
    "campaign": "comedybrew",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1542,
+   "clicks": 1547,
    "first": "2026-08-26",
-   "last": "2026-11-29",
+   "last": "2026-11-30",
    "content": [
     {
      "content": "120203748201470314",
-     "clicks": 1484
+     "clicks": 1489
+    }
+   ]
+  },
+  {
+   "campaign": "cold",
+   "source": "meta",
+   "medium": "paid_social",
+   "clicks": 1095,
+   "first": "2026-09-13",
+   "last": "2026-11-29",
+   "content": [
+    {
+     "content": "cold-C13",
+     "clicks": 516
+    },
+    {
+     "content": "cold-C7",
+     "clicks": 418
+    },
+    {
+     "content": "cold-C4v",
+     "clicks": 44
+    },
+    {
+     "content": "cold-C4",
+     "clicks": 34
+    },
+    {
+     "content": "cold-C16",
+     "clicks": 14
+    },
+    {
+     "content": "cold-C17",
+     "clicks": 12
+    },
+    {
+     "content": "cold-C1",
+     "clicks": 8
+    },
+    {
+     "content": "cold-C12v",
+     "clicks": 8
+    },
+    {
+     "content": "cold-C8",
+     "clicks": 7
+    },
+    {
+     "content": "cold-C2",
+     "clicks": 5
+    },
+    {
+     "content": "cold-C27",
+     "clicks": 5
+    },
+    {
+     "content": "cold-C3",
+     "clicks": 4
     }
    ]
   },
@@ -1059,74 +1125,16 @@
    ]
   },
   {
-   "campaign": "cold",
-   "source": "meta",
-   "medium": "paid_social",
-   "clicks": 1086,
-   "first": "2026-09-13",
-   "last": "2026-11-29",
-   "content": [
-    {
-     "content": "cold-C13",
-     "clicks": 516
-    },
-    {
-     "content": "cold-C7",
-     "clicks": 409
-    },
-    {
-     "content": "cold-C4v",
-     "clicks": 44
-    },
-    {
-     "content": "cold-C4",
-     "clicks": 34
-    },
-    {
-     "content": "cold-C16",
-     "clicks": 14
-    },
-    {
-     "content": "cold-C17",
-     "clicks": 12
-    },
-    {
-     "content": "cold-C1",
-     "clicks": 8
-    },
-    {
-     "content": "cold-C12v",
-     "clicks": 8
-    },
-    {
-     "content": "cold-C8",
-     "clicks": 7
-    },
-    {
-     "content": "cold-C2",
-     "clicks": 5
-    },
-    {
-     "content": "cold-C27",
-     "clicks": 5
-    },
-    {
-     "content": "cold-C3",
-     "clicks": 4
-    }
-   ]
-  },
-  {
    "campaign": "warm",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 684,
+   "clicks": 687,
    "first": "2026-09-13",
-   "last": "2026-11-29",
+   "last": "2026-11-30",
    "content": [
     {
      "content": "warm-W6",
-     "clicks": 497
+     "clicks": 500
     },
     {
      "content": "warm-W9",
@@ -1254,17 +1262,17 @@
    "campaign": "cold-planner",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 445,
+   "clicks": 460,
    "first": "2026-10-04",
-   "last": "2026-11-29",
+   "last": "2026-11-30",
    "content": [
     {
      "content": "cold-C18",
-     "clicks": 348
+     "clicks": 362
     },
     {
      "content": "cold-C19",
-     "clicks": 85
+     "clicks": 86
     },
     {
      "content": "cold-C20",
@@ -1322,13 +1330,13 @@
    "campaign": "warm-planner",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 163,
+   "clicks": 171,
    "first": "2026-10-04",
    "last": "2026-11-29",
    "content": [
     {
      "content": "warm-W12",
-     "clicks": 134
+     "clicks": 142
     },
     {
      "content": "warm-W13",
@@ -1378,9 +1386,9 @@
    "campaign": "comedybrew",
    "source": "meetup",
    "medium": "referral",
-   "clicks": 30,
+   "clicks": 31,
    "first": "2026-08-27",
-   "last": "2026-11-26",
+   "last": "2026-11-29",
    "content": []
   },
   {

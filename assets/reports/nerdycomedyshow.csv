@@ -543,7 +543,7 @@ datetime,event,source,medium,campaign,content,page,variant
 2026-11-27 20:33,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/calendar/,
 2026-11-28 11:03,ticket_click,google,organic,,,https://inyourfacecomedy.ch/,
 2026-11-28 12:31,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/calendar/,
-2026-11-28 14:07,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/nerdycomedyshow/,
+2026-11-28 14:07,ticket_click,google,organic,,,https://inyourfacecomedy.ch/nerdycomedyshow/,
 2026-11-28 17:56,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/calendar/,
 2026-11-28 17:56,ticket_click,google,organic,,,https://inyourfacecomedy.ch/calendar/,
 2026-11-28 18:36,ticket_click,google,organic,,,https://inyourfacecomedy.ch/nerdycomedyshow/,

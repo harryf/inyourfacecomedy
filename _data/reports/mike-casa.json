@@ -3,11 +3,11 @@
  "title": "Mike Casa",
  "ticket_url": "https://eventfrog.ch/en/p/comedy/comedy-cabaret/2-dec-12-tickets-left-mike-casa-show-robin-s-zurich-zuerich-7507006161725486601.html",
  "event_type": "one-off",
- "generated_at": "2026-11-29T10:55:00.754Z",
+ "generated_at": "2026-11-30T09:20:01.809Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-11-29",
- "complete_through": "2026-11-27",
+ "through": "2026-11-30",
+ "complete_through": "2026-11-28",
  "totals": {
   "clicks": 19,
   "redirect": 0,
@@ -15,9 +15,9 @@
   "clicks_30d": 9,
   "redirect_30d": 0,
   "click_30d": 9,
-  "views": 97,
+  "views": 98,
   "views_30d": 58,
-  "sessions": 92,
+  "sessions": 93,
   "sessions_30d": 56,
   "broken_links": 0,
   "untagged": 0
@@ -780,14 +780,22 @@
    "redirect": 0,
    "click": 1,
    "views": 7,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-11-29",
    "redirect": 0,
    "click": 0,
-   "views": 2,
+   "views": 3,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-11-30",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -804,8 +812,8 @@
    "source": "IN YOUR FACE Comedy",
    "medium": "email",
    "clicks": 3,
-   "views": 8,
-   "sessions": 9
+   "views": 9,
+   "sessions": 10
   },
   {
    "source": "chatgpt.com",
