@@ -10,6 +10,7 @@ image: /assets/img/uploads/jokes-jokes-jokes_square.png
 thumbnail: /assets/img/uploads/jokes-jokes-jokes_square.png
 excerpt_separator: <!--more-->
 permalink: /jokesjokesjokes/
+lineup_shape: even
 redirect_from:
   # Tall Order (removed 2026-10-24): its Tuesdays are now Jokes, Jokes, Jokes
   - /tall-order/

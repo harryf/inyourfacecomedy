@@ -7,6 +7,8 @@
  *    show=slug        the show (resolved against the build-time #iyf-shows catalog)
  *    type=flat|split  one set, or two halves with an interval        (Lab-only helper)
  *    stage=show|format|pick|order   which wizard step to render      (Lab-only helper)
+ *    shape, start, end, brk, gap, mins, pin, want1, want2, times   set times (Lab-only;
+ *                     docs/show-promo-links.md, "Set times")
  *    host=slug[,slug] the MC or MCs (their own slot - never numbered in the running order)
  *    headliner=slug   the closer (kept IN the running order, just flagged)
  *    lineup=slug,…    running order for a one-set show
@@ -59,6 +61,340 @@
     return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
   }
 
+  // =========================================================================
+  // Set times - the solver (pure; exported through the seam below)
+  //
+  // A show has a SHAPE (how the time is shared out), a window (start, end, break,
+  // changeover per act) and a running order. fitTimes() gives every act and every
+  // host spot its minutes; arrange() proposes the running order for a fresh bill;
+  // placeAct() slots a late addition into an order somebody already made.
+  // The person always wins: a time set by hand (a pin) is never changed here.
+  // docs/show-promo-links.md, "Set times", has the rules in words.
+  // =========================================================================
+  var HOST_KEYS = ['@1', '@2'];   // the host spot that opens half 1 / half 2, as keys in mins= and pin=
+
+  // host: [min, max] minutes for the spot that opens each half; the solver flexes inside it.
+  function shapeDef(name) {
+    var defs = {
+      brew: { name: 'brew', label: 'Open mic, two halves', host: [[10, 15], [10, 15]],
+        desc: 'e.g. Comedy Brew. Short spots before the break, longer spots for the experienced acts after it.' },
+      even: { name: 'even', label: 'Everyone gets the same', host: [[5, 10], [5, 10]],
+        desc: 'e.g. Jokes, Jokes, Jokes. Equal spots for every act.' },
+      bill: { name: 'bill', label: 'Headliner show', host: [[5, 10], [3, 5]],
+        desc: 'Openers, a break, then the headliner with the long set.' },
+      double: { name: 'double', label: 'Double headliner', host: [[5, 10], [5, 10]],
+        desc: 'Two long sets with a break between. Each headliner does a short opener for the other.' }
+    };
+    return defs[name] || null;
+  }
+  function shapeNames() { return ['brew', 'even', 'bill', 'double']; }
+
+  // Comedian priority (Grist: High, Medium, Low) as a number. Guests and blanks count as Low:
+  // somebody we do not know gets a short spot until a person says otherwise.
+  function priNum(p) {
+    var s = String(p || '').toLowerCase();
+    return s === 'high' ? 3 : s === 'medium' ? 2 : 1;
+  }
+
+  // What one act may get: `steps` from the wished minutes down to the least the solver will
+  // give by itself, and `rank` (low = shortened first). Acts sharing a `group` step together.
+  // ctx: { shape, split, half (0|1), idx, n (acts in that half), pri, star }
+  function setLadder(ctx) {
+    var edge = ctx.idx === 0 || ctx.idx === ctx.n - 1;
+    if (ctx.shape === 'brew') {
+      if (ctx.star) return { steps: [15, 10], rank: 30 };
+      if (ctx.pri <= 1) return { steps: [5], rank: 0 };
+      if (ctx.split && ctx.half === 0) {
+        // closer before opener: the top of the show is the last place to lose minutes
+        return edge ? { steps: [7, 5], rank: ctx.idx === 0 ? 2 : 1 } : { steps: [5], rank: 0 };
+      }
+      return { steps: [10, 7], rank: (ctx.pri >= 3 ? 20 : 10) + (ctx.idx === ctx.n - 1 ? 2 : ctx.idx === 0 ? 1 : 0) };
+    }
+    if (ctx.shape === 'bill') {
+      if (ctx.star) return { steps: [30, 25, 20], rank: 30 };
+      return { steps: [15, 12, 10, 8, 7, 5], rank: 1, group: 'u' };
+    }
+    if (ctx.shape === 'double') {
+      if (ctx.star || ctx.n === 1) return { steps: [30, 25, 20], rank: 30, group: 's' };
+      return { steps: [10, 7, 5], rank: 1, group: 'u' };
+    }
+    if (ctx.star) return { steps: [20, 15, 10], rank: 30 };
+    return { steps: [15, 12, 10, 8, 7, 6, 5], rank: 1, group: 'u' };
+  }
+
+  // plan: { shape, halves: [[{id, pri, star}], ...] (one array = straight through),
+  //         start, end (minutes since midnight), brk, gap, pins: {key: minutes} }
+  // Returns { mins: {key: minutes}, rows: the timeline, endAt, over (minutes past the end,
+  // negative = spare), squeezed (acts given less than the shape's wish) }.
+  function fitTimes(plan) {
+    var def = shapeDef(plan.shape) || shapeDef('even');
+    var halves = plan.halves || [], split = halves.length > 1, pins = plan.pins || {};
+    var gap = Math.max(0, plan.gap || 0), brk = split ? Math.max(0, plan.brk || 0) : 0;
+    var windowLen = plan.end - plan.start;
+    if (windowLen <= 0) windowLen += 1440;   // a show that runs past midnight
+    var items = [];
+    halves.forEach(function (acts, h) {
+      acts.forEach(function (a, i) {
+        var it = { id: a.id, half: h, level: 0 };
+        if (pins[a.id] != null) { it.steps = [pins[a.id]]; it.rank = 0; it.pinned = true; }
+        else {
+          var l = setLadder({ shape: def.name, split: split, half: h, idx: i, n: acts.length, pri: a.pri, star: !!a.star });
+          it.steps = l.steps; it.rank = l.rank; it.group = l.group;
+        }
+        items.push(it);
+      });
+    });
+    var hosts = halves.map(function (_, h) {
+      var key = HOST_KEYS[h], r = def.host[h] || def.host[0];
+      if (pins[key] != null) return { key: key, min: pins[key], max: pins[key], pinned: true };
+      return { key: key, min: r[0], max: r[1] };
+    });
+    var fixed = brk + gap * items.length;
+    hosts.forEach(function (h) { fixed += h.min; });
+    function over() {
+      var t = fixed;
+      items.forEach(function (it) { t += it.steps[it.level]; });
+      return t - windowLen;
+    }
+    // Too long with the host already at the least: shorten acts one step at a time,
+    // lowest rank first, until it fits or nobody has a step left.
+    var guard = 0;
+    while (over() > 0 && guard++ < 200) {
+      var units = {}, list = [];
+      items.forEach(function (it, n) {
+        if (it.level >= it.steps.length - 1) return;
+        var k = it.group ? 'g:' + it.group : 'i:' + n;
+        if (!units[k]) { units[k] = { rank: it.rank, level: it.level, items: [] }; list.push(units[k]); }
+        units[k].items.push(it);
+      });
+      if (!list.length) break;
+      list.sort(function (a, b) { return a.level - b.level || a.rank - b.rank; });
+      list[0].items.forEach(function (it) { it.level++; });
+    }
+    // Spare minutes go to the host, a minute at a time, half 1 first, up to the most.
+    var spare = -over(), moved = true;
+    hosts.forEach(function (h) { h.val = h.min; });
+    while (spare > 0 && moved) {
+      moved = false;
+      hosts.forEach(function (h) { if (spare > 0 && h.val < h.max) { h.val++; spare--; moved = true; } });
+    }
+    var t = plan.start, rows = [], mins = {}, squeezed = 0;
+    halves.forEach(function (_, h) {
+      if (h > 0) { rows.push({ kind: 'break', at: t, min: brk }); t += brk; }
+      rows.push({ kind: 'host', key: hosts[h].key, half: h, at: t, min: hosts[h].val, pinned: !!hosts[h].pinned });
+      mins[hosts[h].key] = hosts[h].val;
+      t += hosts[h].val;
+      items.forEach(function (it) {
+        if (it.half !== h) return;
+        var m = it.steps[it.level];
+        if (it.level > 0) squeezed++;
+        rows.push({ kind: 'act', id: it.id, half: h, at: t, min: m, pinned: !!it.pinned, squeezed: it.level > 0 });
+        mins[it.id] = m;
+        t += m + gap;
+      });
+    });
+    return { mins: mins, rows: rows, start: plan.start, endAt: t, over: t - (plan.start + windowLen), squeezed: squeezed };
+  }
+
+  // Strongest first; equal strength keeps the order the acts were picked in.
+  function byStrength(list) {
+    return list.map(function (a, i) { return { a: a, i: i }; })
+      .sort(function (x, y) { return y.a.pri - x.a.pri || x.i - y.i; })
+      .map(function (x) { return x.a; });
+  }
+  // The strongest act in a list; among equals the first picked, or the last picked when `late`.
+  function strongest(list, late) {
+    var best = null;
+    list.forEach(function (a) { if (!best || a.pri > best.pri || (late && a.pri === best.pri)) best = a; });
+    return best;
+  }
+  // One half (or a whole straight-through show) in stage order, from a list in picked order.
+  // Starred acts close. Without a star the strongest act closes the final section and the
+  // next strongest opens it; an earlier section opens on its strongest and closes on its
+  // next strongest. Equal acts stay in the order they were picked.
+  function orderSection(acts, isFinal) {
+    var stars = acts.filter(function (a) { return a.star; });
+    var rest = acts.filter(function (a) { return !a.star; });
+    if (rest.length < 2) return rest.concat(stars);
+    var opener, closer = null;
+    function without(x) { return rest.filter(function (a) { return a !== x; }); }
+    if (isFinal && !stars.length) { closer = strongest(rest, true); opener = strongest(without(closer), false); }
+    else { opener = strongest(rest, false); if (!isFinal) closer = strongest(without(opener), true); }
+    var mid = rest.filter(function (a) { return a !== opener && a !== closer; });
+    return [opener].concat(mid, closer ? [closer] : [], stars);
+  }
+  // How long each half runs when nobody is squeezed (for balancing the halves).
+  function halfLengths(shape, halves, gap) {
+    var fit = fitTimes({ shape: shape, halves: halves, start: 0, end: 1439, brk: 0, gap: gap, pins: {} });
+    var br = 0;
+    fit.rows.forEach(function (r) { if (r.kind === 'break') br = r.at; });
+    return [br, fit.endAt - br];
+  }
+
+  // The proposed running order for a fresh bill.
+  // acts: [{id, pri (1-3), want (0 either | 1 | 2), star}] in the order they were picked.
+  // Returns { halves: [[id, ...], ...], stars: [id, ...] } (one half = straight through).
+  function arrange(acts, shape, split, gap) {
+    var list = acts.map(function (a, i) { return { id: a.id, i: i, pri: a.pri || 1, want: a.want || 0, star: !!a.star }; });
+    function picked(l) { return l.slice().sort(function (x, y) { return x.i - y.i; }); }
+    var ranked = byStrength(list);
+    if (shape === 'bill' && list.length > 1 && !list.some(function (a) { return a.star; })) ranked[0].star = true;
+    if (shape === 'double' && list.length > 1) {
+      var tops = byStrength(list.filter(function (a) { return a.star; })).concat(ranked.filter(function (a) { return !a.star; })).slice(0, 2);
+      list.forEach(function (a) { a.star = tops.indexOf(a) >= 0; });
+    }
+    function out(halves) {
+      return {
+        halves: halves.map(function (h) { return h.map(function (a) { return a.id; }); }),
+        stars: list.filter(function (a) { return a.star; }).map(function (a) { return a.id; })
+      };
+    }
+    if (!split) return out([orderSection(list, true)]);
+
+    var h1 = [], h2 = [], flex = [];
+    if (shape === 'double') {
+      var two = byStrength(list.filter(function (a) { return a.star; }));
+      list.forEach(function (a) {
+        if (a.star) (a === two[0] ? h2 : h1).push(a);   // the stronger of the two closes the night
+        else (a.want === 2 ? h2 : h1).push(a);
+      });
+    } else if (shape === 'bill') {
+      list.forEach(function (a) { (a.star || a.want === 2 ? h2 : h1).push(a); });
+    } else {
+      list.forEach(function (a) {
+        if (a.star) h2.push(a);
+        else if (shape === 'brew' && a.pri <= 1) h1.push(a);   // new acts go before the break, whatever they asked
+        else if (a.want === 1) h1.push(a);
+        else if (a.want === 2) h2.push(a);
+        else flex.push(a);
+      });
+      if (shape === 'brew') {
+        // The strongest flexible acts go after the break (among equals, the later picks);
+        // how many is whatever makes the two halves closest in length, with a nudge against
+        // a first half with no strong act.
+        var pool = flex.slice().sort(function (x, y) { return y.pri - x.pri || y.i - x.i; });
+        var anyStrong = list.some(function (a) { return a.pri >= 2; });
+        var best = null;
+        for (var k = 0; k <= pool.length; k++) {
+          var a1 = picked(h1.concat(pool.slice(k))), a2 = picked(h2.concat(pool.slice(0, k)));
+          var len = halfLengths(shape, [orderSection(a1, false), orderSection(a2, true)], gap);
+          var cost = Math.abs(len[0] - len[1]);
+          if (anyStrong && a1.length && !a1.some(function (a) { return a.pri >= 2; })) cost += 10;
+          if (!best || cost < best.cost) best = { cost: cost, a1: a1, a2: a2 };
+        }
+        h1 = best.a1; h2 = best.a2;
+      } else {
+        // Equal spots: each strength tier is shared between the halves (earlier picks first),
+        // so both halves get strong acts and equal acts stay in the order they were picked.
+        [3, 2, 1].forEach(function (tier) {
+          var members = flex.filter(function (a) { return a.pri === tier; });
+          var toSecond = Math.min(members.length, Math.max(0, Math.ceil((h1.length + members.length - h2.length) / 2)));
+          members.forEach(function (a, n) { (n < members.length - toSecond ? h1 : h2).push(a); });
+        });
+      }
+    }
+    h1 = picked(h1); h2 = picked(h2);
+    return out([orderSection(h1, false), orderSection(h2, true)]);
+  }
+
+  // A late addition into an order somebody already made: nobody else moves.
+  // halves: [[{id, pri, star}], ...]; act: {id, pri, want, star}. Returns new halves of ids.
+  function placeAct(halves, act, shape, gap) {
+    var hs = halves.map(function (h) { return h.slice(); });
+    var a = { id: act.id, pri: act.pri || 1, want: act.want || 0, star: !!act.star };
+    var h = 0;
+    if (hs.length > 1) {
+      if (shape === 'brew' && a.pri <= 1) h = 0;
+      else if (a.want === 1) h = 0;
+      else if (a.want === 2 || a.star) h = 1;
+      else if (shape === 'bill') h = 0;
+      else { var len = halfLengths(shape, hs, gap); h = len[1] < len[0] ? 1 : 0; }
+    }
+    // before the closer, so the end of the half stays as it was; a short half just grows
+    var at = (a.star || hs[h].length < 2) ? hs[h].length : hs[h].length - 1;
+    hs[h].splice(at, 0, a);
+    return hs.map(function (x) { return x.map(function (y) { return y.id; }); });
+  }
+
+  // "19:50" or "1950" as minutes since midnight; null when it is not a time.
+  function parseHHMM(s) {
+    var m = /^(\d{1,2}):?(\d{2})$/.exec(String(s == null ? '' : s).trim());
+    if (!m) return null;
+    var h = +m[1], mi = +m[2];
+    return (h < 24 && mi < 60) ? h * 60 + mi : null;
+  }
+  function fmtClock(min) {
+    var m = ((Math.round(min) % 1440) + 1440) % 1440;
+    return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
+  }
+  // The clock time written in an ISO stamp, read as text so no time zone can move it.
+  function clockOf(iso) {
+    var m = /T(\d{2}):(\d{2})/.exec(String(iso || ''));
+    return m ? +m[1] * 60 + +m[2] : null;
+  }
+  // Start, end, break and changeover for a show when the link does not say. stageStart is
+  // the post's lineup_start ("19:50"): when the host really walks on. Eventfrog's start is
+  // often the doors, so it is only the fallback; its end is the end.
+  function defaultWindow(stageStart, startIso, endIso) {
+    var s = parseHHMM(stageStart), e = clockOf(endIso);
+    if (s == null) s = clockOf(startIso);
+    if (s == null) s = 20 * 60;
+    if (e == null || e === s) e = (s + 120) % 1440;
+    return { start: s, end: e, brk: 15, gap: 1 };
+  }
+  // mins=@1:12,woocash:7,guest:Bob Smith:5 as {key: minutes}; the key ends at the LAST colon.
+  function parseMins(str) {
+    var out = {};
+    String(str || '').split(',').forEach(function (part) {
+      var i = part.lastIndexOf(':');
+      if (i < 1) return;
+      var key = part.slice(0, i).trim(), v = parseFloat(part.slice(i + 1));
+      if (key && isFinite(v) && v >= 0 && v <= 180) out[key] = v;
+    });
+    return out;
+  }
+  function buildMins(keys, mins) {
+    return keys.filter(function (k) { return mins[k] != null; })
+      .map(function (k) { return (k.charAt(0) === '@' ? k : encodeURIComponent(k)) + ':' + mins[k]; }).join(',');
+  }
+
+  // The running order as plain text for WhatsApp.
+  // m: { title, when, hostLine, split, halves: [[{name, star, min}], ...], fit (or null: no times),
+  //      spots: label of the spot that opens each half ("Host", or "Harry opens") }
+  function orderText(m) {
+    var lines = [], n = 0, fit = m.fit;
+    lines.push('🎤 ' + m.title + (m.when ? (' - ' + m.when) : ''));
+    if (m.hostLine) lines.push(m.hostLine);
+    lines.push('');
+    function actLine(a) {
+      n++;
+      return n + '. ' + a.name + (a.star ? ' ⭐ (headliner)' : '') + (fit && a.min != null ? ' - ' + a.min + ' min' : '');
+    }
+    function rowsOf(kind, half) { return fit ? fit.rows.filter(function (r) { return r.kind === kind && (half == null || r.half === half); }) : []; }
+    function spotLine(h) {
+      var r = rowsOf('host', h)[0];
+      if (r && r.min > 0) lines.push(((m.spots && m.spots[h]) || 'Host') + ': ' + r.min + ' min');
+    }
+    if (m.split) {
+      var h1 = rowsOf('host', 0)[0], brk = rowsOf('break')[0];
+      lines.push('First half' + (h1 ? ', ' + fmtClock(h1.at) : '') + ':');
+      spotLine(0);
+      m.halves[0].forEach(function (a) { lines.push(actLine(a)); });
+      lines.push('');
+      lines.push(brk ? 'BREAK ' + brk.min + ' min, about ' + fmtClock(brk.at) : 'BREAK');
+      lines.push('');
+      lines.push('Second half' + (brk ? ', about ' + fmtClock(brk.at + brk.min) : '') + ':');
+      spotLine(1);
+      (m.halves[1] || []).forEach(function (a) { lines.push(actLine(a)); });
+    } else {
+      if (fit) lines.push('Start ' + fmtClock(fit.start));
+      spotLine(0);
+      m.halves[0].forEach(function (a) { lines.push(actLine(a)); });
+    }
+    if (fit) { lines.push(''); lines.push('Ends about ' + fmtClock(fit.endAt)); }
+    return lines.join('\n');
+  }
+
   // --- test seam --------------------------------------------------------------
   // In a CommonJS/test context (bun test) `module` exists: export the stateless
   // pure helpers for fast unit assertions and stop before reading the DOM. In a
@@ -81,7 +417,10 @@
       weekHandles: weekHandles, weekHandlesText: weekHandlesText, weekCaption: weekCaption, weekCalLink: function () { return WEEK_CAL_LINK; },
       weekIsoWeek: weekIsoWeek, weekComicLayout: weekComicLayout, flapLines: flapLines, weekComicWeight: weekComicWeight, weekMenuPrice: weekMenuPrice, weekHauntHeadlines: weekHauntHeadlines, showTagline: showTagline, weekDateBoard: weekDateBoard, weekInfoFor: weekInfoFor, stripEmoji: stripEmoji, weekInfoLines: weekInfoLines, weekVenueShort: weekVenueShort,
       isGuest: isGuest, guestName: guestName, guestToken: guestToken, instaHandle: instaHandle,
-      lineupUtm: lineupUtm, ticketQuery: ticketQuery, toonPixels: toonPixels
+      lineupUtm: lineupUtm, ticketQuery: ticketQuery, toonPixels: toonPixels,
+      shapeDef: shapeDef, shapeNames: shapeNames, priNum: priNum, setLadder: setLadder, fitTimes: fitTimes,
+      arrange: arrange, placeAct: placeAct, parseHHMM: parseHHMM, fmtClock: fmtClock, clockOf: clockOf,
+      defaultWindow: defaultWindow, parseMins: parseMins, buildMins: buildMins, orderText: orderText
     };
     return;
   }
@@ -207,6 +546,12 @@
   function listParam(name) {
     return (params.get(name) || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   }
+  function numParam(name, lo, hi) {
+    var raw = params.get(name);
+    if (raw == null || raw === '') return null;
+    var v = parseFloat(raw);
+    return (isFinite(v) && v >= lo && v <= hi) ? v : null;
+  }
   var state = {
     show: (params.get('show') || '').trim(),
     type: (params.get('type') || '').trim().toLowerCase(),
@@ -215,9 +560,32 @@
     lineup: listParam('lineup'),
     first: listParam('first'),
     second: listParam('second'),
-    stage: (params.get('stage') || '').trim().toLowerCase()
+    stage: (params.get('stage') || '').trim().toLowerCase(),
+    // set times (all optional; docs/show-promo-links.md, "Set times")
+    shape: (params.get('shape') || '').trim().toLowerCase(),
+    times: params.get('times') !== '0',
+    start: parseHHMM(params.get('start')),
+    end: parseHHMM(params.get('end')),
+    brk: numParam('brk', 0, 60),
+    gap: numParam('gap', 0, 10),
+    mins: parseMins(params.get('mins')),
+    pin: listParam('pin'),
+    want1: listParam('want1'),
+    want2: listParam('want2')
   };
+  if (!shapeDef(state.shape)) state.shape = '';
   var show = state.show ? findShow(state.show) : null;
+  // The shape the solver works with: the link's, else the show's usual one, else equal spots.
+  function shapeFor(st) {
+    if (st && shapeDef(st.shape)) return st.shape;
+    return (show && shapeDef(show.shape)) ? show.shape : 'even';
+  }
+  // A time key from a link as the key the tool uses: host keys as they are, slugs canonical.
+  function timeKey(k) { return HOST_KEYS.indexOf(k) >= 0 ? k : canonical(k); }
+  function actFor(token, stars, wants) {
+    var c = findComedian(token);
+    return { id: token, pri: priNum(c && c.priority), star: hasNorm(stars || [], token), want: (wants && wants[token]) || 0 };
+  }
   if (state.type !== 'flat' && state.type !== 'split') {
     state.type = (state.first.length || state.second.length) ? 'split' : 'flat';
   }
@@ -248,9 +616,29 @@
     if (st.type) parts.push('type=' + enc(st.type));
     if (st.host.length) parts.push('host=' + st.host.map(enc).join(','));
     if (st.headliner.length) parts.push('headliner=' + st.headliner.map(enc).join(','));
-    parts = parts.concat(billParts(st));
+    parts = parts.concat(billParts(st), timeParts(st));
     if (stage) parts.push('stage=' + enc(stage));
     return parts.join('&');
+  }
+  // The set-times part of an editing link. Promo and ticket links never carry it.
+  function timeParts(st) {
+    var parts = [];
+    function keyList(keys) { return keys.map(function (k) { return k.charAt(0) === '@' ? k : enc(k); }).join(','); }
+    if (st.shape) parts.push('shape=' + enc(st.shape));
+    if (st.want1 && st.want1.length) parts.push('want1=' + keyList(st.want1));
+    if (st.want2 && st.want2.length) parts.push('want2=' + keyList(st.want2));
+    if (st.times === false) { parts.push('times=0'); return parts; }
+    if (st.start != null) parts.push('start=' + fmtClock(st.start).replace(':', ''));
+    if (st.end != null) parts.push('end=' + fmtClock(st.end).replace(':', ''));
+    if (st.brk != null) parts.push('brk=' + st.brk);
+    if (st.gap != null) parts.push('gap=' + st.gap);
+    if (st.mins) {
+      var bill = st.type === 'split' ? (st.first || []).concat(st.second || []) : (st.lineup || []);
+      var m = buildMins(HOST_KEYS.concat(bill), st.mins);
+      if (m) parts.push('mins=' + m);
+    }
+    if (st.pin && st.pin.length) parts.push('pin=' + keyList(st.pin));
+    return parts;
   }
   function promoQuery(st) {
     var parts = [];
@@ -281,30 +669,18 @@
 
   function plainText(st) {
     var s = findShow(st.show);
-    var lines = [];
-    var title = s ? splitTitle(s.title) : (st.show || 'Lineup');
-    var when = s ? showDate(s.next) : '';
-    lines.push('🎤 ' + title + (when ? (' - ' + when) : ''));
-    if (st.host.length) lines.push(hostLine(st.host.map(nameOf)));
-    lines.push('');
-    var n = 0;
-    function actLine(slug) {
-      n++;
-      var extra = hasNorm(st.headliner, slug) ? ' ⭐ (headliner)' : '';
-      return n + '. ' + nameOf(slug) + extra;
-    }
-    if (st.type === 'split') {
-      lines.push('First half:');
-      st.first.forEach(function (sl) { lines.push(actLine(sl)); });
-      lines.push('');
-      lines.push('BREAK');
-      lines.push('');
-      lines.push('Second half:');
-      st.second.forEach(function (sl) { lines.push(actLine(sl)); });
-    } else {
-      st.lineup.forEach(function (sl) { lines.push(actLine(sl)); });
-    }
-    return lines.join('\n');
+    var split = st.type === 'split';
+    var fit = st.fit || null;
+    function act(slug) { return { name: nameOf(slug), star: hasNorm(st.headliner, slug), min: fit ? fit.mins[slug] : null }; }
+    return orderText({
+      title: s ? splitTitle(s.title) : (st.show || 'Lineup'),
+      when: s ? showDate(s.next) : '',
+      hostLine: st.host.length ? hostLine(st.host.map(nameOf)) : '',
+      split: split,
+      halves: split ? [st.first.map(act), st.second.map(act)] : [st.lineup.map(act)],
+      fit: fit,
+      spots: st.spots
+    });
   }
 
   // --- clipboard (with mobile/legacy fallback) -------------------------------
@@ -405,19 +781,30 @@
   // Stage 2 - pick the format
   // =========================================================================
   function renderFormat() {
-    root.appendChild(header(showLabel() + ' - what kind of show is it? You can add a host to either.'));
+    root.appendChild(header(showLabel() + ' - what kind of show is it? You can add a host to any of them.'));
     root.appendChild(stepper('format'));
+    // The shape decides how the solver shares out the time (and nothing else): every
+    // order and every set time can still be changed on the last screen.
     var opts = [
-      { t: 'Straight Through (no break)', d: 'e.g. a headline show or showcase. Acts run straight through, no break.', type: 'flat' },
-      { t: 'Two Halves', d: 'e.g. Comedy Brew. A first half, a break, then a second half.', type: 'split' }
+      { shape: 'brew', type: 'split' },
+      { shape: 'even', type: 'split', t: 'Two Halves, equal spots', d: 'e.g. Jokes, Jokes, Jokes. A first half, a break, then a second half. Everyone gets the same time.' },
+      { shape: 'even', type: 'flat', t: 'Straight Through (no break)', d: 'e.g. a showcase. Acts run straight through, everyone gets the same time.' },
+      { shape: 'bill', type: 'split' },
+      { shape: 'double', type: 'split' }
     ];
+    var usual = (show && shapeDef(show.shape)) ? show.shape : '';
+    if (usual) opts = opts.filter(function (o) { return o.shape === usual; }).concat(opts.filter(function (o) { return o.shape !== usual; }));
     var wrap = el('div', 'lineup-lab__formats');
-    opts.forEach(function (o) {
+    opts.forEach(function (o, n) {
+      var def = shapeDef(o.shape);
       var b = button('lineup-lab__format-card');
-      b.appendChild(el('span', 'lineup-lab__format-name', o.t));
-      b.appendChild(el('span', 'lineup-lab__format-desc', o.d));
+      b.setAttribute('data-shape', o.shape);
+      b.setAttribute('data-type', o.type);
+      if (usual && n === 0) b.appendChild(el('span', 'lineup-lab__format-usual', 'Usual for this show'));
+      b.appendChild(el('span', 'lineup-lab__format-name', o.t || def.label));
+      b.appendChild(el('span', 'lineup-lab__format-desc', o.d || def.desc));
       b.addEventListener('click', function () {
-        go({ show: state.show, type: o.type, host: [], headliner: '', lineup: [], first: [], second: [] }, 'pick');
+        go({ show: state.show, type: o.type, shape: o.shape, host: [], headliner: [], lineup: [], first: [], second: [] }, 'pick');
       });
       wrap.appendChild(b);
     });
@@ -438,6 +825,11 @@
     state.host.slice().reverse().forEach(function (h) { if (initial.indexOf(h) < 0) initial.unshift(h); });
     state.headliner.forEach(function (h) { if (initial.indexOf(h) < 0) initial.unshift(h); });
     var selected = resolveBill(initial);   // keeps guest:Name tokens alongside catalog slugs
+    // Which half each act asked for (1 or 2; absent = either). Only asked on a two-half show.
+    var want = {};
+    resolveBill(state.want1).forEach(function (s) { want[s] = 1; });
+    resolveBill(state.want2).forEach(function (s) { want[s] = 2; });
+    var askHalf = state.type === 'split';
 
     // Search field + a "+" that appears (≥3 chars, no exact catalog match) to add an
     // off-catalog GUEST act - for performers not yet in the comedian roster.
@@ -463,11 +855,19 @@
     function renderTray() {
       tray.textContent = '';
       tray.appendChild(el('span', 'lineup-lab__tray-label',
-        selected.length ? ('On the bill (' + selected.length + '):') : 'No one added yet.'));
+        selected.length ? ('On the bill (' + selected.length + '):' + (askHalf ? ' tap “either” if someone asked for the 1st or 2nd half.' : '')) : 'No one added yet.'));
       selected.forEach(function (slug) {
         var guest = isGuest(slug);
         var chip = el('span', 'lineup-lab__chip' + (guest ? ' lineup-lab__chip--guest' : ''), nameOf(slug));
         if (guest) chip.appendChild(el('span', 'lineup-lab__chip-tag', 'guest'));
+        if (askHalf) {
+          var w = want[slug] || 0;
+          var pb = button('lineup-lab__chip-pref' + (w ? ' is-set' : ''), w === 1 ? '1st half' : w === 2 ? '2nd half' : 'either');
+          pb.setAttribute('data-want', String(w));
+          pb.setAttribute('aria-label', nameOf(slug) + ': ' + (w === 1 ? 'asked for the first half' : w === 2 ? 'asked for the second half' : 'either half') + '. Tap to change.');
+          pb.addEventListener('click', function () { want[slug] = ((want[slug] || 0) + 1) % 3; renderTray(); });
+          chip.appendChild(pb);
+        }
         var x = button('lineup-lab__chip-x', '✕');
         x.setAttribute('aria-label', 'Remove ' + nameOf(slug));
         x.addEventListener('click', function () {
@@ -553,15 +953,61 @@
       if (!selected.length) return;
       // Resolve to CANONICAL slugs before comparing - a hand-built link may carry a host/
       // headliner in a different separator form (harryf.cks vs harryf-cks); compare like-for-like.
+      function inSel(s) { return selected.indexOf(s) >= 0; }
+      var split = state.type === 'split';
+      var shape = shapeFor(state);
+      var gap = state.gap != null ? state.gap : 1;
+      var prevAll = resolveBill(split ? state.first.concat(state.second) : state.lineup);
+      var returning = prevAll.length > 0;   // back from the order screen: somebody already made an order
+      var hosts = resolveBill(state.host).filter(inSel);
+      // A fresh bill: the show's regular host takes the host slot when exactly one of them is
+      // on it (two regulars on one bill usually means one hosts and one does a spot: you say which).
+      if (!returning && !hosts.length && show && show.hosts) {
+        var regulars = resolveBill(show.hosts).filter(inSel);
+        if (regulars.length === 1) hosts = regulars;
+      }
+      function isAct(s) { return hosts.indexOf(s) < 0; }
+      var acts = selected.filter(isAct);
+      var stars = resolveBill(state.headliner).filter(function (s) { return acts.indexOf(s) >= 0; });
+      var halves;
+      if (returning) {
+        // Keep the order as it was and slot the new names in: nobody else moves.
+        var firstSet = resolveBill(state.first);
+        var kept = prevAll.filter(function (s) { return acts.indexOf(s) >= 0; });
+        halves = split ? [kept.filter(function (s) { return firstSet.indexOf(s) >= 0; }), kept.filter(function (s) { return firstSet.indexOf(s) < 0; })] : [kept];
+        acts.forEach(function (s) {
+          if (kept.indexOf(s) >= 0) return;
+          halves = placeAct(halves.map(function (h) { return h.map(function (t) { return actFor(t, stars, want); }); }), actFor(s, stars, want), shape, gap);
+        });
+      } else {
+        // A fresh bill: propose the running order.
+        var proposal = arrange(acts.map(function (s) { return actFor(s, stars, want); }), shape, split, gap);
+        halves = proposal.halves;
+        stars = proposal.stars;
+      }
+      // Hand-set times travel with the acts that are still on the bill; the rest are worked out again.
+      var pin = [], mins = {};
+      state.pin.forEach(function (k) {
+        var key = timeKey(k);
+        if (!key || pin.indexOf(key) >= 0 || !(HOST_KEYS.indexOf(key) >= 0 || acts.indexOf(key) >= 0)) return;
+        Object.keys(state.mins).forEach(function (raw) { if (timeKey(raw) === key) { mins[key] = state.mins[raw]; } });
+        if (mins[key] != null) pin.push(key);
+      });
       var st = {
         show: state.show,
-        type: state.type === 'split' ? 'split' : 'flat',
-        host: resolveBill(state.host).filter(function (s) { return selected.indexOf(s) >= 0; }),
-        headliner: resolveBill(state.headliner).filter(function (s) { return selected.indexOf(s) >= 0; }),
-        lineup: [], first: [], second: []
+        type: split ? 'split' : 'flat',
+        host: hosts,
+        headliner: stars,
+        lineup: split ? [] : halves[0],
+        first: split ? halves[0] : [],
+        second: split ? (halves[1] || []) : [],
+        shape: shape,
+        times: state.times,
+        start: state.start, end: state.end, brk: state.brk, gap: state.gap,
+        mins: mins, pin: pin,
+        want1: acts.filter(function (s) { return want[s] === 1; }),
+        want2: acts.filter(function (s) { return want[s] === 2; })
       };
-      if (st.type === 'split') st.first = selected.slice();
-      else st.lineup = selected.slice();
       go(st, 'order');
     });
     actions.appendChild(cont);
@@ -605,6 +1051,63 @@
     // The hosts live in their own slot, never in the numbered order.
     if (work.hosts.length) work.order = work.order.filter(function (t) { return t === INTERVAL || !hasNorm(work.hosts, t); });
 
+    // --- set times: the model ----------------------------------------------
+    var win0 = defaultWindow(show && show.stage, show && (show.start || show.next), show && show.end);
+    work.shape = shapeFor(state);
+    work.times = state.times;
+    work.start = state.start != null ? state.start : win0.start;
+    work.end = state.end != null ? state.end : win0.end;
+    work.brk = state.brk != null ? state.brk : win0.brk;
+    work.gap = state.gap != null ? state.gap : win0.gap;
+    work.want = {};
+    resolveBill(state.want1).forEach(function (s) { work.want[s] = 1; });
+    resolveBill(state.want2).forEach(function (s) { work.want[s] = 2; });
+    var urlMins = {};
+    Object.keys(state.mins).forEach(function (raw) { var k = timeKey(raw); if (k) urlMins[k] = state.mins[raw]; });
+    work.pins = {};   // times set by hand: the solver never changes these
+    state.pin.forEach(function (raw) { var k = timeKey(raw); if (k && urlMins[k] != null) work.pins[k] = urlMins[k]; });
+    // A link that already names a time for everything is shown exactly as it is (the link is
+    // the truth). The first edit hands the times that were not set by hand back to the solver.
+    var frozen = urlMins;
+    var fit = null;        // the current timeline, null while times are off
+    var openKey = null;    // which time is open for editing
+    var timesOpen = false; // the show-times panel
+    var undo = null;       // the order before the last "Suggest order"
+    function halvesNow() {
+      var hs = [[]];
+      work.order.forEach(function (t) { if (t === INTERVAL) hs.push([]); else hs[hs.length - 1].push(t); });
+      var rest = [].concat.apply([], hs.slice(1));
+      return work.type === 'split' ? [hs[0], rest] : [hs[0].concat(rest)];
+    }
+    function computeFit() {
+      if (!work.times) { fit = null; return; }
+      var halves = halvesNow(), pins = work.pins;
+      var keys = HOST_KEYS.slice(0, halves.length).concat(halves[0], halves[1] || []);
+      if (frozen) {
+        if (keys.every(function (k) { return frozen[k] != null; })) { pins = {}; keys.forEach(function (k) { pins[k] = frozen[k]; }); }
+        else frozen = null;
+      }
+      fit = fitTimes({
+        shape: work.shape, start: work.start, end: work.end, brk: work.brk, gap: work.gap, pins: pins,
+        halves: halves.map(function (h) { return h.map(function (t) { return actFor(t, work.headliner, work.want); }); })
+      });
+    }
+    function fitRow(kind, key) {
+      for (var i = 0; fit && i < fit.rows.length; i++) {
+        var r = fit.rows[i];
+        if (r.kind === kind && (kind === 'break' || (kind === 'host' ? r.key : r.id) === key)) return r;
+      }
+      return null;
+    }
+    // Who does the spot that opens a half. A double headliner has no MC: each opens for the other.
+    function spotLabel(h) {
+      if (work.hosts.length || work.shape !== 'double') return 'Host';
+      var other = halvesNow()[1 - h] || [];
+      var who = other.filter(function (t) { return hasNorm(work.headliner, t); });
+      if (!who.length) who = other.slice(-1);
+      return who.length ? who.map(function (t) { return firstName(nameOf(t)); }).join(' & ') + ' opens' : 'Opener';
+    }
+
     var performers = work.order.filter(function (t) { return t !== INTERVAL; });
     if (!performers.length && !work.hosts.length) {
       root.appendChild(el('p', 'lineup-lab__empty', 'No acts yet - go back and add some comedians.'));
@@ -628,6 +1131,17 @@
       // Only keep headliners who are actually on the running order (drop any since removed).
       var bill = st.lineup.concat(st.first, st.second);
       st.headliner = work.headliner.filter(function (s) { return hasNorm(bill, s); });
+      st.shape = work.shape;
+      st.times = work.times;
+      st.want1 = bill.filter(function (s) { return work.want[s] === 1; });
+      st.want2 = bill.filter(function (s) { return work.want[s] === 2; });
+      if (work.times && fit) {
+        st.start = work.start; st.end = work.end; st.brk = work.brk; st.gap = work.gap;
+        st.mins = fit.mins;
+        st.pin = Object.keys(work.pins).filter(function (k) { return fit.mins[k] != null; });
+        st.fit = fit;                               // for the running-order text, never for a link
+        st.spots = [spotLabel(0), spotLabel(1)];
+      }
       return st;
     }
 
@@ -686,7 +1200,9 @@
         var iv = el('li', 'lineup-lab__row lineup-lab__interval');
         var ivMain = el('div', 'lineup-lab__row-main');
         ivMain.appendChild(el('span', 'lineup-lab__handle', '⠇'));
-        ivMain.appendChild(el('span', 'lineup-lab__interval-label', 'BREAK'));
+        var brkRow = fitRow('break');
+        ivMain.appendChild(el('span', 'lineup-lab__interval-label', brkRow ? 'BREAK · ' + brkRow.min + ' min' : 'BREAK'));
+        if (brkRow) ivMain.appendChild(el('span', 'lineup-lab__at', fmtClock(brkRow.at)));
         iv.appendChild(ivMain);
         var ic = el('div', 'lineup-lab__row-ctrls');
         var iu = button('lineup-lab__move', '↑'); iu.setAttribute('aria-label', 'Move break up'); iu.addEventListener('click', function () { move(idx, -1); });
@@ -708,6 +1224,17 @@
       if (u) { nm.href = u; nm.target = '_blank'; nm.rel = 'noopener'; nm.setAttribute('aria-label', 'Open ' + nameOf(token) + ' profile'); }
       if (hasNorm(work.headliner, token)) nm.appendChild(el('span', 'lineup-lab__star', ' ⭐'));
       main.appendChild(nm);
+      // The half this act asked for; loud when the order puts them in the other one.
+      var asked = work.want[token];
+      if (asked && work.type === 'split') {
+        var inHalf = work.order.indexOf(INTERVAL) >= 0 && work.order.indexOf(INTERVAL) < idx ? 2 : 1;
+        main.appendChild(el('span', 'lineup-lab__want' + (inHalf !== asked ? ' is-miss' : ''), asked === 1 ? 'asked 1st' : 'asked 2nd'));
+      }
+      var actRow = fitRow('act', token);
+      if (actRow) {
+        main.appendChild(el('span', 'lineup-lab__at', fmtClock(actRow.at)));
+        main.appendChild(timeChip(token, nameOf(token)));
+      }
       row.appendChild(main);
 
       // Controls line: move up/down, host (🎤), headliner (⭐), remove (✕) - all compact icons.
@@ -742,7 +1269,152 @@
       });
       ctr.appendChild(rm);
       row.appendChild(ctr);
+      if (actRow && openKey === token) row.appendChild(timeEditor(token, false));
       wireDrag(row, idx);
+      return row;
+    }
+
+    // The minutes of one act or host spot: a single chip per row. Tapping it opens the
+    // editor under the row, so the row itself stays as light as it was.
+    function timeChip(key, who) {
+      var m = fit.mins[key], pinned = work.pins[key] != null;
+      var b = button('lineup-lab__time' + (pinned ? ' is-pinned' : '') + (openKey === key ? ' is-open' : ''), m + ' min');
+      b.setAttribute('data-time', key);
+      b.setAttribute('aria-expanded', openKey === key ? 'true' : 'false');
+      b.setAttribute('aria-label', who + ': ' + m + ' minutes' + (pinned ? ', set by hand' : '') + '. Tap to change.');
+      b.title = pinned ? 'Set by hand' : 'Worked out for you: tap to change';
+      b.addEventListener('click', function () { openKey = openKey === key ? null : key; draw(); });
+      return b;
+    }
+    function timeEditor(key, isHost) {
+      var box = el('div', 'lineup-lab__timebox');
+      box.setAttribute('data-timebox', key);
+      var cur = fit.mins[key];
+      function set(v) { work.pins[key] = Math.max(0, Math.min(180, v)); rerender(); }
+      function tb(label, aria, on, fn) {
+        var b = button('lineup-lab__timebtn' + (on ? ' is-on' : ''), label);
+        b.setAttribute('aria-label', aria);
+        b.addEventListener('click', fn);
+        box.appendChild(b);
+        return b;
+      }
+      tb('−', 'One minute less', false, function () { set(cur - 1); });
+      (isHost ? [5, 8, 10, 12, 15] : [3, 5, 7, 10, 15, 20, 30]).forEach(function (p) {
+        tb(String(p), p + ' minutes', cur === p, function () { set(p); });
+      });
+      tb('+', 'One minute more', false, function () { set(cur + 1); });
+      if (work.pins[key] != null) {
+        tb('Auto', 'Let the tool work this time out again', false, function () { delete work.pins[key]; rerender(); })
+          .className += ' lineup-lab__timebtn--auto';
+      }
+      return box;
+    }
+    // The spot that opens a half (the host, or the other headliner on a double bill).
+    function buildSpotRow(h) {
+      var key = HOST_KEYS[h], r = fitRow('host', key);
+      if (!r) return null;
+      var li = el('li', 'lineup-lab__row lineup-lab__spot');
+      li.setAttribute('data-spot', key);
+      var main = el('div', 'lineup-lab__row-main');
+      main.appendChild(el('span', 'lineup-lab__handle lineup-lab__handle--fixed', '🎤'));
+      var label = spotLabel(h);
+      if (label === 'Host') label = work.hosts.length ? work.hosts.map(nameOf).join(' & ') + ' (host)' : 'Host spot';
+      main.appendChild(el('span', 'lineup-lab__name lineup-lab__name--spot', label));
+      main.appendChild(el('span', 'lineup-lab__at', fmtClock(r.at)));
+      main.appendChild(timeChip(key, label));
+      li.appendChild(main);
+      if (openKey === key) li.appendChild(timeEditor(key, true));
+      return li;
+    }
+
+    // Start, end, break and the show shape: one quiet line that opens into a small form.
+    function buildTimesBar() {
+      var wrap = el('div', 'lineup-lab__timesbar');
+      if (!work.times) {
+        var on = button('lineup-lab__linkbtn', '⏱ Add set times');
+        on.addEventListener('click', function () { work.times = true; rerender(); });
+        wrap.appendChild(on);
+        return wrap;
+      }
+      var det = el('details', 'lineup-lab__times');
+      det.open = timesOpen;
+      det.addEventListener('toggle', function () { timesOpen = det.open; });
+      det.appendChild(el('summary', 'lineup-lab__times-sum',
+        '⏱ ' + fmtClock(work.start) + ' to ' + fmtClock(work.end) + (work.type === 'split' ? ' · break ' + work.brk + ' min' : '') + ' · ' + shapeDef(work.shape).label));
+      var grid = el('div', 'lineup-lab__times-grid');
+      function field(label, input, name) {
+        var l = el('label', 'lineup-lab__field');
+        l.appendChild(el('span', 'lineup-lab__field-label', label));
+        input.className = 'lineup-lab__input';
+        input.setAttribute('data-field', name);
+        l.appendChild(input);
+        grid.appendChild(l);
+      }
+      var sel = el('select');
+      shapeNames().forEach(function (n) {
+        var o = el('option', '', shapeDef(n).label);
+        o.value = n; o.selected = n === work.shape;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { if (shapeDef(sel.value)) { work.shape = sel.value; rerender(); } });
+      field('Kind of show', sel, 'shape');
+      function timeInput(prop, label) {
+        var i = el('input'); i.type = 'time'; i.value = fmtClock(work[prop]);
+        i.addEventListener('change', function () { var v = parseHHMM(i.value); if (v != null) { work[prop] = v; rerender(); } });
+        field(label, i, prop);
+      }
+      function numInput(prop, label, max) {
+        var i = el('input'); i.type = 'number'; i.min = '0'; i.max = String(max); i.step = '1'; i.inputMode = 'numeric'; i.value = String(work[prop]);
+        i.addEventListener('change', function () { var v = parseFloat(i.value); if (isFinite(v) && v >= 0 && v <= max) { work[prop] = v; rerender(); } });
+        field(label, i, prop);
+      }
+      timeInput('start', 'Host on stage at');
+      timeInput('end', 'Show ends at');
+      numInput('brk', 'Break (min)', 60);
+      numInput('gap', 'Changeover (min)', 10);   // counted once after every act: the host's link
+      det.appendChild(grid);
+      var off = button('lineup-lab__linkbtn', 'Hide set times');
+      off.addEventListener('click', function () { work.times = false; openKey = null; rerender(); });
+      det.appendChild(off);
+      wrap.appendChild(det);
+      return wrap;
+    }
+    // Does it fit? One line, green or red, above and below the list.
+    function buildFitLine() {
+      var end = fmtClock(fit.endAt), text;
+      if (fit.over > 0) text = '⚠️ Ends about ' + end + ': ' + fit.over + ' min over. Shorten a set, drop a spot or move the end.';
+      else if (fit.over === 0) text = '✓ Ends ' + end + ', right on time.';
+      else text = '✓ Ends about ' + end + ', ' + (-fit.over) + ' min to spare.';
+      if (fit.squeezed) text += ' ' + fit.squeezed + (fit.squeezed === 1 ? ' set is' : ' sets are') + ' shorter than usual to fit.';
+      var p = el('p', 'lineup-lab__fit ' + (fit.over > 0 ? 'is-over' : 'is-ok'), text);
+      p.setAttribute('role', 'status');
+      return p;
+    }
+    function buildTools() {
+      var row = el('div', 'lineup-lab__tools');
+      var sug = button('lineup-lab__linkbtn', '🪄 Suggest order');
+      sug.title = 'Arrange the acts the way this kind of show usually runs';
+      sug.addEventListener('click', function () {
+        var before = { order: work.order.slice(), headliner: work.headliner.slice() };
+        var acts = work.order.filter(function (t) { return t !== INTERVAL; }).map(function (t) { return actFor(t, work.headliner, work.want); });
+        var p = arrange(acts, work.shape, work.type === 'split', work.gap);
+        work.order = work.type === 'split' ? p.halves[0].concat([INTERVAL], p.halves[1] || []) : p.halves[0].slice();
+        work.headliner = p.stars;
+        rerender();
+        undo = before;
+        draw();
+      });
+      row.appendChild(sug);
+      if (undo) {
+        var un = button('lineup-lab__linkbtn', '↩ Undo');
+        un.addEventListener('click', function () { work.order = undo.order; work.headliner = undo.headliner; rerender(); });
+        row.appendChild(un);
+      }
+      if (fit && Object.keys(work.pins).length) {
+        var auto = button('lineup-lab__linkbtn', '↺ All times to auto');
+        auto.addEventListener('click', function () { work.pins = {}; rerender(); });
+        row.appendChild(auto);
+      }
       return row;
     }
 
@@ -795,7 +1467,13 @@
       ul.setAttribute('role', 'list');
       var hasActs = work.order.filter(function (t) { return t !== INTERVAL; }).length;
       if (!hasActs) { ul.appendChild(el('li', 'lineup-lab__empty', 'No acts in the order yet.')); return ul; }
-      work.order.forEach(function (token, idx) { ul.appendChild(buildRow(token, idx)); });
+      var spot1 = fit && buildSpotRow(0);
+      if (spot1) ul.appendChild(spot1);
+      work.order.forEach(function (token, idx) {
+        ul.appendChild(buildRow(token, idx));
+        var spot2 = fit && token === INTERVAL && work.type === 'split' && buildSpotRow(1);
+        if (spot2) ul.appendChild(spot2);
+      });
       return ul;
     }
 
@@ -835,6 +1513,7 @@
       addCopy('🎟️ Copy direct ticket link', 'Straight to the tickets on Eventfrog, for anyone ready to buy.', function () { return absTicket(workToState()); }, { preview: true, empty: 'Pick a show first.' });
       addCopy('📣 Copy promo link', 'For posting the show - features the headliner.', function () { return absPromo(workToState(), false); }, { preview: true });
       addCopy('🙏 Copy thank-you link', 'For after the show.', function () { return absPromo(workToState(), true); }, { preview: true });
+      if (fit) addCopy('⏱ Copy Stage Timer link', 'Paste it into the Stage Timer on the tablet (host page, Setup): the lineup, the order and the minutes load in one go.', function () { return absLab(workToState()); }, { quiet: true });
       addCopy('🔖 Save lineup for later', 'Re-open this tool with everything as it is now - keep tweaking, or hand to a co-organizer.', function () { return absLab(workToState()); }, { quiet: true, preview: true });
 
       // Flyer launcher - builds a downloadable share image from the current lineup.
@@ -852,16 +1531,30 @@
       outputs.appendChild(flyerRow);
     }
 
+    // rerender() is for a change to the lineup (the solver takes the unpinned times back);
+    // draw() only repaints (opening a time, the first paint of a saved link).
     function rerender() {
+      frozen = null;
+      undo = null;
+      draw();
+    }
+    function draw() {
+      computeFit();
+      if (!fit) openKey = null;
       dynamic.textContent = '';
       flyerWrap.textContent = ''; // dismiss any open flyer so a stale image can't be downloaded after an edit
       dynamic.appendChild(buildFormatToggle());
+      dynamic.appendChild(buildTimesBar());
       dynamic.appendChild(buildHostSlot());
       var legend = el('p', 'lineup-lab__legend');
       legend.appendChild(el('span', 'lineup-lab__legend-item', '🎤 = Host (the MC; more than one is fine)'));
       legend.appendChild(el('span', 'lineup-lab__legend-item', '⭐ = Headliner (you can star more than one)'));
+      if (fit) legend.appendChild(el('span', 'lineup-lab__legend-item', '⏱ Tap a time to change it'));
       dynamic.appendChild(legend);
+      dynamic.appendChild(buildTools());
+      if (fit) dynamic.appendChild(buildFitLine());
       dynamic.appendChild(buildList());
+      if (fit && work.order.length > 5) dynamic.appendChild(buildFitLine());   // a long list: say it again at the bottom
       var updateRow = el('div', 'lineup-lab__actions');
       // Back must preserve in-progress edits (host/headliner/removals) just like Update does.
       var back = button('lineup-lab__back', '← Back');
@@ -875,7 +1568,7 @@
       buildOutputs();
       dynamic.appendChild(outputs);
     }
-    rerender();
+    draw();
   }
 
   // =========================================================================

@@ -157,7 +157,7 @@ date, title. Two things switch:
 The links above are produced for you by **Lineup Maker 2000**: `https://inyourfacecomedy.ch/lineup/`.
 It's a phone-first power tool for whoever is building a show. No login, no saving — the **entire
 lineup lives in the URL**, using the exact same params documented above (`show`, `headliner`,
-`host` (one slug or a comma list for co-hosts), `first`, `second`, `lineup`) plus two helpers (`type=flat|split`, `stage`). Share the link
+`host` (one slug or a comma list for co-hosts), `first`, `second`, `lineup`) plus two helpers (`type=flat|split`, `stage`) and the set-times params below. Share the link
 and you share the work.
 
 > **Not crawled / not indexed.** `/lineup/` carries `<meta robots noindex,nofollow>`, is excluded
@@ -168,8 +168,8 @@ and you share the work.
 
 1. **Pick the show.** Or deep-link straight in — `…/lineup/?show=brexiles` lands with the show
    already selected.
-2. **Pick the format** — straight line-up, hosted, or two halves.
-3. **Add the comedians** — type to search the roster by name, tap to add/remove.
+2. **Pick the shape** (five cards; the show's usual one first, tagged): open mic in two halves, two halves with equal spots, straight through, headliner show, double headliner. The card sets `type` and `shape`.
+3. **Add the comedians**: type to search the roster by name, tap to add/remove. On a two-half show each chip has a button that cycles either, 1st half, 2nd half (`want1`, `want2`). Continue proposes the running order (see "Set times").
 4. **Set the running order** — drag (on a laptop) or use the ↑/↓ buttons (rock-solid on a phone)
    to reorder. Tap **Host** to pull someone into the MC slot (tap it on a second act too for a
    co-hosted night: the link then carries `host=a,b`), **Headliner** to ⭐ the closer, and
@@ -187,6 +187,42 @@ and you share the work.
 
 The three shareable links carry UTM tags: `utm_source=instagram`, `utm_medium=social`, `utm_campaign=<show>-<yyyymmdd>` (the next date; just `<show>` when none is ahead) and `utm_content=tickets`, `promo` or `thankyou`. Instagram is the source because that is where these links get posted most; `docs/campaign-links.md` has the vocabulary. The editing link carries no tags (it is a tool link, not a visit).
 | 💬 Running order | Plain text: host or hosts first (`Hosts: A & B`), numbered acts, headliner ⭐, halves + interval, to paste straight into WhatsApp. |
+
+### Set times
+
+The order screen gives every act and every host spot its minutes, shows clock times and says in one line whether the show fits. The copied running order carries the minutes, and the editing link carries them too, so the Stage Timer tablet (`~/Code/personal/comedy_timer`) loads lineup, order and minutes from one pasted link.
+
+**Params** (all optional; only editing links carry them, never promo, thank-you or ticket links):
+
+| Param | Example | Meaning |
+|---|---|---|
+| `shape` | `shape=brew` | How the time is shared out: `brew`, `even`, `bill`, `double`. Absent: the show's `lineup_shape`, else `even`. |
+| `start`, `end` | `start=1950&end=2200` | When the host walks on and when the show ends, HHMM. Defaults: the post's `lineup_start` (else the next date's Eventfrog start, which is often the doors) and the next date's Eventfrog end. |
+| `brk`, `gap` | `brk=15&gap=1` | Break minutes; changeover minutes counted once after every act. |
+| `mins` | `mins=@1:13,@2:12,woocash:7,guest:Bob Smith:5` | `key:minutes`, split at the last colon. `@1` and `@2` are the host spots that open half 1 and half 2. Every act and spot is listed, so a reader needs no solver. |
+| `pin` | `pin=@1,woocash` | Times set by hand. The solver never changes them. |
+| `want1`, `want2` | `want2=joana` | Acts who asked for the first or second half. |
+| `times` | `times=0` | Set times hidden: no `mins`, the old text. |
+
+**Per show, on the post:** `lineup_shape: brew` (the usual shape, shown first on the shape step) and `lineup_start: "19:50"` (the real stage start). Both reach the tool through `_includes/iyf-catalogs.liquid` (`shape`, `stage`, plus `start` and `end` of the next calendar date).
+
+**The solver** is four pure functions at the top of `assets/js/lineup-maker-2000.js`, tested in `assets/js/__tests__/lineup-maker-2000.times.unit.test.ts`:
+
+- `fitTimes(plan)` gives the minutes. Each act has a ladder from the wished time down to the least the tool gives by itself (`setLadder`); each shape has a host range per half (`shapeDef`). Too long: the host goes to the least first, then acts step down, lowest rank first. Spare minutes go to the host up to the most. What still does not fit is reported as minutes over; nothing is squeezed past its ladder.
+- `arrange(acts, shape, split, gap)` proposes the order for a fresh bill from each comedian's Grist priority (High, Medium, Low; guests count as Low) and the half they asked for.
+- `placeAct(...)` slots a late addition in before the closer of a half; nobody else moves.
+- `orderText(...)` writes the WhatsApp text.
+
+| Shape | Acts | Host spot per half |
+|---|---|---|
+| `brew` | First half 5; its opener and closer 7 (5 when Low, squeezed to 5 first). Second half 10 (5 when Low; squeezed to 7, Medium before High, the closer last). Starred act 15. | 10 to 15 |
+| `even` | Everyone the same: the largest of 15, 12, 10, 8, 7, 6, 5 that fits. Starred act 20. | 5 to 10 |
+| `bill` | Headliner (starred, else the strongest act) 30, down to 20. Openers equal: 15 down to 5. | 5 to 10, then 3 to 5 |
+| `double` | Two starred acts, 30 each (down to 20), one per half. The spot that opens a half is done by the other headliner. | 5 to 10 |
+
+**Arranging, in words.** `brew`: Low acts and "1st half" acts go before the break; "2nd half" acts go after it unless they are Low; the strongest flexible acts fill the second half until the two halves are closest in length. Each half opens on its strongest act; the first half closes on its next strongest; the strongest of the night closes the show. Equal acts keep the order they were picked in. The show's regular host (`hosts:` on the post) takes the host slot when exactly one of them is on the bill.
+
+**Editing rules.** A saved link that names a time for everything is shown exactly as saved. The first change to the lineup (a move, a removal, a new time, a new end) hands every unpinned time back to the solver. "Suggest order" runs `arrange` on the current bill; "Undo" restores the order before it.
 
 **Implementation:** `assets/js/lineup-maker-2000.js` (the tool) and `pages/lineup.md` (the page + its two
 build-time catalogs: shows and the full comedian roster). Copy/labels are plain strings near the

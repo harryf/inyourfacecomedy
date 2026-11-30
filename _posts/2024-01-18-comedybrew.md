@@ -16,6 +16,8 @@ hosts:
   - "harryf.cks"
   - "martinadoescomedy"
 event_type: series
+lineup_shape: brew
+lineup_start: "19:50"
 venue_slug: robins
 recurrence_day: Thursday
 recurrence_time: "19:30"

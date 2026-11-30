@@ -19,6 +19,12 @@ export type ShowCat = {
   img?: string;
   next?: string;
   venue_ig?: string;
+  /** Set times: the show's usual shape, regular hosts, and the next date's start and end. */
+  shape?: string;
+  stage?: string;
+  hosts?: string[];
+  start?: string;
+  end?: string;
 };
 
 /** Read a script from assets/js once; the returned source is re-runnable. */
@@ -54,6 +60,11 @@ function showsCatalogJSON(shows: ShowCat[]): string {
       img: s.img ?? "",
       next: s.next ?? "",
       venue_ig: s.venue_ig ?? "",
+      shape: s.shape ?? "",
+      stage: s.stage ?? "",
+      hosts: s.hosts ?? null,
+      start: s.start ?? "",
+      end: s.end ?? "",
     })),
   );
 }
@@ -85,14 +96,14 @@ export function buildComediansDOM(opts: { shows?: ShowCat[]; comedians?: string[
 /** Build the /lineup/ page DOM: #lineup-lab root + shows catalog + comedians catalog. */
 export function buildLineupDOM(opts: {
   shows?: ShowCat[];
-  comedians?: { slug: string; name: string; url?: string; instagram?: string }[];
+  comedians?: { slug: string; name: string; url?: string; instagram?: string; priority?: string }[];
   origin?: string;
 } = {}): void {
   const shows = opts.shows ?? [];
   const comedians = opts.comedians ?? [];
   const origin = opts.origin ?? "https://inyourfacecomedy.ch";
   const comediansJSON = JSON.stringify(
-    comedians.map((c) => ({ slug: c.slug, name: c.name, url: c.url ?? "/comedians/" + c.slug + "/", instagram: c.instagram ?? "" })),
+    comedians.map((c) => ({ slug: c.slug, name: c.name, url: c.url ?? "/comedians/" + c.slug + "/", instagram: c.instagram ?? "", priority: c.priority ?? "" })),
   );
   document.body.innerHTML =
     `<div id="lineup-lab" class="lineup-lab" data-origin="${origin}"></div>` +

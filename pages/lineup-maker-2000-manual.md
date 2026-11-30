@@ -54,7 +54,15 @@ Open the link and you land on a list of the shows coming up. Tap the one you are
 
 <h2 class="lm__stage" id="stage-2"><span>2</span> Whole show, or two halves</h2>
 
-Now pick the shape of the night. A straight run, or a show split into two halves with a break in the middle. Pick whichever one matches your show. A night like Comedy Brew runs in two halves, so you would pick the one with the break.
+Now pick the shape of the night. The shape tells the tool how to share out the stage time, so it can suggest set times for you later. There are five:
+
+- **Open mic, two halves.** Comedy Brew. Short spots before the break, longer spots for the experienced acts after it.
+- **Two halves, equal spots.** Jokes, Jokes, Jokes. A break in the middle and everyone gets the same time.
+- **Straight through.** No break, everyone gets the same time.
+- **Headliner show.** Openers, a break, then one long set.
+- **Double headliner.** Two long sets with a break between. Each headliner does a short opener for the other.
+
+If the show has a usual shape, it sits at the top with a yellow tag. Tap it and move on. (The screenshot is from before the set times arrived, so it shows two choices.)
 
 ![Lineup Maker 2000, Stage 2: choose a straight show or a show with two halves and a break.](/assets/img/lineup-manual/2_lineup_maker_2000.png){:.lm__shot}
 
@@ -92,9 +100,32 @@ Two more handles sit on each name. The little **microphone** makes that comedian
 
 ### Where does the break go?
 
-If you picked the two-halves show, the **BREAK** starts at the bottom of the list. Drag it up to the right spot between the comedians. Wherever you drop it is where it shows up when you copy the running order. The next screenshot shows the copy.
+If you picked a show with two halves, the tool has already put the **BREAK** where the halves balance. Drag it, or use its arrows, to move it. Wherever you drop it is where it shows up when you copy the running order. The next screenshot shows the copy.
 
 ![Lineup Maker 2000, Stage 4: drag the BREAK up the list to set where the interval falls.](/assets/img/lineup-manual/6_lineup_maker_2000.png){:.lm__shot}
+
+### Who asked for which half?
+
+Comedians often have another show the same night, so they ask for the first half or the second. On Stage 3, on a show with two halves, every name you add carries a small button that says **either**. Tap it once for **1st half**, twice for **2nd half**, a third time to go back.
+
+When you continue, the running order is already made for you: a strong act at the top of each half, the strongest at the end of the night, and everyone in the half they asked for. One exception on an open mic: newer acts go before the break even when they asked for the second half. Their row says **asked 2nd** in orange, so you see it and can move them yourself.
+
+Do not like the order? Move people as before. Want the tool to try again after your changes? **Suggest order**, and **Undo** if you liked yours better.
+
+### Set times
+
+Every row on Stage 4 now carries a time: **5 min**, **7 min**, **10 min**. The host has a row at the top of each half too. The tool works these out from the shape of the show. On an open mic that means 5 minutes before the break, 7 for the act who opens and the act who closes the first half, 10 for the experienced acts after the break, and 10 to 15 for the host each time.
+
+One line above the list tells you whether the night fits:
+
+- **Green:** "Ends 22:00, right on time", or a few minutes to spare.
+- **Red:** "Ends about 22:06: 6 min over". The tool has already squeezed what it is allowed to squeeze (the host down to 10, the 7s down to 5). Now it is your call: shorten a set, drop a spot or move the end.
+
+To change a time, tap it. A row of numbers opens. Pick one, or nudge with minus and plus. A time you set yourself gets a solid yellow edge and the tool never touches it again; **Auto** hands it back. A dashed edge means the tool worked it out.
+
+Someone drops out on the day? Remove them. The host spots stretch and the line stays green. Someone drops in? Go back, add them, continue: the order stays as it was and the new name slots in.
+
+The line that starts with a small clock, right under the two big buttons, holds the start, the end, the break and the changeover (the minute the host needs between acts). Tap **Change** to edit them, or **Hide set times** if your show does not need any of this.
 
 <p class="lm__q">How do I get this into WhatsApp?</p>
 
@@ -108,18 +139,24 @@ You get clean text like this:
 🎤 Comedy Brew - Thu · 4 Jun
 Host: Martina
 
-First half:
-1. Andrea Ramírez
-2. Some New Comedian
-3. Jack Roberts
+First half, 19:50:
+Host: 15 min
+1. Andrea Ramírez - 7 min
+2. Some New Comedian - 5 min
+3. Jack Roberts - 7 min
 
-BREAK
+BREAK 15 min, about 20:27
 
-Second half:
-4. Chris Darwa
-5. Domenico
-6. Harry Fücks
+Second half, about 20:42:
+Host: 15 min
+4. Chris Darwa - 10 min
+5. Domenico - 10 min
+6. Harry Fücks - 10 min
+
+Ends about 21:30
 ```
+
+With set times hidden you get the same text without the minutes and the clock times.
 
 ### The three links and the flyer
 
