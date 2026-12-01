@@ -3,22 +3,22 @@
  "title": "Mike Casa",
  "ticket_url": "https://eventfrog.ch/en/p/comedy/comedy-cabaret/2-dec-12-tickets-left-mike-casa-show-robin-s-zurich-zuerich-7507006161725486601.html",
  "event_type": "one-off",
- "generated_at": "2026-11-30T09:20:01.809Z",
+ "generated_at": "2026-12-01T09:20:01.192Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-11-30",
- "complete_through": "2026-11-28",
+ "through": "2026-12-01",
+ "complete_through": "2026-11-29",
  "totals": {
-  "clicks": 19,
+  "clicks": 20,
   "redirect": 0,
-  "click": 19,
-  "clicks_30d": 9,
+  "click": 20,
+  "clicks_30d": 10,
   "redirect_30d": 0,
-  "click_30d": 9,
-  "views": 98,
+  "click_30d": 10,
+  "views": 101,
   "views_30d": 58,
-  "sessions": 93,
-  "sessions_30d": 56,
+  "sessions": 96,
+  "sessions_30d": 57,
   "broken_links": 0,
   "untagged": 0
  },
@@ -788,14 +788,22 @@
    "redirect": 0,
    "click": 0,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-11-30",
    "redirect": 0,
+   "click": 1,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-01",
+   "redirect": 0,
    "click": 0,
-   "views": 0,
+   "views": 2,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -805,8 +813,15 @@
    "source": "google",
    "medium": "organic",
    "clicks": 10,
-   "views": 41,
-   "sessions": 35
+   "views": 43,
+   "sessions": 37
+  },
+  {
+   "source": "(direct)",
+   "medium": "(none)",
+   "clicks": 3,
+   "views": 25,
+   "sessions": 26
   },
   {
    "source": "IN YOUR FACE Comedy",
@@ -821,13 +836,6 @@
    "clicks": 3,
    "views": 4,
    "sessions": 4
-  },
-  {
-   "source": "(direct)",
-   "medium": "(none)",
-   "clicks": 2,
-   "views": 24,
-   "sessions": 25
   },
   {
    "source": "bing",
