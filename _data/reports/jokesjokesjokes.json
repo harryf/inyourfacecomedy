@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-01T09:20:01.192Z",
+ "generated_at": "2026-12-02T09:20:02.107Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-01",
- "complete_through": "2026-11-29",
+ "through": "2026-12-02",
+ "complete_through": "2026-11-30",
  "totals": {
-  "clicks": 1638,
-  "redirect": 1483,
-  "click": 155,
-  "clicks_30d": 1112,
-  "redirect_30d": 1043,
-  "click_30d": 69,
-  "views": 224,
-  "views_30d": 103,
-  "sessions": 214,
-  "sessions_30d": 98,
+  "clicks": 1706,
+  "redirect": 1547,
+  "click": 159,
+  "clicks_30d": 1152,
+  "redirect_30d": 1080,
+  "click_30d": 72,
+  "views": 230,
+  "views_30d": 106,
+  "sessions": 222,
+  "sessions_30d": 103,
   "broken_links": 0,
   "untagged": 0
  },
@@ -796,14 +796,22 @@
    "redirect": 69,
    "click": 1,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-01",
-   "redirect": 9,
-   "click": 2,
-   "views": 1,
+   "redirect": 68,
+   "click": 6,
+   "views": 7,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-02",
+   "redirect": 5,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -812,35 +820,35 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1430,
+   "clicks": 1491,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 79,
-   "views": 65,
-   "sessions": 62
+   "clicks": 81,
+   "views": 67,
+   "sessions": 64
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 53,
+   "clicks": 56,
    "views": 6,
    "sessions": 7
   },
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 25,
-   "views": 58,
-   "sessions": 58
+   "clicks": 26,
+   "views": 60,
+   "sessions": 61
   },
   {
    "source": "guidle",
    "medium": "referral",
-   "clicks": 22,
+   "clicks": 23,
    "views": 34,
    "sessions": 30
   },
@@ -915,6 +923,20 @@
    "sessions": 39
   },
   {
+   "source": "mail.google.com",
+   "medium": "referral",
+   "clicks": 0,
+   "views": 1,
+   "sessions": 2
+  },
+  {
+   "source": "l.facebook.com",
+   "medium": "referral",
+   "clicks": 0,
+   "views": 1,
+   "sessions": 1
+  },
+  {
    "source": "mailchi.mp",
    "medium": "referral",
    "clicks": 0,
@@ -927,9 +949,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 962,
+   "clicks": 1023,
    "first": "2026-10-13",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "content": [
     {
      "content": "52679097035400",
@@ -937,19 +959,19 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 104
+     "clicks": 123
     },
     {
      "content": "52691430067000",
-     "clicks": 72
+     "clicks": 108
     },
     {
      "content": "52683271279600",
-     "clicks": 32
+     "clicks": 33
     },
     {
      "content": "52683614964400",
-     "clicks": 28
+     "clicks": 29
     }
    ]
   },
@@ -964,6 +986,20 @@
     {
      "content": "52686062235600",
      "clicks": 439
+    }
+   ]
+  },
+  {
+   "campaign": "jokesjokesjokes-20261201",
+   "source": "instagram",
+   "medium": "social",
+   "clicks": 8,
+   "first": "2026-11-30",
+   "last": "2026-12-01",
+   "content": [
+    {
+     "content": "tickets",
+     "clicks": 8
     }
    ]
   },
@@ -991,18 +1027,13 @@
    ]
   },
   {
-   "campaign": "jokesjokesjokes-20261201",
-   "source": "instagram",
-   "medium": "social",
-   "clicks": 6,
-   "first": "2026-11-30",
-   "last": "2026-11-30",
-   "content": [
-    {
-     "content": "tickets",
-     "clicks": 6
-    }
-   ]
+   "campaign": "jokesjokesjokes",
+   "source": "guidle",
+   "medium": "referral",
+   "clicks": 5,
+   "first": "2026-09-15",
+   "last": "2026-12-01",
+   "content": []
   },
   {
    "campaign": "jokesjokesjokes",
@@ -1026,15 +1057,6 @@
      "clicks": 5
     }
    ]
-  },
-  {
-   "campaign": "jokesjokesjokes",
-   "source": "guidle",
-   "medium": "referral",
-   "clicks": 4,
-   "first": "2026-09-15",
-   "last": "2026-11-23",
-   "content": []
   },
   {
    "campaign": "jokesjokesjokes-20260915",

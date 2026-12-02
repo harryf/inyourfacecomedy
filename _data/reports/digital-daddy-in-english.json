@@ -3,22 +3,22 @@
  "title": "Digital Daddy (in English)",
  "ticket_url": "https://eventfrog.ch/en/p/comedy/comedy-cabaret/digital-daddy-in-english-zuerich-7521622493477487873.html",
  "event_type": "one-off",
- "generated_at": "2026-12-01T09:20:01.192Z",
+ "generated_at": "2026-12-02T09:20:02.107Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-01",
- "complete_through": "2026-11-29",
+ "through": "2026-12-02",
+ "complete_through": "2026-11-30",
  "totals": {
-  "clicks": 5,
+  "clicks": 7,
   "redirect": 0,
-  "click": 5,
-  "clicks_30d": 4,
+  "click": 7,
+  "clicks_30d": 6,
   "redirect_30d": 0,
-  "click_30d": 4,
-  "views": 6,
-  "views_30d": 5,
-  "sessions": 6,
-  "sessions_30d": 5,
+  "click_30d": 6,
+  "views": 7,
+  "views_30d": 6,
+  "sessions": 7,
+  "sessions_30d": 6,
   "broken_links": 0,
   "untagged": 0
  },
@@ -796,11 +796,19 @@
    "redirect": 0,
    "click": 0,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-01",
+   "redirect": 0,
+   "click": 2,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-02",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -812,9 +820,9 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 3,
-   "views": 1,
-   "sessions": 1
+   "clicks": 5,
+   "views": 2,
+   "sessions": 2
   },
   {
    "source": "(direct)",

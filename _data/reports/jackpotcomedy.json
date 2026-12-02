@@ -3,22 +3,22 @@
  "title": "Jackpot Comedy",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html",
  "event_type": "series",
- "generated_at": "2026-12-01T09:20:01.192Z",
+ "generated_at": "2026-12-02T09:20:02.107Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-01",
- "complete_through": "2026-11-29",
+ "through": "2026-12-02",
+ "complete_through": "2026-11-30",
  "totals": {
-  "clicks": 1248,
-  "redirect": 1137,
-  "click": 111,
-  "clicks_30d": 351,
-  "redirect_30d": 316,
-  "click_30d": 35,
-  "views": 279,
+  "clicks": 1282,
+  "redirect": 1167,
+  "click": 115,
+  "clicks_30d": 380,
+  "redirect_30d": 341,
+  "click_30d": 39,
+  "views": 282,
   "views_30d": 78,
-  "sessions": 259,
-  "sessions_30d": 69,
+  "sessions": 261,
+  "sessions_30d": 67,
   "broken_links": 0,
   "untagged": 0
  },
@@ -796,12 +796,20 @@
    "redirect": 16,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-01",
-   "redirect": 4,
+   "redirect": 27,
+   "click": 4,
+   "views": 3,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-02",
+   "redirect": 7,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -812,16 +820,16 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1099,
+   "clicks": 1129,
    "views": 3,
    "sessions": 2
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 61,
-   "views": 116,
-   "sessions": 106
+   "clicks": 63,
+   "views": 118,
+   "sessions": 107
   },
   {
    "source": "instagram",
@@ -833,7 +841,7 @@
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 21,
+   "clicks": 22,
    "views": 72,
    "sessions": 71
   },
@@ -866,6 +874,13 @@
    "sessions": 6
   },
   {
+   "source": "bing",
+   "medium": "organic",
+   "clicks": 2,
+   "views": 2,
+   "sessions": 2
+  },
+  {
    "source": "noky",
    "medium": "referral",
    "clicks": 2,
@@ -885,13 +900,6 @@
    "clicks": 2,
    "views": 0,
    "sessions": 0
-  },
-  {
-   "source": "bing",
-   "medium": "organic",
-   "clicks": 1,
-   "views": 2,
-   "sessions": 2
   },
   {
    "source": "teams.public.onecdn.static.microsoft",
@@ -934,6 +942,13 @@
    "clicks": 0,
    "views": 1,
    "sessions": 1
+  },
+  {
+   "source": "l.facebook.com",
+   "medium": "referral",
+   "clicks": 0,
+   "views": 1,
+   "sessions": 1
   }
  ],
  "by_campaign": [
@@ -941,13 +956,13 @@
    "campaign": "jackpotcomedy",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1099,
+   "clicks": 1129,
    "first": "2026-08-30",
-   "last": "2026-12-01",
+   "last": "2026-12-02",
    "content": [
     {
      "content": "6964168949947",
-     "clicks": 1070
+     "clicks": 1100
     }
    ]
   },
