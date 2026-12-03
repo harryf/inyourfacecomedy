@@ -180,3 +180,51 @@ stadtbibliothek-katharinen:
   city: "St. Gallen"
   country: "CH"
   # website + google_maps_url: add by hand (not in EventFrog data)
+
+rudolf-steiner-schule:
+  name: "Rudolf Steiner Schule"
+  street: "Ittigenstrasse 31"
+  postal_code: "3063"
+  city: "Ittigen"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+kupferschmiede-g-terstrasse-20-3550-langnau:
+  name: "Kupferschmiede, Güterstrasse 20, 3550 Langnau"
+  street: "Güterstrasse 20"
+  postal_code: "3550"
+  city: "Langnau im Emmental"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+mythenforum-schwyz:
+  name: "Mythenforum Schwyz"
+  street: "Reichsstrasse 12"
+  postal_code: "6430"
+  city: "Schwyz"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+m-venpick-hotel-z-rich-regensdorf:
+  name: "Mövenpick Hotel Zürich-Regensdorf"
+  street: "Im Zentrum 2 2"
+  postal_code: "8105"
+  city: "Regensdorf"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+musikschule-konservatorium-z-rich:
+  name: "Musikschule Konservatorium Zürich"
+  street: "Florhofgasse, 6"
+  postal_code: "8001"
+  city: "Zürich"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+kirche-st-johann:
+  name: "Kirche St. Johann"
+  street: "Kirchhofplatz, 7"
+  postal_code: "8200"
+  city: "Schaffhausen"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
