@@ -3,22 +3,22 @@
  "title": "Random Facts Exchange",
  "ticket_url": "https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html",
  "event_type": "series",
- "generated_at": "2026-12-02T09:20:02.107Z",
+ "generated_at": "2026-12-03T09:20:01.494Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-02",
- "complete_through": "2026-11-30",
+ "through": "2026-12-03",
+ "complete_through": "2026-12-01",
  "totals": {
-  "clicks": 85,
+  "clicks": 88,
   "redirect": 0,
-  "click": 85,
-  "clicks_30d": 29,
+  "click": 88,
+  "clicks_30d": 31,
   "redirect_30d": 0,
-  "click_30d": 29,
-  "views": 163,
-  "views_30d": 46,
-  "sessions": 153,
-  "sessions_30d": 41,
+  "click_30d": 31,
+  "views": 166,
+  "views_30d": 49,
+  "sessions": 156,
+  "sessions_30d": 44,
   "broken_links": 0,
   "untagged": 0
  },
@@ -804,11 +804,19 @@
    "redirect": 0,
    "click": 4,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-02",
+   "redirect": 0,
+   "click": 3,
+   "views": 3,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-03",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -820,16 +828,16 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 50,
+   "clicks": 51,
    "views": 88,
    "sessions": 81
   },
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 13,
-   "views": 17,
-   "sessions": 17
+   "clicks": 14,
+   "views": 18,
+   "sessions": 18
   },
   {
    "source": "chatgpt.com",
@@ -846,17 +854,17 @@
    "sessions": 1
   },
   {
+   "source": "ecosia.org",
+   "medium": "organic",
+   "clicks": 4,
+   "views": 7,
+   "sessions": 6
+  },
+  {
    "source": "IN YOUR FACE Comedy",
    "medium": "email",
    "clicks": 4,
    "views": 4,
-   "sessions": 4
-  },
-  {
-   "source": "ecosia.org",
-   "medium": "organic",
-   "clicks": 3,
-   "views": 5,
    "sessions": 4
   },
   {
