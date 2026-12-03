@@ -5,37 +5,9 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-02T08:00:01+00:00'
-event_count: 56
+generated_at: '2026-12-03T08:00:01+00:00'
+event_count: 65
 events:
-- show: mike-casa
-  name: Mike Casa
-  title: Mike Casa • Stand-up Comedy Show at ROBIN's Zürich • 2 December 2026
-  url: "/mike-casa/"
-  date: '2026-12-02'
-  start: '2026-12-02T19:30:00+01:00'
-  end: '2026-12-02T21:30:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN'S Coffee
-  price_chf: 39
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/2-dec-sold-out-mike-casa-show-robin-s-zurich-zuerich-7507006161725486601.html
-  eventfrog_name: '2 DEC: [SOLD OUT] Mike Casa Show @ROBIN''S ZURICH!'
-- show: jackpotcomedy
-  name: Jackpot Comedy
-  title: Jackpot Comedy - downstairs @ OTRO
-  url: "/jackpotcomedy/"
-  date: '2026-12-02'
-  start: '2026-12-02T20:00:00+01:00'
-  end: '2026-12-02T22:00:00+01:00'
-  venue: otro
-  venue_name: Bar OTRO
-  location: OTRO - Cocktailbar Zürich
-  price_chf: 0
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7512798497231377139.html
-  eventfrog_name: Jackpot Comedy
 - show: randomfactsexchange
   name: Random Facts Exchange
   title: Random Facts Exchange - the Science Comedy Show in Zürich
@@ -63,6 +35,59 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-the-group-chat-needed-a-plan-zuerich-7466832257447133527.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: The group chat needed a plan'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-04'
+  start: '2026-12-04T23:00:00+01:00'
+  venue: karma-club
+  venue_name: Karma Club
+  location: Karma Club
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/partys/charts-open-format/pulso-bern-7524097496827591518.html
+  eventfrog_name: PULSO
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-05'
+  start: '2026-12-05T19:00:00+01:00'
+  end: '2026-12-06T02:00:00+01:00'
+  venue: musikzentrum-sedel
+  venue_name: Musikzentrum Sedel
+  location: Musikzentrum Sedel
+  price_chf: 35
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/hard-rock-heavy-metal/gathering-of-sick-pt4-black-darkmetal-night-emmenbruecke-7461407057721187593.html
+  eventfrog_name: Gathering of Sick pt4, Black & Darkmetal Night
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-05'
+  start: '2026-12-05T20:00:00+01:00'
+  venue: bbc-butterbarcafe
+  venue_name: BBC butterbarcafe
+  location: BBC butterbarcafe
+  price_chf: 10
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/partys/country-folk/nashville-party-country-night-im-bbc-gossau-7516404627912318259.html
+  eventfrog_name: Nashville Party - Country Night im BBC
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-05'
+  start: '2026-12-05T22:00:00+01:00'
+  venue: club-cello-ehem-singer-klub
+  venue_name: Club Cello (ehem. Singer Klub)
+  location: Club Cello (ehem. Singer Klub)
+  price_chf: 10
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/partys/disco/dose-vol-01-basel-7526693815861693897.html
+  eventfrog_name: DOSE – VOL. 01
 - show: pulpnonfiction
   name: Pulp Non-Fiction
   title: Pulp Non-Fiction - Storytelling Open Mic Zürich
@@ -91,6 +116,18 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165888107299.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-09'
+  start: '2026-12-09T20:00:00+01:00'
+  venue: lady-evelyn-kulturelle-kulinarische-geschichten
+  venue_name: Lady Evelyn - kulturelle & kulinarische Geschichten
+  location: Lady Evelyn - kulturelle & kulinarische Geschichten
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/folk/gipsy-rufina-i-thun-7517833506279399665.html
+  eventfrog_name: GIPSY RUFINA (I)
 - show: jackpotcomedy
   name: Jackpot Comedy
   title: Jackpot Comedy - downstairs @ OTRO
@@ -105,6 +142,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7512798703465316750.html
   eventfrog_name: Jackpot Comedy
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-10'
+  start: '2026-12-10T18:00:00+01:00'
+  end: '2026-12-10T21:00:00+01:00'
+  venue: antikenmuseum-basel
+  venue_name: Antikenmuseum Basel
+  location: Antikenmuseum Basel
+  price_chf: 108
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/kurse-seminare/kunst-kultur/workshop-keramik-apero-basel-7523301663261632265.html
+  eventfrog_name: 'Workshop: Keramik & Apéro'
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -119,6 +170,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-have-you-actually-been-zuerich-7466832348371257785.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Have you actually been?'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-10'
+  start: '2026-12-10T19:45:00+01:00'
+  end: '2026-12-10T22:00:00+01:00'
+  venue: plaza-klub-z-rich
+  venue_name: Plaza Klub Zürich
+  location: Plaza Klub Zürich
+  price_chf: 22
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/lesung-literatur/poetry-slam/chreis-cheib-slam-3-zuerich-7506682876991174788.html
+  eventfrog_name: 'Chreis Cheib Slam #3'
 - show: latarima
   name: La Tarima
   title: La Tarima - Comedia en Español
@@ -133,6 +198,61 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/la-tarima-comedia-en-espanol-zurich-zuerich-7472022011318929691.html
   eventfrog_name: La Tarima - Comedia en Español - ZURICH
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-11'
+  start: '2026-12-11T18:30:00+01:00'
+  end: '2026-12-11T20:30:00+01:00'
+  venue: stadtbibliothek-katharinen
+  venue_name: Stadtbibliothek Katharinen
+  location: Stadtbibliothek Katharinen
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/fuehrungen-vortraege/geschichte-gesellschaft/sudan-einblick-in-eine-vergessene-humanitaere-krise-st-gallen-7524460435329788727.html
+  eventfrog_name: Sudan - Einblick in eine vergessene humanitäre Krise
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-11'
+  start: '2026-12-11T20:00:00+01:00'
+  end: '2026-12-11T22:00:00+01:00'
+  venue: streaminghall-ch
+  venue_name: Streaminghall.ch
+  location: Streaminghall.ch
+  price_chf: 20
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/jazz-blues/rotosphere-ch-chur-7486790938339051617.html
+  eventfrog_name: Rotosphere (CH)
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-13'
+  start: '2026-12-13T14:30:00+01:00'
+  end: '2026-12-13T23:00:00+01:00'
+  venue: thadam-stedo-tamil-gala-dinner-night
+  venue_name: THADAM - STEDO Tamil Gala Dinner Night
+  location: THADAM - STEDO Tamil Gala Dinner Night
+  price_chf: 50
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/essen-trinken/dinner-event/thadam-stedo-tamil-gala-dinner-night-bern-7523072480887488573.html
+  eventfrog_name: THADAM - STEDO Tamil Gala Dinner Night
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-13'
+  start: '2026-12-13T17:00:00+01:00'
+  end: '2026-12-13T18:45:00+01:00'
+  venue: egw-zentrum-hasle-r-gesau
+  venue_name: EGW Zentrum Hasle Rügesau
+  location: EGW Zentrum Hasle Rügesau
+  price_chf: 15
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/gospel/christmas-gospel-nights-2026-rueegsauschachen-rueegsauschachen-7519408700123020271.html
+  eventfrog_name: 'Christmas Gospel Nights 2026 : Rüegsauschachen'
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -147,20 +267,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165938438986.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
-- show: jackpotcomedy
-  name: Jackpot Comedy
-  title: Jackpot Comedy - downstairs @ OTRO
-  url: "/jackpotcomedy/"
-  date: '2026-12-16'
-  start: '2026-12-16T20:00:00+01:00'
-  end: '2026-12-16T22:00:00+01:00'
-  venue: otro
-  venue_name: Bar OTRO
-  location: OTRO - Cocktailbar Zürich
-  price_chf: 0
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7513927110353783017.html
-  eventfrog_name: Jackpot Comedy
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -175,6 +281,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7478864081170004456.html
   eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
+- show: jackpotcomedy
+  name: Jackpot Comedy
+  title: Jackpot Comedy - downstairs @ OTRO
+  url: "/jackpotcomedy/"
+  date: '2026-12-16'
+  start: '2026-12-16T20:00:00+01:00'
+  end: '2026-12-16T22:00:00+01:00'
+  venue: otro
+  venue_name: Bar OTRO
+  location: OTRO - Cocktailbar Zürich
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7513927110353783017.html
+  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -793,7 +913,8 @@ events:
   eventfrog_name: 'Comedy Brew, English Stand-Up: Skipped the beach? Good call'
 unresolved: []
 no_upcoming:
-- show: gratis-zum-mitnehmen
-  ticket_url: https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html
-  resolved_to: https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html
-  reason: resolved but no event links found at https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html
+- show: mike-casa
+  ticket_url: https://eventfrog.ch/en/p/theatre-stage/comedy-cabaret/2-dec-mike-casa-stand-up-comedy-show-robin-s-zurich-7507006161725486601.html
+  resolved_to: https://eventfrog.ch/en/p/comedy/comedy-cabaret/2-dec-sold-out-mike-casa-show-robin-s-zurich-zuerich-7507006161725486601.html
+  reason: resolved but 0 future events — ticket_url may point at one past event instead
+    of the series

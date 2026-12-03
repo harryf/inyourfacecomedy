@@ -93,3 +93,90 @@ yaman-caf-bar:
   country: "CH"
   instagram: "yaman_cafebar"
   # website + google_maps_url: add by hand (not in EventFrog data)
+
+musikzentrum-sedel:
+  name: "Musikzentrum Sedel"
+  street: "Sedelhof 2"
+  postal_code: "6020"
+  city: "Emmen"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+karma-club:
+  name: "Karma Club"
+  street: "Aarbergergasse 61"
+  postal_code: "3011"
+  city: "Bern"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+egw-zentrum-hasle-r-gesau:
+  name: "EGW Zentrum Hasle Rügesau"
+  street: "Lützelflühstrasse 21"
+  postal_code: "3415"
+  city: "Rüegsau"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+club-cello-ehem-singer-klub:
+  name: "Club Cello (ehem. Singer Klub)"
+  street: "Marktplatz 34"
+  postal_code: "4001"
+  city: "Basel"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+thadam-stedo-tamil-gala-dinner-night:
+  name: "THADAM - STEDO Tamil Gala Dinner Night"
+  street: "Bümplizstrasse 119 119"
+  postal_code: "3018"
+  city: "Bern"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+plaza-klub-z-rich:
+  name: "Plaza Klub Zürich"
+  street: "Badenerstrasse 109"
+  postal_code: "8004"
+  city: "Zürich"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+bbc-butterbarcafe:
+  name: "BBC butterbarcafe"
+  postal_code: "9200"
+  city: "Gossau"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+antikenmuseum-basel:
+  name: "Antikenmuseum Basel"
+  street: "St. Alban-Graben 5 5"
+  postal_code: "4010"
+  city: "Basel"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+lady-evelyn-kulturelle-kulinarische-geschichten:
+  name: "Lady Evelyn - kulturelle & kulinarische Geschichten"
+  street: "Scheibenstrasse 6"
+  postal_code: "3600"
+  city: "Thun"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+streaminghall-ch:
+  name: "Streaminghall.ch"
+  street: "Grossbruggerweg 3"
+  postal_code: "7000"
+  city: "Chur"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+stadtbibliothek-katharinen:
+  name: "Stadtbibliothek Katharinen"
+  street: "Katharinengasse 11"
+  postal_code: "9000"
+  city: "St. Gallen"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
