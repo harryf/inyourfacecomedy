@@ -4,7 +4,7 @@ editable: "true"
 title: "Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy"
 tagline: "Free entry stand-up comedy at ROBIN's"
 description: "It costs money to breathe in Zürich, but it shouldn't cost any to laugh. A free new material night at ROBIN's where Teddy Hall and his funniest friends try out their newest jokes."
-last_modified_at: 2026-12-03T15:04:30+00:00
+last_modified_at: 2026-12-04T08:00:01+00:00
 feature-img: "/assets/img/uploads/gratis-zum-mitnehmen_feature.png"
 image: "/assets/img/uploads/gratis-zum-mitnehmen_card.png"
 thumbnail: "/assets/img/thumbs/gratis-zum-mitnehmen.png"
@@ -17,11 +17,11 @@ hosts:
   - "teddy-hall"
 event_type: series
 venue: "ROBIN's"
-venue_slug: rudolf-steiner-schule
+venue_slug: musikzentrum-sedel
 default_duration_minutes: 150
-next_event_date: 2026-12-05T16:00:00+01:00
-next_event_end_date: 2026-12-05T18:00:00+01:00
-price_chf: 25
+next_event_date: 2026-12-05T19:00:00+01:00
+next_event_end_date: 2026-12-06T02:00:00+01:00
+price_chf: 35
 ---
 ## Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
 

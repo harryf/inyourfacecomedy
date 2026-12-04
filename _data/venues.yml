@@ -228,3 +228,51 @@ kirche-st-johann:
   city: "Schaffhausen"
   country: "CH"
   # website + google_maps_url: add by hand (not in EventFrog data)
+
+saal-der-b-rgergemeinde:
+  name: "Saal der Bürgergemeinde"
+  street: "Stadthausgasse 13"
+  postal_code: "4051"
+  city: "Basel"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+valhalla-basel:
+  name: "Valhalla Basel"
+  street: "Steinengraben 42"
+  postal_code: "4051"
+  city: "Basel"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+regiobank-arena-zuchwil:
+  name: "Regiobank Arena, Zuchwil"
+  street: "Amselweg 59"
+  postal_code: "4528"
+  city: "Zuchwil"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+stall-6:
+  name: "Stall 6"
+  street: "Gessnerallee 8"
+  postal_code: "8001"
+  city: "Zürich"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+b-ren-buchsi:
+  name: "Bären Buchsi"
+  street: "Bernstrasse 3"
+  postal_code: "3053"
+  city: "Münchenbuchsee"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+kirche-sigriswil:
+  name: "Kirche Sigriswil"
+  street: "Vikar-Kuhn-Weg 6"
+  postal_code: "3655"
+  city: "Sigriswil"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)

@@ -3,9 +3,36 @@
 # EventFrog group pages only list upcoming instances, so past shows can't be
 # re-fetched — they are carried here as they roll out of calendar.yml.
 # Consumed by the crowdwork tool's `thanks` workflow (most-recent-past show).
-generated_at: '2026-12-03T08:00:01+00:00'
-past_count: 19
+generated_at: '2026-12-04T08:00:01+00:00'
+past_count: 20
 events:
+- show: comedybrew
+  name: Comedy Brew
+  title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
+  url: "/comedybrew/"
+  date: '2026-12-03'
+  start: '2026-12-03T19:30:00+01:00'
+  end: '2026-12-03T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-the-group-chat-needed-a-plan-zuerich-7466832257447133527.html
+  eventfrog_name: 'Comedy Brew, English Stand-Up: The group chat needed a plan'
+- show: randomfactsexchange
+  name: Random Facts Exchange
+  title: Random Facts Exchange - the Science Comedy Show in Zürich
+  url: "/randomfactsexchange/"
+  date: '2026-12-03'
+  start: '2026-12-03T18:00:00+01:00'
+  end: '2026-12-03T19:00:00+01:00'
+  venue: natural-history-museum-of-the-university-of-zurich
+  venue_name: Natural History Museum of the University of Zurich
+  location: Natural History Museum of the University of Zurich
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/science-technology/nature-environment/random-facts-exchange-22-museum-edition-zuerich-7434316315886666767.html
+  eventfrog_name: Random Facts Exchange 22 Museum Edition
 - show: jackpotcomedy
   name: Jackpot Comedy
   title: Jackpot Comedy - downstairs @ OTRO
@@ -118,20 +145,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-two-minutes-from-central-zuerich-7466831998151048185.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Two minutes from Central'
-- show: promessi-spassi
-  name: PROMESSI SPASSI
-  title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
-  url: "/promessi-spassi/"
-  date: '2026-11-18'
-  start: '2026-11-18T20:00:00+01:00'
-  end: '2026-11-18T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  price_chf: 5
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7478864081128061415.html
-  eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
 - show: jackpotcomedy
   name: Jackpot Comedy
   title: Jackpot Comedy - downstairs @ OTRO
@@ -146,6 +159,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7512798260639068110.html
   eventfrog_name: Jackpot Comedy
+- show: promessi-spassi
+  name: PROMESSI SPASSI
+  title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
+  url: "/promessi-spassi/"
+  date: '2026-11-18'
+  start: '2026-11-18T20:00:00+01:00'
+  end: '2026-11-18T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7478864081128061415.html
+  eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -253,16 +280,3 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/de/p/comedy/comedy-kabarett/the-nerdy-comedy-show-halloween-sidequest-en-zurich-zuerich-7501658372279695641.html
   eventfrog_name: 'The NERDY COMEDY Show: Halloween Sidequest (EN) - ZURICH'
-- show: comedybrew
-  name: Comedy Brew
-  title: Comedy Brew • English Stand-Up Open Mic in Zürich • Every Thursday
-  url: "/comedybrew/"
-  date: '2026-10-29'
-  start: '2026-10-29T19:30:00+01:00'
-  end: '2026-10-29T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-thursday-sorted-zuerich-7466831682483568140.html
-  eventfrog_name: 'Comedy Brew, English Stand-Up: Thursday, sorted'
