@@ -3,22 +3,22 @@
  "title": "Random Facts Exchange",
  "ticket_url": "https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html",
  "event_type": "series",
- "generated_at": "2026-12-03T09:20:01.494Z",
+ "generated_at": "2026-12-04T09:20:01.827Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-03",
- "complete_through": "2026-12-01",
+ "through": "2026-12-04",
+ "complete_through": "2026-12-02",
  "totals": {
-  "clicks": 88,
+  "clicks": 96,
   "redirect": 0,
-  "click": 88,
-  "clicks_30d": 31,
+  "click": 96,
+  "clicks_30d": 38,
   "redirect_30d": 0,
-  "click_30d": 31,
-  "views": 166,
-  "views_30d": 49,
-  "sessions": 156,
-  "sessions_30d": 44,
+  "click_30d": 38,
+  "views": 178,
+  "views_30d": 47,
+  "sessions": 171,
+  "sessions_30d": 46,
   "broken_links": 0,
   "untagged": 0
  },
@@ -812,11 +812,19 @@
    "redirect": 0,
    "click": 3,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-03",
+   "redirect": 0,
+   "click": 8,
+   "views": 12,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-04",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -828,16 +836,16 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 51,
-   "views": 88,
-   "sessions": 81
+   "clicks": 57,
+   "views": 96,
+   "sessions": 90
   },
   {
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 14,
-   "views": 18,
-   "sessions": 18
+   "views": 20,
+   "sessions": 20
   },
   {
    "source": "chatgpt.com",
@@ -865,6 +873,13 @@
    "medium": "email",
    "clicks": 4,
    "views": 4,
+   "sessions": 4
+  },
+  {
+   "source": "teams.public.onecdn.static.microsoft",
+   "medium": "referral",
+   "clicks": 2,
+   "views": 2,
    "sessions": 4
   },
   {

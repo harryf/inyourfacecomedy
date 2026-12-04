@@ -3,11 +3,11 @@
  "title": "Mike Casa uf Schwiizerdütsch",
  "ticket_url": "https://eventfrog.ch/de/p/comedy/comedy-kabarett/30-jan-mike-casa-uf-schwiizerduetsch-tryout-robin-s-zurich-zuerich-7524856337496327654.html",
  "event_type": "one-off",
- "generated_at": "2026-12-03T09:20:01.494Z",
+ "generated_at": "2026-12-04T09:20:01.827Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-03",
- "complete_through": "2026-12-01",
+ "through": "2026-12-04",
+ "complete_through": "2026-12-02",
  "totals": {
   "clicks": 6,
   "redirect": 0,
@@ -812,7 +812,7 @@
    "redirect": 0,
    "click": 1,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
@@ -820,6 +820,14 @@
    "redirect": 0,
    "click": 0,
    "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-04",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
