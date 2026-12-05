@@ -1,24 +1,24 @@
 {
  "slug": "gratis-zum-mitnehmen",
  "title": "Gratis Comedy Zum Mitnehmen",
- "ticket_url": "https://eventfrog.ch/de/error404.html",
+ "ticket_url": "https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html",
  "event_type": "series",
- "generated_at": "2026-12-04T09:20:01.827Z",
+ "generated_at": "2026-12-05T09:20:02.418Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-04",
- "complete_through": "2026-12-02",
+ "through": "2026-12-05",
+ "complete_through": "2026-12-03",
  "totals": {
-  "clicks": 75,
+  "clicks": 77,
   "redirect": 13,
-  "click": 62,
-  "clicks_30d": 21,
+  "click": 64,
+  "clicks_30d": 23,
   "redirect_30d": 0,
-  "click_30d": 21,
-  "views": 92,
-  "views_30d": 23,
-  "sessions": 89,
-  "sessions_30d": 24,
+  "click_30d": 23,
+  "views": 93,
+  "views_30d": 24,
+  "sessions": 90,
+  "sessions_30d": 25,
   "broken_links": 0,
   "untagged": 0
  },
@@ -820,11 +820,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-04",
+   "redirect": 0,
+   "click": 2,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-05",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -869,6 +877,13 @@
    "sessions": 0
   },
   {
+   "source": "perplexity",
+   "medium": "(none)",
+   "clicks": 2,
+   "views": 2,
+   "sessions": 2
+  },
+  {
    "source": "test",
    "medium": "verify",
    "clicks": 1,
@@ -906,13 +921,6 @@
   {
    "source": "duckduckgo",
    "medium": "organic",
-   "clicks": 0,
-   "views": 1,
-   "sessions": 1
-  },
-  {
-   "source": "perplexity",
-   "medium": "(none)",
    "clicks": 0,
    "views": 1,
    "sessions": 1

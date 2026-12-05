@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-04T09:20:01.827Z",
+ "generated_at": "2026-12-05T09:20:02.418Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-04",
- "complete_through": "2026-12-02",
+ "through": "2026-12-05",
+ "complete_through": "2026-12-03",
  "totals": {
-  "clicks": 1728,
-  "redirect": 1569,
-  "click": 159,
-  "clicks_30d": 1145,
-  "redirect_30d": 1080,
+  "clicks": 1750,
+  "redirect": 1590,
+  "click": 160,
+  "clicks_30d": 1152,
+  "redirect_30d": 1087,
   "click_30d": 65,
   "views": 232,
-  "views_30d": 82,
+  "views_30d": 77,
   "sessions": 224,
-  "sessions_30d": 81,
+  "sessions_30d": 76,
   "broken_links": 0,
   "untagged": 0
  },
@@ -820,13 +820,21 @@
    "redirect": 9,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-04",
-   "redirect": 4,
+   "redirect": 23,
    "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-05",
+   "redirect": 2,
+   "click": 1,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -836,14 +844,14 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1513,
+   "clicks": 1534,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 81,
+   "clicks": 82,
    "views": 67,
    "sessions": 64
   },
@@ -965,9 +973,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1045,
+   "clicks": 1066,
    "first": "2026-10-13",
-   "last": "2026-12-04",
+   "last": "2026-12-05",
    "content": [
     {
      "content": "52679097035400",
@@ -975,11 +983,11 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 135
+     "clicks": 138
     },
     {
      "content": "52691430067000",
-     "clicks": 114
+     "clicks": 122
     },
     {
      "content": "52683271279600",
@@ -988,6 +996,10 @@
     {
      "content": "52683614964400",
      "clicks": 29
+    },
+    {
+     "content": "52693598452000",
+     "clicks": 3
     }
    ]
   },
@@ -1157,7 +1169,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 468,
+   "clicks_30d": 459,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }

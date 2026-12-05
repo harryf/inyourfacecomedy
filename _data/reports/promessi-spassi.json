@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2026-12-04T09:20:01.827Z",
+ "generated_at": "2026-12-05T09:20:02.418Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-04",
- "complete_through": "2026-12-02",
+ "through": "2026-12-05",
+ "complete_through": "2026-12-03",
  "totals": {
-  "clicks": 5086,
-  "redirect": 5032,
-  "click": 54,
-  "clicks_30d": 1734,
-  "redirect_30d": 1723,
-  "click_30d": 11,
+  "clicks": 5114,
+  "redirect": 5059,
+  "click": 55,
+  "clicks_30d": 1739,
+  "redirect_30d": 1727,
+  "click_30d": 12,
   "views": 127,
-  "views_30d": 22,
+  "views_30d": 21,
   "sessions": 121,
-  "sessions_30d": 21,
+  "sessions_30d": 20,
   "broken_links": 0,
   "untagged": 0
  },
@@ -820,13 +820,21 @@
    "redirect": 29,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-04",
-   "redirect": 4,
+   "redirect": 25,
    "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-05",
+   "redirect": 6,
+   "click": 1,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -836,7 +844,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 4814,
+   "clicks": 4841,
    "views": 2,
    "sessions": 2
   },
@@ -878,7 +886,7 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 11,
+   "clicks": 12,
    "views": 26,
    "sessions": 25
   },
@@ -1007,9 +1015,9 @@
    "campaign": "promessi-spassi",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 4154,
+   "clicks": 4181,
    "first": "2026-08-30",
-   "last": "2026-12-04",
+   "last": "2026-12-05",
    "content": [
     {
      "content": "52672614093400",
@@ -1017,7 +1025,7 @@
     },
     {
      "content": "52688271936600",
-     "clicks": 1025
+     "clicks": 1036
     },
     {
      "content": "52676472901800",
@@ -1038,6 +1046,10 @@
     {
      "content": "52673618076600",
      "clicks": 16
+    },
+    {
+     "content": "52693627580000",
+     "clicks": 14
     },
     {
      "content": "52691790615200",
