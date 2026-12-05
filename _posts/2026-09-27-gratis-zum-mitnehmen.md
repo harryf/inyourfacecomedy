@@ -10,18 +10,18 @@ image: "/assets/img/uploads/gratis-zum-mitnehmen_card.png"
 thumbnail: "/assets/img/thumbs/gratis-zum-mitnehmen.png"
 excerpt_separator: <!--more-->
 ticket_url: "https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html"
-ticket_url_resolved: https://eventfrog.ch/de/error404.html
 permalink: /gratis-zum-mitnehmen/
 hosts_label: "Hosted by"
 hosts:
   - "teddy-hall"
 event_type: series
 venue: "ROBIN's"
-venue_slug: plaza-klub-z-rich
+venue_slug: robins
+event_venue_filter: robins
 default_duration_minutes: 150
-next_event_date: 2026-12-10T19:45:00+01:00
-next_event_end_date: 2026-12-10T22:00:00+01:00
-price_chf: 22
+next_event_date: 2026-11-22T20:00:00+01:00
+next_event_end_date: 2026-11-22T22:00:00+01:00
+price_chf: 0
 ---
 ## Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
 

@@ -5,8 +5,8 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-05T08:51:53+00:00'
-event_count: 63
+generated_at: '2026-12-05T09:18:31+00:00'
+event_count: 52
 events:
 - show: pulpnonfiction
   name: Pulp Non-Fiction
@@ -64,20 +64,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-have-you-actually-been-zuerich-7466832348371257785.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Have you actually been?'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-10'
-  start: '2026-12-10T19:45:00+01:00'
-  end: '2026-12-10T22:00:00+01:00'
-  venue: plaza-klub-z-rich
-  venue_name: Plaza Klub Zürich
-  location: Plaza Klub Zürich
-  price_chf: 22
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/lesung-literatur/poetry-slam/chreis-cheib-slam-3-zuerich-7506682876991174788.html
-  eventfrog_name: 'Chreis Cheib Slam #3'
 - show: latarima
   name: La Tarima
   title: La Tarima - Comedia en Español
@@ -92,102 +78,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/la-tarima-comedia-en-espanol-zurich-zuerich-7472022011318929691.html
   eventfrog_name: La Tarima - Comedia en Español - ZURICH
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-11'
-  start: '2026-12-11T18:30:00+01:00'
-  end: '2026-12-11T20:30:00+01:00'
-  venue: stadtbibliothek-katharinen
-  venue_name: Stadtbibliothek Katharinen
-  location: Stadtbibliothek Katharinen
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/fuehrungen-vortraege/geschichte-gesellschaft/sudan-einblick-in-eine-vergessene-humanitaere-krise-st-gallen-7524460435329788727.html
-  eventfrog_name: Sudan - Einblick in eine vergessene humanitäre Krise
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-12'
-  start: '2026-12-12T14:00:00+01:00'
-  end: '2026-12-12T17:00:00+01:00'
-  venue: saal-der-b-rgergemeinde
-  venue_name: Saal der Bürgergemeinde
-  location: Saal der Bürgergemeinde
-  price_chf: 0
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/fuehrungen-vortraege/vortrag/der-ursprung-des-endlosen-suchens-basel-7530986261890247902.html
-  eventfrog_name: Der Ursprung des endlosen Suchens
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-12'
-  start: '2026-12-12T17:00:00+01:00'
-  end: '2026-12-12T23:30:00+01:00'
-  venue: m-venpick-hotel-z-rich-regensdorf
-  venue_name: Mövenpick Hotel Zürich-Regensdorf
-  location: Mövenpick Hotel Zürich-Regensdorf
-  price_chf: 30
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/sport-fitness/boxen/american-fight-night-ii-moevenpick-regensdorf-regensdorf-7511427361448944129.html
-  eventfrog_name: American Fight Night II - Mövenpick, Regensdorf
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-13'
-  start: '2026-12-13T09:00:00+01:00'
-  end: '2026-12-13T18:00:00+01:00'
-  venue: hive-club
-  venue_name: Hive Club
-  location: Hive Club
-  price_chf: 31
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/partys/electronic-edm/tanz-am-morge-plus-geburi-edition-mit-kaufmann-aus-berlin-zuerich-7520498015200628425.html
-  eventfrog_name: Tanz am Morge plus - Geburi-Edition mit Kaufmann aus Berlin!
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-13'
-  start: '2026-12-13T14:30:00+01:00'
-  end: '2026-12-13T23:00:00+01:00'
-  venue: thadam-stedo-tamil-gala-dinner-night
-  venue_name: THADAM - STEDO Tamil Gala Dinner Night
-  location: THADAM - STEDO Tamil Gala Dinner Night
-  price_chf: 50
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/essen-trinken/dinner-event/thadam-stedo-tamil-gala-dinner-night-bern-7523072480887488573.html
-  eventfrog_name: THADAM - STEDO Tamil Gala Dinner Night
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-13'
-  start: '2026-12-13T17:00:00+01:00'
-  end: '2026-12-13T18:45:00+01:00'
-  venue: egw-zentrum-hasle-r-gesau
-  venue_name: EGW Zentrum Hasle Rügesau
-  location: EGW Zentrum Hasle Rügesau
-  price_chf: 15
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/gospel/christmas-gospel-nights-2026-rueegsauschachen-rueegsauschachen-7519408700123020271.html
-  eventfrog_name: 'Christmas Gospel Nights 2026 : Rüegsauschachen'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-13'
-  start: '2026-12-13T17:00:00+01:00'
-  venue: heiliggeistkirche
-  venue_name: Heiliggeistkirche
-  location: Heiliggeistkirche
-  price_chf: 20
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/klassik-opern/klassik/adventkonzert-2026-basel-7524154483196050978.html
-  eventfrog_name: Adventkonzert 2026
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -314,20 +204,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-fix-your-thursday-boredom-zuerich-7521657850856244379.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Fix your Thursday boredom'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-31'
-  start: '2026-12-31T21:00:00+01:00'
-  end: '2027-01-01T05:00:00+01:00'
-  venue: valhalla-basel
-  venue_name: Valhalla Basel
-  location: Valhalla Basel
-  price_chf: 20
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/partys/silvesterparty/valhallas-new-year-party-basel-7528173951953940747.html
-  eventfrog_name: Valhallas New Year party
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -356,20 +232,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-dark-outside-bright-in-here-zuerich-7521849396004157848.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Dark outside, bright in here'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2027-01-16'
-  start: '2027-01-16T18:30:00+01:00'
-  end: '2027-01-16T23:00:00+01:00'
-  venue: zunfthaus-zur-meisen
-  venue_name: Zunfthaus zur Meisen
-  location: Zunfthaus zur Meisen
-  price_chf: 185
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/comedy/comedy-kabarett/dinner-krimi-pizza-pasta-mord-jan-27-zuerich-7447963510682698374.html
-  eventfrog_name: Dinner Krimi  «Pizza, Pasta, Mord» Jan.27
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -468,20 +330,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-half-the-room-came-alone-zuerich-7521849570705320899.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Half the room came alone'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2027-02-13'
-  start: '2027-02-13T19:00:00+01:00'
-  end: '2027-02-14T02:30:00+01:00'
-  venue: kupferschmiede-g-terstrasse-20-3550-langnau
-  venue_name: Kupferschmiede, Güterstrasse 20, 3550 Langnau
-  location: Kupferschmiede, Güterstrasse 20, 3550 Langnau
-  price_chf: 58
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/hard-rock-heavy-metal/langnauer-rocknacht-die-3-langnau-emmental-7484933729325956576.html
-  eventfrog_name: Langnauer Rocknacht die 3.
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -888,14 +736,13 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-skipped-the-beach-good-call-zuerich-7521850616202684879.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Skipped the beach? Good call'
-unresolved: []
+unresolved:
+- show: gratis-zum-mitnehmen
+  ticket_url: https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html
+  reason: EventFrog error page https://eventfrog.ch/de/error404.html (event or series
+    deleted? update ticket_url)
 no_upcoming:
 - show: randomfactsexchange
   ticket_url: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
   resolved_to: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
   reason: resolved but no event links found at https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
-- show: mike-casa
-  ticket_url: https://eventfrog.ch/en/p/theatre-stage/comedy-cabaret/2-dec-mike-casa-stand-up-comedy-show-robin-s-zurich-7507006161725486601.html
-  resolved_to: https://eventfrog.ch/en/p/comedy/comedy-cabaret/2-dec-sold-out-mike-casa-show-robin-s-zurich-zuerich-7507006161725486601.html
-  reason: resolved but 0 future events — ticket_url may point at one past event instead
-    of the series

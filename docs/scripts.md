@@ -139,6 +139,17 @@ an Event longer than a day is skipped with a `[series]` line in the log. Cancell
 dropped; ticket URLs that no longer resolve are listed under `unresolved:` instead of vanishing.
 Non-Eventfrog ticket URLs are skipped on purpose.
 
+Two opt-in filters on a post keep foreign nights out. `event_city_filter: Zürich` keeps only events
+in that city (La Tarima also plays Basel). `event_venue_filter: robins` (a `venues.yml` slug) keeps
+only events at that venue, for a show that is ours in one room only (Gratis Comedy Zum Mitnehmen); a
+slug that is not in `venues.yml` drops every event and says so in the log. Both run before venue
+resolution, so a dropped event never adds a venue to `venues.yml`.
+
+Eventfrog answers a deleted event or series with a redirect to `/error404.html` and HTTP 200, and
+that page links to unrelated events. The script lists such a show under `unresolved:` and never reads
+the page (from 3 to 5 Dec 2026 it did, and eleven strangers' events went on the calendar as Gratis
+Comedy Zum Mitnehmen).
+
 A post's `ticket_variants:` (alternative Eventfrog listings of the same show, a different flyer and
 description, nothing on the site) go through the same walk afterwards, into `_data/ticket_variants.yml`
 (show, variant id, label, date, start, end, that date's ticket link). Only the `/go/` catalogs, the

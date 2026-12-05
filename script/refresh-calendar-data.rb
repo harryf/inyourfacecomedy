@@ -43,6 +43,20 @@ Encoding.default_external = Encoding::UTF_8
 #   Filtering runs before venue resolution, so a venue in an excluded city is
 #   never minted into venues.yml. Posts without the key are untouched.
 #
+# Per-show venue filter (opt-in):
+#   A post may set `event_venue_filter: robins` (a venues.yml slug). Only events
+#   whose schema.org Place maps to that venue survive, so a show we run at one room
+#   never appears on the site for a night somewhere else (Gratis Comedy Zum
+#   Mitnehmen, 2026-12-05). It runs before venue resolution too, so nothing is
+#   minted. A slug that is not in venues.yml drops every event of the show and says
+#   so: this filter fails closed.
+#
+# EventFrog error page:
+#   A deleted series redirects to /error404.html with HTTP 200, and that page lists
+#   unrelated "you might like" events. It is treated as unresolved, never scraped
+#   (from 3 to 5 Dec 2026 it put a poetry slam and a gala dinner on the calendar
+#   under Gratis Comedy Zum Mitnehmen).
+#
 # Usage:
 #   ruby script/refresh-calendar-data.rb              # fetch + write _data/calendar.yml
 #   ruby script/refresh-calendar-data.rb --dry-run    # fetch + print, write nothing
@@ -226,7 +240,9 @@ def venue_slugify(name)
   name.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
 end
 
-def resolve_venue(loc_name, addr)
+# The known venue (curated or minted this run) a Place name maps to, or nil.
+# Never mints, so the venue filter can ask without side effects.
+def match_venue(loc_name)
   return nil if loc_name.to_s.empty?
   key = alnum(loc_name)
   venues.merge(new_venues).each do |slug, v|
@@ -235,6 +251,13 @@ def resolve_venue(loc_name, addr)
     return slug if (s.length >= 4 && key.include?(s)) ||
                    (n.length >= 4 && (key.include?(n) || n.include?(key)))
   end
+  nil
+end
+
+def resolve_venue(loc_name, addr)
+  return nil if loc_name.to_s.empty?
+  known = match_venue(loc_name)
+  return known if known
   slug = venue_slugify(loc_name)
   return nil if slug.empty?
   new_venues[slug] = {
@@ -293,6 +316,7 @@ def shows
       url: permalink.empty? ? "/#{slug}/" : permalink,
       venue: fm["venue_slug"],
       city_filter: fm["event_city_filter"],   # optional; see "Per-show city filter" above
+      venue_filter: fm["event_venue_filter"], # optional; see "Per-show venue filter" above
       ticket_url: url,
       variants: ticket_variants(fm, slug)
     }
@@ -462,6 +486,35 @@ def apply_city_filter(events, show, options)
   [kept, events.size - kept.size]
 end
 
+# ---------- Venue filter ----------
+
+# Keep only the events at a show's `event_venue_filter` venue. Returns
+# [kept_events, dropped_count]. An absent or blank filter is a no-op. An event
+# with no Place, or a Place that maps to another venue or to none, is dropped.
+# Unlike the city filter this one fails closed: a slug missing from venues.yml
+# drops everything, because its whole job is to keep foreign rooms off the site.
+def apply_venue_filter(events, show, options)
+  want = show[:venue_filter].to_s.strip
+  return [events, 0] if want.empty?
+
+  unless venues.key?(want)
+    say("  [filter]     #{show[:slug]}: event_venue_filter #{want.inspect} is not a slug in venues.yml, dropping all #{events.size} event(s)", options)
+    return [[], events.size]
+  end
+
+  kept = events.select do |inst|
+    got = match_venue(inst["location"])
+    next true if got == want
+    vsay("      - dropped #{inst["eventfrog_name"].to_s.strip} (venue #{inst["location"].to_s.strip.empty? ? "missing" : inst["location"].strip.inspect})", options)
+    false
+  end
+  [kept, events.size - kept.size]
+end
+
+# EventFrog answers a deleted event or series with a redirect to this page and
+# HTTP 200. It carries links to unrelated events, so it must never be scraped.
+ERROR_PAGE_RE = %r{/error\d{3}\.html}
+
 # ---------- Per-show extraction ----------
 
 # Fetch each event page and keep the parsed instances that are still to come.
@@ -502,6 +555,10 @@ def extract_show(show, now, options)
     return [[], "unresolved — HTTP #{code} at #{final_url} (vanity slug dead? update ticket_url to the canonical /p/groups/ URL)", final_url]
   end
 
+  if final_url.to_s =~ ERROR_PAGE_RE
+    return [[], "unresolved — EventFrog error page #{final_url} (event or series deleted? update ticket_url)", final_url]
+  end
+
   event_urls = event_urls_from(final_url, html, url)
   return [[], "resolved but no event links found at #{final_url}", final_url] if event_urls.empty?
   vsay("    #{show[:slug]}: #{event_urls.size} candidate event page(s)", options)
@@ -511,7 +568,7 @@ def extract_show(show, now, options)
   # Nothing upcoming on a single event page: look in the series it belongs to.
   if events.empty? && (group_url = group_url_from(final_url, html))
     g_final, g_code, g_html = http_get(group_url)
-    if g_code == 200
+    if g_code == 200 && g_final.to_s !~ ERROR_PAGE_RE
       events = future_events(event_urls_from(g_final, g_html, group_url), now, options)
       unless events.empty?
         say("  [group]      #{show[:slug]}: ticket_url is one past event, #{events.size} upcoming found via its group #{g_final} (point ticket_url at the group)", options)
@@ -525,6 +582,11 @@ def extract_show(show, now, options)
   events, dropped = apply_city_filter(events, show, options)
   if dropped.positive?
     say("  [filter]     #{show[:slug]}: city filter '#{show[:city_filter]}' dropped #{dropped} of #{total} events", options)
+  end
+  total = events.size
+  events, dropped = apply_venue_filter(events, show, options)
+  if dropped.positive?
+    say("  [filter]     #{show[:slug]}: venue filter '#{show[:venue_filter]}' dropped #{dropped} of #{total} events", options)
   end
 
   [events, nil, final_url]

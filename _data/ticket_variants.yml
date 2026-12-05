@@ -4,7 +4,7 @@
 # Eventfrog). Read ONLY by _includes/go-catalogs.liquid (so /go/?variant=<id> lands
 # on that listing's own date page), the link builder and the traffic report.
 # The calendar, the show pages and the staff calendar never read this file.
-generated_at: '2026-12-02T08:00:01+00:00'
+generated_at: '2026-12-05T09:18:31+00:00'
 event_count: 3
 events:
 - show: jokesjokesjokes
