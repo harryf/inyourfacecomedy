@@ -8,6 +8,8 @@ description: "Every comedy show in Zürich from IN YOUR FACE, month by month thr
 last_modified_at: 2026-11-29T10:56:39+00:00
 permalink: /calendar/
 redirect_from:   # every removed show lands here (CLAUDE.md, Removing a show)
+  # Mike Casa, English show (removed 2026-12-05)
+  - /mike-casa/
   # Halloween 2026 double bill, special page (removed 2026-11-01)
   - /halloween/
   # Balkan Baddie (removed 2026-01-04)
