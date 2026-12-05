@@ -5,36 +5,9 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-04T08:00:01+00:00'
-event_count: 64
+generated_at: '2026-12-05T08:51:53+00:00'
+event_count: 63
 events:
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-05'
-  start: '2026-12-05T19:00:00+01:00'
-  end: '2026-12-06T02:00:00+01:00'
-  venue: musikzentrum-sedel
-  venue_name: Musikzentrum Sedel
-  location: Musikzentrum Sedel
-  price_chf: 35
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/hard-rock-heavy-metal/gathering-of-sick-pt4-black-darkmetal-night-emmenbruecke-7461407057721187593.html
-  eventfrog_name: Gathering of Sick pt4, Black & Darkmetal Night
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-05'
-  start: '2026-12-05T22:00:00+01:00'
-  venue: club-cello-ehem-singer-klub
-  venue_name: Club Cello (ehem. Singer Klub)
-  location: Club Cello (ehem. Singer Klub)
-  price_chf: 10
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/partys/disco/dose-vol-01-basel-7526693815861693897.html
-  eventfrog_name: DOSE – VOL. 01
 - show: pulpnonfiction
   name: Pulp Non-Fiction
   title: Pulp Non-Fiction - Storytelling Open Mic Zürich
@@ -77,20 +50,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7512798703465316750.html
   eventfrog_name: Jackpot Comedy
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-10'
-  start: '2026-12-10T18:00:00+01:00'
-  end: '2026-12-10T21:00:00+01:00'
-  venue: antikenmuseum-basel
-  venue_name: Antikenmuseum Basel
-  location: Antikenmuseum Basel
-  price_chf: 108
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/kurse-seminare/kunst-kultur/workshop-keramik-apero-basel-7523301663261632265.html
-  eventfrog_name: 'Workshop: Keramik & Apéro'
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -105,6 +64,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-have-you-actually-been-zuerich-7466832348371257785.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Have you actually been?'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-10'
+  start: '2026-12-10T19:45:00+01:00'
+  end: '2026-12-10T22:00:00+01:00'
+  venue: plaza-klub-z-rich
+  venue_name: Plaza Klub Zürich
+  location: Plaza Klub Zürich
+  price_chf: 22
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/lesung-literatur/poetry-slam/chreis-cheib-slam-3-zuerich-7506682876991174788.html
+  eventfrog_name: 'Chreis Cheib Slam #3'
 - show: latarima
   name: La Tarima
   title: La Tarima - Comedia en Español
@@ -136,33 +109,6 @@ events:
   name: Gratis Comedy Zum Mitnehmen
   title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
   url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-11'
-  start: '2026-12-11T20:00:00+01:00'
-  end: '2026-12-11T22:00:00+01:00'
-  venue: streaminghall-ch
-  venue_name: Streaminghall.ch
-  location: Streaminghall.ch
-  price_chf: 20
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/jazz-blues/rotosphere-ch-chur-7486790938339051617.html
-  eventfrog_name: Rotosphere (CH)
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-11'
-  start: '2026-12-11T20:30:00+01:00'
-  end: '2026-12-11T22:45:00+01:00'
-  venue: b-ren-buchsi
-  venue_name: Bären Buchsi
-  location: Bären Buchsi
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/pop-rock/the-souls-support-linda-wolf-muenchenbuchsee-7530252771079022389.html
-  eventfrog_name: 'The Souls (support: Linda Wolf)'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
   date: '2026-12-12'
   start: '2026-12-12T14:00:00+01:00'
   end: '2026-12-12T17:00:00+01:00'
@@ -178,29 +124,29 @@ events:
   title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
   url: "/gratis-zum-mitnehmen/"
   date: '2026-12-12'
-  start: '2026-12-12T18:00:00+01:00'
-  end: '2026-12-12T20:00:00+01:00'
-  venue: regiobank-arena-zuchwil
-  venue_name: Regiobank Arena, Zuchwil
-  location: Regiobank Arena, Zuchwil
-  price_chf: 5
+  start: '2026-12-12T17:00:00+01:00'
+  end: '2026-12-12T23:30:00+01:00'
+  venue: m-venpick-hotel-z-rich-regensdorf
+  venue_name: Mövenpick Hotel Zürich-Regensdorf
+  location: Mövenpick Hotel Zürich-Regensdorf
+  price_chf: 30
   status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/musicals-shows/show/eis-show-good-times-in-new-york-zuchwil-7507004542363379738.html
-  eventfrog_name: Eis-Show «Good Times in New York»
+  ticket_url: https://eventfrog.ch/de/p/sport-fitness/boxen/american-fight-night-ii-moevenpick-regensdorf-regensdorf-7511427361448944129.html
+  eventfrog_name: American Fight Night II - Mövenpick, Regensdorf
 - show: gratis-zum-mitnehmen
   name: Gratis Comedy Zum Mitnehmen
   title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
   url: "/gratis-zum-mitnehmen/"
-  date: '2026-12-12'
-  start: '2026-12-12T19:30:00+01:00'
-  end: '2026-12-12T21:15:00+01:00'
-  venue: kirche-sigriswil
-  venue_name: Kirche Sigriswil
-  location: Kirche Sigriswil
-  price_chf: 15
+  date: '2026-12-13'
+  start: '2026-12-13T09:00:00+01:00'
+  end: '2026-12-13T18:00:00+01:00'
+  venue: hive-club
+  venue_name: Hive Club
+  location: Hive Club
+  price_chf: 31
   status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/gospel/christmas-gospel-nights-2026-sigriswil-sigriswil-7511354062001994530.html
-  eventfrog_name: 'Christmas Gospel Nights 2026 : Sigriswil'
+  ticket_url: https://eventfrog.ch/de/p/partys/electronic-edm/tanz-am-morge-plus-geburi-edition-mit-kaufmann-aus-berlin-zuerich-7520498015200628425.html
+  eventfrog_name: Tanz am Morge plus - Geburi-Edition mit Kaufmann aus Berlin!
 - show: gratis-zum-mitnehmen
   name: Gratis Comedy Zum Mitnehmen
   title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
@@ -215,6 +161,33 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/de/p/essen-trinken/dinner-event/thadam-stedo-tamil-gala-dinner-night-bern-7523072480887488573.html
   eventfrog_name: THADAM - STEDO Tamil Gala Dinner Night
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-13'
+  start: '2026-12-13T17:00:00+01:00'
+  end: '2026-12-13T18:45:00+01:00'
+  venue: egw-zentrum-hasle-r-gesau
+  venue_name: EGW Zentrum Hasle Rügesau
+  location: EGW Zentrum Hasle Rügesau
+  price_chf: 15
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/gospel/christmas-gospel-nights-2026-rueegsauschachen-rueegsauschachen-7519408700123020271.html
+  eventfrog_name: 'Christmas Gospel Nights 2026 : Rüegsauschachen'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2026-12-13'
+  start: '2026-12-13T17:00:00+01:00'
+  venue: heiliggeistkirche
+  venue_name: Heiliggeistkirche
+  location: Heiliggeistkirche
+  price_chf: 20
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/klassik-opern/klassik/adventkonzert-2026-basel-7524154483196050978.html
+  eventfrog_name: Adventkonzert 2026
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -229,20 +202,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165938438986.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
-- show: jackpotcomedy
-  name: Jackpot Comedy
-  title: Jackpot Comedy - downstairs @ OTRO
-  url: "/jackpotcomedy/"
-  date: '2026-12-16'
-  start: '2026-12-16T20:00:00+01:00'
-  end: '2026-12-16T22:00:00+01:00'
-  venue: otro
-  venue_name: Bar OTRO
-  location: OTRO - Cocktailbar Zürich
-  price_chf: 0
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7513927110353783017.html
-  eventfrog_name: Jackpot Comedy
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -257,6 +216,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7478864081170004456.html
   eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
+- show: jackpotcomedy
+  name: Jackpot Comedy
+  title: Jackpot Comedy - downstairs @ OTRO
+  url: "/jackpotcomedy/"
+  date: '2026-12-16'
+  start: '2026-12-16T20:00:00+01:00'
+  end: '2026-12-16T22:00:00+01:00'
+  venue: otro
+  venue_name: Bar OTRO
+  location: OTRO - Cocktailbar Zürich
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7513927110353783017.html
+  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -383,6 +356,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-dark-outside-bright-in-here-zuerich-7521849396004157848.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Dark outside, bright in here'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2027-01-16'
+  start: '2027-01-16T18:30:00+01:00'
+  end: '2027-01-16T23:00:00+01:00'
+  venue: zunfthaus-zur-meisen
+  venue_name: Zunfthaus zur Meisen
+  location: Zunfthaus zur Meisen
+  price_chf: 185
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/comedy/comedy-kabarett/dinner-krimi-pizza-pasta-mord-jan-27-zuerich-7447963510682698374.html
+  eventfrog_name: Dinner Krimi  «Pizza, Pasta, Mord» Jan.27
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -481,6 +468,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-half-the-room-came-alone-zuerich-7521849570705320899.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Half the room came alone'
+- show: gratis-zum-mitnehmen
+  name: Gratis Comedy Zum Mitnehmen
+  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
+  url: "/gratis-zum-mitnehmen/"
+  date: '2027-02-13'
+  start: '2027-02-13T19:00:00+01:00'
+  end: '2027-02-14T02:30:00+01:00'
+  venue: kupferschmiede-g-terstrasse-20-3550-langnau
+  venue_name: Kupferschmiede, Güterstrasse 20, 3550 Langnau
+  location: Kupferschmiede, Güterstrasse 20, 3550 Langnau
+  price_chf: 58
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/de/p/konzerte/hard-rock-heavy-metal/langnauer-rocknacht-die-3-langnau-emmental-7484933729325956576.html
+  eventfrog_name: Langnauer Rocknacht die 3.
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -621,18 +622,6 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-no-joke-it-s-thursday-zuerich-7521849875715127482.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: No joke, it''s Thursday'
-- show: gratis-zum-mitnehmen
-  name: Gratis Comedy Zum Mitnehmen
-  title: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-  url: "/gratis-zum-mitnehmen/"
-  date: '2027-04-02'
-  start: '2027-04-02T20:30:00+02:00'
-  venue: stall-6
-  venue_name: Stall 6
-  location: Stall 6
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/de/p/konzerte/hip-hop-rap/masta-ace-marco-polo-zuerich-7534228306071174893.html
-  eventfrog_name: Masta Ace & Marco Polo
 - show: digital-daddy-auf-deutsch
   name: Digital Daddy (auf Deutsch)
   title: Digital Daddy (auf Deutsch)

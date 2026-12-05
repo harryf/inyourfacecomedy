@@ -276,3 +276,27 @@ kirche-sigriswil:
   city: "Sigriswil"
   country: "CH"
   # website + google_maps_url: add by hand (not in EventFrog data)
+
+hive-club:
+  name: "Hive Club"
+  street: "Geroldstrasse 5"
+  postal_code: "8005"
+  city: "Zürich"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+zunfthaus-zur-meisen:
+  name: "Zunfthaus zur Meisen"
+  street: "Münsterhof 20 20"
+  postal_code: "8001"
+  city: "Zürich"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
+
+heiliggeistkirche:
+  name: "Heiliggeistkirche"
+  street: "Thiersteinerallee"
+  postal_code: "4053"
+  city: "Basel"
+  country: "CH"
+  # website + google_maps_url: add by hand (not in EventFrog data)
