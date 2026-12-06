@@ -15,9 +15,10 @@ hosts:
 ticket_url: https://eventfrog.ch/de/p/gruppen/nerdy-stand-up-comedy-en-7284304661632248367.html
 event_type: series
 default_duration_minutes: 150
-venue_slug: the-beast-basel-comedy-club
-next_event_date: 2026-12-19T19:00:00+01:00
-next_event_end_date: 2026-12-19T20:00:00+01:00
+venue_slug: robins
+event_city_filter: Zürich
+next_event_date: 2026-12-27T20:00:00+01:00
+next_event_end_date: 2026-12-27T22:00:00+01:00
 price_chf: 0
 last_modified_at: 2026-11-29T10:52:30+00:00
 ---
