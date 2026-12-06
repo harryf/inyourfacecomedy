@@ -3,22 +3,22 @@
  "title": "The NERDY COMEDY Show",
  "ticket_url": "https://eventfrog.ch/de/p/gruppen/nerdy-stand-up-comedy-en-7284304661632248367.html",
  "event_type": "series",
- "generated_at": "2026-12-05T09:20:02.418Z",
+ "generated_at": "2026-12-06T09:20:01.651Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-05",
- "complete_through": "2026-12-03",
+ "through": "2026-12-06",
+ "complete_through": "2026-12-04",
  "totals": {
-  "clicks": 553,
+  "clicks": 556,
   "redirect": 457,
-  "click": 96,
-  "clicks_30d": 30,
+  "click": 99,
+  "clicks_30d": 33,
   "redirect_30d": 10,
-  "click_30d": 20,
-  "views": 166,
-  "views_30d": 30,
-  "sessions": 172,
-  "sessions_30d": 30,
+  "click_30d": 23,
+  "views": 172,
+  "views_30d": 36,
+  "sessions": 176,
+  "sessions_30d": 34,
   "broken_links": 0,
   "untagged": 0
  },
@@ -828,13 +828,21 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-05",
    "redirect": 0,
-   "click": 2,
+   "click": 5,
+   "views": 6,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-06",
+   "redirect": 0,
+   "click": 0,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -851,16 +859,16 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 44,
-   "views": 66,
-   "sessions": 68
+   "clicks": 45,
+   "views": 69,
+   "sessions": 70
   },
   {
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 23,
-   "views": 32,
-   "sessions": 33
+   "views": 33,
+   "sessions": 34
   },
   {
    "source": "meetup",
@@ -870,18 +878,18 @@
    "sessions": 1
   },
   {
+   "source": "IN YOUR FACE Comedy",
+   "medium": "email",
+   "clicks": 9,
+   "views": 13,
+   "sessions": 12
+  },
+  {
    "source": "chatgpt.com",
    "medium": "ai-assistant",
    "clicks": 8,
    "views": 2,
    "sessions": 2
-  },
-  {
-   "source": "IN YOUR FACE Comedy",
-   "medium": "email",
-   "clicks": 7,
-   "views": 11,
-   "sessions": 11
   },
   {
    "source": "followers",

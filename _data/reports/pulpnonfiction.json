@@ -3,22 +3,22 @@
  "title": "Pulp Non-Fiction",
  "ticket_url": "https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html",
  "event_type": "monthly",
- "generated_at": "2026-12-05T09:20:02.418Z",
+ "generated_at": "2026-12-06T09:20:01.651Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-05",
- "complete_through": "2026-12-03",
+ "through": "2026-12-06",
+ "complete_through": "2026-12-04",
  "totals": {
-  "clicks": 84,
+  "clicks": 94,
   "redirect": 32,
-  "click": 52,
-  "clicks_30d": 11,
+  "click": 62,
+  "clicks_30d": 21,
   "redirect_30d": 2,
-  "click_30d": 9,
-  "views": 150,
-  "views_30d": 14,
-  "sessions": 145,
-  "sessions_30d": 13,
+  "click_30d": 19,
+  "views": 154,
+  "views_30d": 16,
+  "sessions": 148,
+  "sessions_30d": 14,
   "broken_links": 0,
   "untagged": 0
  },
@@ -828,19 +828,34 @@
    "redirect": 2,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-05",
    "redirect": 0,
-   "click": 0,
+   "click": 9,
+   "views": 4,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-06",
+   "redirect": 0,
+   "click": 1,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
  ],
  "by_source": [
+  {
+   "source": "(direct)",
+   "medium": "(none)",
+   "clicks": 23,
+   "views": 41,
+   "sessions": 41
+  },
   {
    "source": "instagram",
    "medium": "social",
@@ -849,18 +864,18 @@
    "sessions": 1
   },
   {
-   "source": "(direct)",
-   "medium": "(none)",
-   "clicks": 19,
-   "views": 41,
-   "sessions": 41
-  },
-  {
    "source": "google",
    "medium": "organic",
-   "clicks": 15,
+   "clicks": 17,
    "views": 29,
    "sessions": 29
+  },
+  {
+   "source": "IN YOUR FACE Comedy",
+   "medium": "email",
+   "clicks": 14,
+   "views": 29,
+   "sessions": 26
   },
   {
    "source": "meetup",
@@ -868,13 +883,6 @@
    "clicks": 14,
    "views": 2,
    "sessions": 2
-  },
-  {
-   "source": "IN YOUR FACE Comedy",
-   "medium": "email",
-   "clicks": 10,
-   "views": 25,
-   "sessions": 23
   },
   {
    "source": "test",
