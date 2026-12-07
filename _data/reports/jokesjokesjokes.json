@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-06T09:20:01.651Z",
+ "generated_at": "2026-12-07T09:20:01.964Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-06",
- "complete_through": "2026-12-04",
+ "through": "2026-12-07",
+ "complete_through": "2026-12-05",
  "totals": {
-  "clicks": 1774,
-  "redirect": 1612,
+  "clicks": 1821,
+  "redirect": 1659,
   "click": 162,
-  "clicks_30d": 1154,
-  "redirect_30d": 1090,
-  "click_30d": 64,
+  "clicks_30d": 1168,
+  "redirect_30d": 1106,
+  "click_30d": 62,
   "views": 233,
-  "views_30d": 75,
+  "views_30d": 73,
   "sessions": 225,
-  "sessions_30d": 74,
+  "sessions_30d": 72,
   "broken_links": 0,
   "untagged": 0
  },
@@ -836,12 +836,20 @@
    "redirect": 18,
    "click": 3,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-06",
-   "redirect": 6,
+   "redirect": 42,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-07",
+   "redirect": 11,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -852,7 +860,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1556,
+   "clicks": 1602,
    "views": 0,
    "sessions": 0
   },
@@ -948,6 +956,13 @@
    "sessions": 0
   },
   {
+   "source": "robins",
+   "medium": "referral",
+   "clicks": 1,
+   "views": 0,
+   "sessions": 0
+  },
+  {
    "source": "VA LBHE ABDF Dbzfel",
    "medium": "email",
    "clicks": 0,
@@ -981,9 +996,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1088,
+   "clicks": 1134,
    "first": "2026-10-13",
-   "last": "2026-12-06",
+   "last": "2026-12-07",
    "content": [
     {
      "content": "52679097035400",
@@ -991,11 +1006,11 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 151
+     "clicks": 167
     },
     {
      "content": "52691430067000",
-     "clicks": 125
+     "clicks": 131
     },
     {
      "content": "52683271279600",
@@ -1007,15 +1022,15 @@
     },
     {
      "content": "52693598452000",
-     "clicks": 5
+     "clicks": 24
+    },
+    {
+     "content": "52693626380400",
+     "clicks": 4
     },
     {
      "content": "52693626377000",
      "clicks": 2
-    },
-    {
-     "content": "52693626380400",
-     "clicks": 1
     }
    ]
   },
@@ -1179,13 +1194,22 @@
      "clicks": 1
     }
    ]
+  },
+  {
+   "campaign": "website",
+   "source": "robins",
+   "medium": "referral",
+   "clicks": 1,
+   "first": "2026-12-07",
+   "last": "2026-12-07",
+   "content": []
   }
  ],
  "by_variant": [
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 453,
+   "clicks_30d": 439,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }
