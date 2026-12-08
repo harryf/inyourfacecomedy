@@ -92,7 +92,7 @@ datetime,event,source,medium,campaign,content,page,variant
 2026-12-05 17:36,ticket_click,IN YOUR FACE Comedy,email,081f9f4626-EMAIL_CAMPAIGN_2026_12_05_03_20,,https://inyourfacecomedy.ch/pulpnonfiction/,
 2026-12-05 19:04,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/,
 2026-12-05 22:09,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/,
-2026-12-06 07:43,ticket_click,(direct),(none),,,https://inyourfacecomedy.ch/calendar/,
+2026-12-06 07:43,ticket_click,chatgpt.com,ai-assistant,,,https://inyourfacecomedy.ch/calendar/,
 2026-12-06 10:04,ticket_click,ecosia.org,organic,,,https://inyourfacecomedy.ch/pulpnonfiction/,
 2026-12-06 10:04,ticket_click,google,organic,,,https://inyourfacecomedy.ch/,
 2026-12-06 11:00,ticket_click,google,organic,,,https://inyourfacecomedy.ch/pulpnonfiction/,
