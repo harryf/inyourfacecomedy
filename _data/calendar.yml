@@ -5,23 +5,9 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-09T08:00:01+00:00'
-event_count: 49
+generated_at: '2026-12-10T08:00:02+00:00'
+event_count: 56
 events:
-- show: jackpotcomedy
-  name: Jackpot Comedy
-  title: Jackpot Comedy - downstairs @ OTRO
-  url: "/jackpotcomedy/"
-  date: '2026-12-09'
-  start: '2026-12-09T20:00:00+01:00'
-  end: '2026-12-09T22:00:00+01:00'
-  venue: otro
-  venue_name: Bar OTRO
-  location: OTRO - Cocktailbar Zürich
-  price_chf: 0
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7512798703465316750.html
-  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -162,6 +148,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-fix-your-thursday-boredom-zuerich-7521657850856244379.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Fix your Thursday boredom'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-01-05'
+  start: '2027-01-05T20:00:00+01:00'
+  end: '2027-01-05T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536426973658130521.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -176,6 +176,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-new-year-same-thursday-zuerich-7521848404105780352.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: New year, same Thursday'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-01-12'
+  start: '2027-01-12T20:00:00+01:00'
+  end: '2027-01-12T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427086333925170.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -190,6 +204,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-dark-outside-bright-in-here-zuerich-7521849396004157848.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Dark outside, bright in here'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-01-19'
+  start: '2027-01-19T20:00:00+01:00'
+  end: '2027-01-19T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427197990498119.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -218,6 +246,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-bring-the-flatmates-zuerich-7521849439973049496.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Bring the flatmates'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-01-26'
+  start: '2027-01-26T20:00:00+01:00'
+  end: '2027-01-26T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427288612569848.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -260,6 +302,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/de/p/comedy/comedy-kabarett/30-jan-mike-casa-uf-schwiizerduetsch-tryout-robin-s-zurich-zuerich-7524856337496327654.html
   eventfrog_name: '30 JAN: Mike Casa uf Schwiizerdütsch TRYOUT @ROBIN''S ZURICH!'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-02-02'
+  start: '2027-02-02T20:00:00+01:00'
+  end: '2027-02-02T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427429830596527.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -274,6 +330,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-thursday-sorted-zuerich-7521849527034225223.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Thursday, sorted'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-02-09'
+  start: '2027-02-09T20:00:00+01:00'
+  end: '2027-02-09T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427540295984557.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -288,6 +358,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-half-the-room-came-alone-zuerich-7521849570705320899.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Half the room came alone'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-02-16'
+  start: '2027-02-16T20:00:00+01:00'
+  end: '2027-02-16T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427679223922693.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: promessi-spassi
   name: PROMESSI SPASSI
   title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -316,6 +400,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-not-on-the-slopes-thursday-zuerich-7521849614238005738.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Not on the slopes? Thursday'
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2027-02-23'
+  start: '2027-02-23T20:00:00+01:00'
+  end: '2027-02-23T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427784127664893.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
