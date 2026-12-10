@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-09T09:20:02.091Z",
+ "generated_at": "2026-12-10T09:20:01.937Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-09",
- "complete_through": "2026-12-07",
+ "through": "2026-12-10",
+ "complete_through": "2026-12-08",
  "totals": {
-  "clicks": 1920,
-  "redirect": 1752,
-  "click": 168,
-  "clicks_30d": 1168,
-  "redirect_30d": 1110,
-  "click_30d": 58,
-  "views": 239,
-  "views_30d": 66,
-  "sessions": 230,
-  "sessions_30d": 66,
+  "clicks": 1937,
+  "redirect": 1767,
+  "click": 170,
+  "clicks_30d": 1122,
+  "redirect_30d": 1070,
+  "click_30d": 52,
+  "views": 241,
+  "views_30d": 54,
+  "sessions": 232,
+  "sessions_30d": 52,
   "broken_links": 0,
   "untagged": 0
  },
@@ -860,12 +860,20 @@
    "redirect": 40,
    "click": 2,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-09",
-   "redirect": 0,
+   "redirect": 10,
+   "click": 2,
+   "views": 2,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-10",
+   "redirect": 5,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -876,7 +884,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1692,
+   "clicks": 1707,
    "views": 0,
    "sessions": 0
   },
@@ -884,8 +892,8 @@
    "source": "google",
    "medium": "organic",
    "clicks": 83,
-   "views": 68,
-   "sessions": 65
+   "views": 69,
+   "sessions": 66
   },
   {
    "source": "instagram",
@@ -904,9 +912,9 @@
   {
    "source": "guidle",
    "medium": "referral",
-   "clicks": 23,
-   "views": 35,
-   "sessions": 31
+   "clicks": 24,
+   "views": 36,
+   "sessions": 32
   },
   {
    "source": "chatgpt.com",
@@ -949,6 +957,13 @@
    "clicks": 1,
    "views": 2,
    "sessions": 2
+  },
+  {
+   "source": "ecosia.org",
+   "medium": "organic",
+   "clicks": 1,
+   "views": 0,
+   "sessions": 0
   },
   {
    "source": "eventfrog.ch",
@@ -1012,9 +1027,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1224,
+   "clicks": 1239,
    "first": "2026-10-13",
-   "last": "2026-12-08",
+   "last": "2026-12-10",
    "content": [
     {
      "content": "52679097035400",
@@ -1022,15 +1037,15 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 206
+     "clicks": 207
     },
     {
      "content": "52691430067000",
-     "clicks": 149
+     "clicks": 157
     },
     {
      "content": "52693598452000",
-     "clicks": 50
+     "clicks": 55
     },
     {
      "content": "52683271279600",
@@ -1225,7 +1240,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 383,
+   "clicks_30d": 353,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }
