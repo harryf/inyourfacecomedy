@@ -3,22 +3,22 @@
  "title": "Jackpot Comedy",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html",
  "event_type": "series",
- "generated_at": "2026-12-10T09:20:01.937Z",
+ "generated_at": "2026-12-11T09:20:01.549Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-10",
- "complete_through": "2026-12-08",
+ "through": "2026-12-11",
+ "complete_through": "2026-12-09",
  "totals": {
-  "clicks": 1391,
-  "redirect": 1270,
-  "click": 121,
-  "clicks_30d": 370,
-  "redirect_30d": 343,
-  "click_30d": 27,
+  "clicks": 1395,
+  "redirect": 1273,
+  "click": 122,
+  "clicks_30d": 346,
+  "redirect_30d": 323,
+  "click_30d": 23,
   "views": 286,
-  "views_30d": 33,
+  "views_30d": 27,
   "sessions": 265,
-  "sessions_30d": 30,
+  "sessions_30d": 24,
   "broken_links": 0,
   "untagged": 0
  },
@@ -868,12 +868,20 @@
    "redirect": 18,
    "click": 1,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-10",
-   "redirect": 1,
+   "redirect": 4,
+   "click": 1,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-11",
+   "redirect": 0,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -884,7 +892,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1231,
+   "clicks": 1235,
    "views": 3,
    "sessions": 2
   },
@@ -1020,13 +1028,13 @@
    "campaign": "jackpotcomedy",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1231,
+   "clicks": 1234,
    "first": "2026-08-30",
    "last": "2026-12-10",
    "content": [
     {
      "content": "6964168949947",
-     "clicks": 1202
+     "clicks": 1205
     }
    ]
   },

@@ -3,18 +3,18 @@
  "title": "Pulp Non-Fiction",
  "ticket_url": "https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html",
  "event_type": "monthly",
- "generated_at": "2026-12-10T09:20:01.937Z",
+ "generated_at": "2026-12-11T09:20:01.549Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-10",
- "complete_through": "2026-12-08",
+ "through": "2026-12-11",
+ "complete_through": "2026-12-09",
  "totals": {
-  "clicks": 105,
+  "clicks": 106,
   "redirect": 32,
-  "click": 73,
-  "clicks_30d": 31,
+  "click": 74,
+  "clicks_30d": 32,
   "redirect_30d": 2,
-  "click_30d": 29,
+  "click_30d": 30,
   "views": 161,
   "views_30d": 21,
   "sessions": 158,
@@ -868,11 +868,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-10",
+   "redirect": 0,
+   "click": 1,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-11",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -917,6 +925,13 @@
    "sessions": 2
   },
   {
+   "source": "chatgpt.com",
+   "medium": "ai-assistant",
+   "clicks": 2,
+   "views": 3,
+   "sessions": 2
+  },
+  {
    "source": "test",
    "medium": "verify",
    "clicks": 2,
@@ -929,13 +944,6 @@
    "clicks": 1,
    "views": 2,
    "sessions": 3
-  },
-  {
-   "source": "chatgpt.com",
-   "medium": "ai-assistant",
-   "clicks": 1,
-   "views": 3,
-   "sessions": 2
   },
   {
    "source": "ecosia.org",
