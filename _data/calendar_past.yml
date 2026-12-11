@@ -3,9 +3,37 @@
 # EventFrog group pages only list upcoming instances, so past shows can't be
 # re-fetched — they are carried here as they roll out of calendar.yml.
 # Consumed by the crowdwork tool's `thanks` workflow (most-recent-past show).
-generated_at: '2026-12-10T08:00:02+00:00'
+generated_at: '2026-12-11T10:25:24+00:00'
 past_count: 20
 events:
+- show: latarima
+  name: La Tarima
+  title: La Tarima - Comedia en Español
+  url: "/latarima/"
+  date: '2026-12-10'
+  start: '2026-12-10T20:00:00+01:00'
+  end: '2026-12-10T22:00:00+01:00'
+  venue: yaman-caf-bar
+  venue_name: YAMAN Café-Bar
+  location: YAMAN Café-Bar
+  price_chf: 13
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/la-tarima-comedia-en-espanol-zurich-zuerich-7472022011318929691.html
+  eventfrog_name: La Tarima - Comedia en Español - ZURICH
+- show: comedybrew
+  name: Comedy Brew
+  title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
+  url: "/comedybrew/"
+  date: '2026-12-10'
+  start: '2026-12-10T19:30:00+01:00'
+  end: '2026-12-10T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-have-you-actually-been-zuerich-7466832348371257785.html
+  eventfrog_name: 'Comedy Brew, English Stand-Up: Have you actually been?'
 - show: jackpotcomedy
   name: Jackpot Comedy
   title: Jackpot Comedy - downstairs @ OTRO
@@ -257,29 +285,3 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165674197658.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
-- show: latarima
-  name: La Tarima
-  title: La Tarima - Comedia en Español
-  url: "/latarima/"
-  date: '2026-11-05'
-  start: '2026-11-05T20:00:00+01:00'
-  end: '2026-11-05T22:00:00+01:00'
-  venue: yaman-caf-bar
-  venue_name: YAMAN Café-Bar
-  location: YAMAN Café-Bar
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/la-tarima-comedia-en-espanol-zurich-zuerich-7472021157165665385.html
-  eventfrog_name: La Tarima - Comedia en Español - ZURICH
-- show: comedybrew
-  name: Comedy Brew
-  title: Comedy Brew • English Stand-Up Open Mic in Zürich • Every Thursday
-  url: "/comedybrew/"
-  date: '2026-11-05'
-  start: '2026-11-05T19:30:00+01:00'
-  end: '2026-11-05T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-half-the-room-came-alone-zuerich-7466831792680472322.html
-  eventfrog_name: 'Comedy Brew, English Stand-Up: Half the room came alone'

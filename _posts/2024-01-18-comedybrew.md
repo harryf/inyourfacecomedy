@@ -3,7 +3,7 @@ layout: post
 editable: false
 title: "Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday"
 description: "Zürich's weekly English comedy open mic at ROBIN's Bar & Coffee near Central. Every Thursday, doors 19:30. Ten comedians, new jokes, first-timers, in English."
-last_modified_at: 2026-12-04T08:00:01+00:00
+last_modified_at: 2026-12-11T10:25:24+00:00
 feature-img: "assets/img/uploads/comedybrew_featured.png"
 image: "/assets/img/uploads/comedybrew_horizontal.png"
 thumbnail: "assets/img/thumbs/comedybrew.png"
@@ -22,8 +22,8 @@ venue_slug: robins
 recurrence_day: Thursday
 recurrence_time: "19:30"
 default_duration_minutes: 150
-next_event_date: 2026-12-10T19:30:00+01:00
-next_event_end_date: 2026-12-10T22:00:00+01:00
+next_event_date: 2026-12-17T19:30:00+01:00
+next_event_end_date: 2026-12-17T22:00:00+01:00
 price_chf: 5
 performers:
   - "Various local and visiting comedians"

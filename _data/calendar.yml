@@ -5,37 +5,9 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-10T08:00:02+00:00'
-event_count: 56
+generated_at: '2026-12-11T10:25:24+00:00'
+event_count: 54
 events:
-- show: comedybrew
-  name: Comedy Brew
-  title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
-  url: "/comedybrew/"
-  date: '2026-12-10'
-  start: '2026-12-10T19:30:00+01:00'
-  end: '2026-12-10T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  price_chf: 5
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-have-you-actually-been-zuerich-7466832348371257785.html
-  eventfrog_name: 'Comedy Brew, English Stand-Up: Have you actually been?'
-- show: latarima
-  name: La Tarima
-  title: La Tarima - Comedia en Español
-  url: "/latarima/"
-  date: '2026-12-10'
-  start: '2026-12-10T20:00:00+01:00'
-  end: '2026-12-10T22:00:00+01:00'
-  venue: yaman-caf-bar
-  venue_name: YAMAN Café-Bar
-  location: YAMAN Café-Bar
-  price_chf: 13
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/la-tarima-comedia-en-espanol-zurich-zuerich-7472022011318929691.html
-  eventfrog_name: La Tarima - Comedia en Español - ZURICH
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -806,3 +778,8 @@ no_upcoming:
   ticket_url: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
   resolved_to: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
   reason: resolved but no event links found at https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
+- show: latarima
+  ticket_url: https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html
+  resolved_to: https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html
+  reason: resolved but 0 future events — ticket_url may point at one past event instead
+    of the series
