@@ -620,7 +620,12 @@ site's own pages in headless Brave (`script/lib/headless.ts`, shared with the li
 chalk, station, logo), `/week/` paints the week list for the calendar concepts, and a `clip`
 concept is a phone video Harry supplies. The photo look takes a season tint (`image.season:
 winter` in the bank, `season=winter` on the page): an ember scrim and a gold rule above the
-headline, the photo untouched. A render of a tinted concept also writes its plain twin
+headline, the photo untouched. `season: xmas` (the Christmas Special of 17 December 2026) keeps
+that scrim and adds the Sinned flyer's fairy lights along the top, its red CHRISTMAS SPECIAL
+ribbon in place of the gold rule and a little seeded snow that stays off the face and the words.
+`image.postit` (`postit=` on the page, photo look only, 60 characters at most) sticks a yellow
+post-it with that line in marker ink on the upper part of the photo, on the side away from the
+`focus` face and clear of the logo and the headline. A render of a tinted concept also writes its plain twin
 (`<id>-plain-<format>.png`) and `meta-ads/creative/bank/season-compare.html`, the tinted card
 beside the plain one, so the tint is judged on the same photo and words (`meta-ads/winter-plan.md`).
 
@@ -740,7 +745,8 @@ post cards keep the flyer spec. The Swiss look puts its logo under the words whe
 the floor.
 
 The `/adcard/` page also works by hand: `headline`, `sub`, `style`, `photo` (a gallery path)
-and `format` in the URL, a Download PNG button. The station look splits `sub` on ` | ` into
+and `format` in the URL, a Download PNG button. The photo look also reads `focus`, `season`
+(`winter` or `xmas`, a button each) and `postit` (a form field, the handwritten line on the post-it). The station look splits `sub` on ` | ` into
 board rows and sits on a subtle backdrop, the Comedy Brew feature photo darkened most of the
 way to ink (`bg=` in the URL or `image.bg` in the bank file overrides it; empty for none). The
 contact sheet is rebuilt from every image on disk after each render, so a `--only` run never
@@ -880,7 +886,7 @@ then the calendar, FAQ and Comedy Brew page links with UTM tags (`utm_source=eve
 and harry@inyourfacecomedy.ch as the contact. No price in the text: the ticket block above
 it shows the price. The series page says how long and how many Thursdays.
 
-Writes go through `lib/eventfrog-write.ts`, the one write path in the repo: one verb, PATCH,
+Writes go through `lib/eventfrog-write.ts`, the one write path in the repo. For copy it is one verb, PATCH,
 two paths (an event, an event group), and a body built from the three copy fields only
 (title, shortDescription, description) under the object's existing locale key (events carry
 `de_CH`, the group `en_CH`; the API supports one entry per object). Ticketing, visibility,
@@ -899,6 +905,29 @@ The pool file has two more keys. `dates` pins a hook to one day (`"2027-05-06": 
 Make a night of it"`): a pinned line beats the walk for that date only, follows the same
 rules (29 characters, no closing punctuation, no city) and may name the season or a long
 weekend, never a forecast. `horizon` is the last Thursday `eventfrog-dates.ts` creates.
+
+`specials` is for a one-off night (first use: the Christmas special "Santa, I Have Sinned" on
+17 December 2026). An entry under a date gives that page its own short description (`short`,
+at most 255 characters) and its own opening paragraphs (`lead`: pairs of a bold lead and its
+text), in place of the open mic opening. The title is still the date's pinned hook, so the
+date must be pinned under `dates` too, and the night, ticket, review and link paragraphs
+still come from the template. Comedian names are fine here (it is one night with a fixed
+bill); change the entry when the bill changes and the next run rewrites the page.
+
+### `eventfrog-emblem.ts`
+
+Puts a flyer on one Comedy Brew date for a one-off night. Every date carries the standing
+Comedy Brew flyer it was copied with; this replaces the image of one date and nothing else
+(`PUT /organizer/v1/events/{id}/localizedinfos/{locale}/emblem`, a multipart form with the
+file and the credits line, through `putEmblem` in `lib/eventfrog-write.ts`: events only,
+never the group, no delete). The file is a PNG in the 784 x 479 ratio; Eventfrog resizes a
+larger one and stores a webp. Dry run by default; the run reads the page back and fails when
+it still names the old image. To go back, run it again with the standing flyer.
+
+```
+bun script/eventfrog-emblem.ts --date 2026-12-17 --file <flyer.png>           # dry run
+bun script/eventfrog-emblem.ts --date 2026-12-17 --file <flyer.png> --apply   # upload, read back
+```
 
 ## `eventfrog-dates.ts`
 

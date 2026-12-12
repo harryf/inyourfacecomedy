@@ -290,6 +290,12 @@ describe("the season tint on the photo look (meta-ads/winter-plan.md)", () => {
     const line = (img: string) => bank(`  - { id: C1, person: p, body: b, title: t, image: { ${img} }, status: bench }\n`);
     expect(loadBank("cold", line("style: photo, season: winter")).concepts[0].image.season).toBe("winter");
     expect(() => loadBank("cold", line("style: photo, season: summer"))).toThrow(/cold C1: image.season/);
+    expect(loadBank("cold", line("style: photo, season: xmas, postit: \"I recycled glass on a Sunday.\"")).concepts[0].image.postit).toBe("I recycled glass on a Sunday.");
+    expect(() => loadBank("cold", line("style: swiss, postit: \"A sin\""))).toThrow(/cold C1: image.postit/);
+    expect(() => loadBank("cold", line(`style: photo, postit: "${"x".repeat(61)}"`))).toThrow(/cold C1: image.postit/);
+    const p = c({ image: { style: "photo", photo: "/p.jpg", season: "xmas", postit: "A sin" } });
+    expect(new URL(adcardUrl("http://x", p, "story")).searchParams.get("postit")).toBe("A sin");
+    expect(new URL(adcardUrl("http://x", p, "story", true)).searchParams.has("postit")).toBe(false);
     expect(() => loadBank("cold", line("style: swiss, season: winter"))).toThrow(/cold C1: image.season/);
   });
   test("the comparison sheet puts the tinted card beside its plain twin", () => {

@@ -1,13 +1,15 @@
-// The one place this repo writes to Eventfrog, and it writes copy only.
+// The one place this repo writes to Eventfrog: copy, a copy of a date, and a date's flyer.
 //
 // `lib/eventfrog-api.ts` is read-only by construction and its tests pin that; this file is the
 // deliberately separate write path. Three verbs, each with its own path whitelist and body
 // check: `patchCopy` (eventfrog-content.ts: an event or a group, the localized copy fields
 // title, shortDescription, description and nothing else), `copyEvent` (eventfrog-dates.ts: a
 // new date as a copy of an existing one, with its times and title) and `patchPlacement`
-// (eventfrog-dates.ts: a copied event's group and times). Ticketing, visibility, tracking and
+// (eventfrog-dates.ts: a copied event's group and times) and `putEmblem` (eventfrog-emblem.ts:
+// one event's flyer image for a one-off night). Ticketing, visibility, tracking and
 // everything else on an event cannot be reached from here, whatever the caller passes; there
 // is no delete. The key travels in the Authorization header only and never appears in an error.
+import { readFileSync } from "node:fs";
 import { EVENTFROG_BASE, EventfrogApiError, EventfrogAuthError, EventfrogRateLimitError, loadEnv } from "./eventfrog-api";
 
 export const WRITE_PATHS: RegExp[] = [
@@ -91,6 +93,27 @@ export class EventfrogWriter {
     await this.send("PATCH", path, body);
   }
 
+  /** PUT one event's flyer (Eventfrog calls it the emblem) for one locale: a PNG in the
+   *  784 x 479 ratio plus the credits line. Events only, never a group, and there is no delete. */
+  async putEmblem(eventId: string, locale: string, file: string, credits: string): Promise<void> {
+    if (!/^\d+$/.test(eventId)) throw new Error(`Eventfrog writer: bad event id ${JSON.stringify(eventId)}`);
+    if (!LOCALE.test(locale)) throw new Error(`Eventfrog writer: bad locale ${JSON.stringify(locale)}`);
+    const path = `/organizer/v1/events/${eventId}/localizedinfos/${locale}/emblem`;
+    if (!EMBLEM_PATHS.some((re) => re.test(path))) throw new Error(`Eventfrog writer: path not in the emblem whitelist: ${path}`);
+    if (!credits.trim() || /—/.test(credits)) throw new Error("Eventfrog writer: emblem needs credits without an em dash");
+    const bytes = readFileSync(file);
+    checkEmblem(bytes);
+    if (this.writes >= this.maxWrites) throw new Error(`Eventfrog writer: write cap of ${this.maxWrites} reached in this run`);
+    this.writes++;
+    const form = new FormData();
+    form.append("file", new Blob([bytes], { type: "image/png" }), "flyer.png");
+    form.append("credits", credits);
+    const res = await this.fetchFn(EVENTFROG_BASE + path, { method: "PUT", headers: { Authorization: `Bearer ${this.key}`, Accept: "application/json" }, body: form });
+    if (res.status === 401 || res.status === 403) throw new EventfrogAuthError(res.status, path);
+    if (res.status === 429) throw new EventfrogRateLimitError(Number(res.headers.get("x-ratelimit-retry-after-seconds") || 60), path);
+    if (!res.ok) throw new EventfrogApiError(res.status, path, (await res.text()).slice(0, 300).replace(this.key, "<key>"));
+  }
+
   private async send(method: "PATCH" | "POST", path: string, body: Record<string, unknown>): Promise<{ res: Response; text: string }> {
     if (this.writes >= this.maxWrites) throw new Error(`Eventfrog writer: write cap of ${this.maxWrites} reached in this run`);
     this.writes++;
@@ -105,6 +128,31 @@ export class EventfrogWriter {
     if (!res.ok) throw new EventfrogApiError(res.status, path, text.slice(0, 300).replace(this.key, "<key>"));
     return { res, text };
   }
+}
+
+// ---------- the emblem verb (eventfrog-emblem.ts) ----------
+
+export const EMBLEM_PATHS: RegExp[] = [/^\/organizer\/v1\/events\/\d+\/localizedinfos\/[a-z]{2}[_-][A-Z]{2}\/emblem$/];
+export const EMBLEM_W = 784;
+export const EMBLEM_H = 479;
+export const EMBLEM_MAX_BYTES = 15_728_640;   // the spec's limit
+
+/** Width and height of a PNG from its header; throws on anything that is not a PNG. Pure. */
+export function pngSize(bytes: Uint8Array): { w: number; h: number } {
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (bytes.length < 24 || sig.some((b, i) => bytes[i] !== b)) throw new Error("Eventfrog writer: emblem is not a PNG");
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { w: v.getUint32(16), h: v.getUint32(20) };
+}
+
+/** Eventfrog resizes a larger image only when its ratio is right, so the ratio is checked
+ *  here (within half a percent) along with the size limits. Pure. */
+export function checkEmblem(bytes: Uint8Array): { w: number; h: number } {
+  const { w, h } = pngSize(bytes);
+  if (bytes.length > EMBLEM_MAX_BYTES) throw new Error("Eventfrog writer: emblem over 15 MB");
+  if (w < EMBLEM_W || h < EMBLEM_H) throw new Error(`Eventfrog writer: emblem smaller than ${EMBLEM_W} x ${EMBLEM_H}: ${w} x ${h}`);
+  if (Math.abs(w / h - EMBLEM_W / EMBLEM_H) / (EMBLEM_W / EMBLEM_H) > 0.005) throw new Error(`Eventfrog writer: emblem ratio must be ${EMBLEM_W}:${EMBLEM_H}, got ${w} x ${h}`);
+  return { w, h };
 }
 
 // ---------- the copy verb (eventfrog-dates.ts) ----------

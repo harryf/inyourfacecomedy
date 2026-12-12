@@ -364,3 +364,113 @@ describe("flyer • toonPixels (the Vice style's cel-shade kernel)", () => {
     for (let i = 4; i < out.length; i += 4) { expect(out[i]).toBe(out[0]); expect(out[i + 1]).toBe(out[1]); expect(out[i + 2]).toBe(out[2]); }
   });
 });
+
+describe("flyer • sinned (the Christmas Special's confession wall)", () => {
+  const sn = lm as unknown as {
+    sinnedGrid: (n: number, bandW: number, bandH: number, ratio: number, cap: number) => { cols: number; rows: number; w: number };
+    sinnedPlan: (n: number, bandW: number, hOne: number, hTwo: number, ratio: number, cap: number) => { two: boolean; cols: number; rows: number; w: number };
+    sinnedLines: (name: string) => string[];
+    sinnedScale: (priority: string) => number;
+  };
+  const GAP = 16, RATIO = 1.2;
+  test("the style lists its text and field pairs, and each clears its WCAG floor", () => {
+    const pairs = newStylePairs().filter((p) => p.style === "sinned");
+    expect(pairs.length).toBeGreaterThanOrEqual(6);
+    for (const p of pairs) {
+      const floor = p.kind === "small" ? 4.5 : 3.0;
+      expect(contrastRatio(p.text, p.field), p.text + " on " + p.field).toBeGreaterThanOrEqual(floor);
+    }
+  });
+  test("every bill from one note to sixteen fits its band, no note left out", () => {
+    for (const [bw, bh, cap] of [[960, 565, 240], [960, 350, 240], [940, 800, 260], [940, 550, 260]]) {
+      for (let n = 1; n <= 16; n++) {
+        const g = sn.sinnedGrid(n, bw, bh, RATIO, cap);
+        expect(g.cols * g.rows).toBeGreaterThanOrEqual(n);
+        expect((g.rows - 1) * g.cols).toBeLessThan(n);             // no empty row
+        expect(g.w).toBeGreaterThan(0);
+        expect(g.w).toBeLessThanOrEqual(cap);
+        expect(g.cols * g.w + (g.cols - 1) * GAP).toBeLessThanOrEqual(bw + 0.001);
+        expect(g.rows * g.w * RATIO + (g.rows - 1) * GAP).toBeLessThanOrEqual(bh + 0.001);
+      }
+    }
+  });
+  test("near ties go to the fuller wall: four notes in a tall band stand two by two", () => {
+    const g = sn.sinnedGrid(4, 960, 565, RATIO, 240);
+    expect([g.cols, g.rows]).toEqual([2, 2]);
+    const seven = sn.sinnedGrid(7, 960, 565, RATIO, 240);
+    expect([seven.cols, seven.rows]).toEqual([4, 2]);
+    expect(sn.sinnedGrid(0, 960, 565, RATIO, 240).w).toBe(0);
+  });
+  test("the name goes on two lines only when the notes stay big", () => {
+    // post: seven notes need the room (one line), four do not (two lines)
+    expect(sn.sinnedPlan(7, 960, 565, 350, RATIO, 240).two).toBe(false);
+    expect(sn.sinnedPlan(4, 960, 565, 350, RATIO, 240).two).toBe(true);
+    // story: seven notes still stand 200 px wide under a two-line name, fourteen do not
+    const s7 = sn.sinnedPlan(7, 940, 800, 550, RATIO, 260);
+    expect(s7.two).toBe(true);
+    expect(s7.w).toBeGreaterThanOrEqual(200);
+    expect(sn.sinnedPlan(14, 940, 800, 550, RATIO, 260).two).toBe(false);
+    // the plan carries the grid of the band it chose
+    expect(sn.sinnedPlan(7, 960, 565, 350, RATIO, 240).w).toBe(sn.sinnedGrid(7, 960, 565, RATIO, 240).w);
+  });
+  test("the name breaks after its comma, and a name without one stays whole", () => {
+    expect(sn.sinnedLines("SANTA, I HAVE SINNED")).toEqual(["SANTA,", "I HAVE SINNED"]);
+    expect(sn.sinnedLines("NO COMMA HERE")).toEqual(["NO COMMA HERE"]);
+  });
+  test("priority still sets the size of a note, gently", () => {
+    expect(sn.sinnedScale("High")).toBe(1);
+    expect(sn.sinnedScale("Medium")).toBeLessThan(1);
+    expect(sn.sinnedScale("Low")).toBeLessThan(sn.sinnedScale("Medium"));
+    expect(sn.sinnedScale("Low")).toBeGreaterThanOrEqual(0.8);
+    expect(sn.sinnedScale("")).toBe(sn.sinnedScale("Medium"));
+  });
+});
+
+describe("ad card • xmas season and the post-it", () => {
+  const ad = lm as unknown as {
+    adcardSeasons: () => string[];
+    adFocusPoint: (iw: number, ih: number, W: number, H: number, focus: number[] | null) => number[] | null;
+    adPostitBox: (spec: { w: number; h: number; keyTop: number; keySide: number }, face: number[] | null, logoBottom: number, limitY: number, want: number) => { x: number; y: number; s: number; right: boolean; tight: boolean };
+  };
+  const POST = { w: 1080, h: 1350, keyTop: 135, keySide: 50 }, STORY = { w: 1080, h: 1920, keyTop: 270, keySide: 60 };
+  test("winter stays, xmas joins it", () => {
+    expect(ad.adcardSeasons()).toEqual(["winter", "xmas"]);
+  });
+  test("the two pairs the xmas card adds clear their floors", () => {
+    const pairs = newStylePairs().filter((p) => p.style === "adcard-xmas");
+    expect(pairs.length).toBe(2);
+    for (const p of pairs) expect(contrastRatio(p.text, p.field)).toBeGreaterThanOrEqual(p.kind === "small" ? 4.5 : 3.0);
+  });
+  test("the focus point lands where drawCover puts it", () => {
+    expect(ad.adFocusPoint(1000, 1250, 1080, 1350, [0.3, 0.4])).toEqual([324, 540]);      // same ratio: no crop
+    const wide = ad.adFocusPoint(3000, 2000, 1080, 1350, [0.5, 0.25])!;                    // sides cut, centred
+    expect(wide[0]).toBeCloseTo(540, 5); expect(wide[1]).toBeCloseTo(337.5, 5);
+    expect(ad.adFocusPoint(3000, 2000, 1080, 1350, [0, 0.5])![0]).toBeCloseTo(0, 5);       // focus on the left edge stays on it
+    expect(ad.adFocusPoint(3000, 2000, 1080, 1350, [1, 0.5])![0]).toBeCloseTo(1080, 5);
+    const tall = ad.adFocusPoint(1000, 3000, 1080, 1350, [0.5, 0.5])!;                     // top and bottom cut
+    expect(tall[1]).toBeCloseTo(675, 5);
+    expect(ad.adFocusPoint(3000, 2000, 1080, 1350, null)).toBeNull();
+  });
+  test("the note goes to the side away from the face, inside the key area, above the words", () => {
+    for (const spec of [POST, STORY]) {
+      for (const fx of [150, 300, 420, 660, 800, 950]) {
+        for (const fy of [spec.keyTop + 60, spec.keyTop + 250, spec.keyTop + 420]) {
+          const limit = spec.keyTop + 560, logoBottom = spec.keyTop + 140;
+          const b = ad.adPostitBox(spec, [fx, fy], logoBottom, limit, 400);
+          expect(b.right).toBe(fx < spec.w / 2);
+          expect(b.x).toBeGreaterThanOrEqual(spec.keySide);
+          expect(b.x + b.s).toBeLessThanOrEqual(spec.w - spec.keySide);
+          expect(b.y).toBeGreaterThanOrEqual(b.right ? spec.keyTop : logoBottom);
+          expect(b.y + b.s).toBeLessThanOrEqual(limit);
+          // the face point is never under the paper unless the box says the fit is tight
+          const inside = fx > b.x && fx < b.x + b.s && fy > b.y && fy < b.y + b.s;
+          if (!b.tight) expect(inside).toBe(false);
+        }
+      }
+    }
+  });
+  test("without a focus the note sits top right at the size asked for", () => {
+    const b = ad.adPostitBox(POST, null, 275, 800, 400);
+    expect(b.right).toBe(true); expect(b.s).toBe(400); expect(b.tight).toBe(false);
+  });
+});

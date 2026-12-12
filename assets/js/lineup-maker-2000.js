@@ -432,13 +432,14 @@
       dayLabel: dayLabel, flyerDate: flyerDate, faceScale: faceScale, flyerSpec: flyerSpec,
       ticketSerial: ticketSerial, ticketPalettes: ticketPalettes, ticketPalette: ticketPalette,
       lavaSeeds: lavaSeeds, caseNumber: caseNumber, contrastRatio: contrastRatio, newStylePairs: newStylePairs,
-      showCode: showCode, chargeLines: chargeLines, chargeLine: chargeLine, firstName: firstName, adcardStyles: adcardStyles, adcardSeasons: adcardSeasons,
+      showCode: showCode, chargeLines: chargeLines, chargeLine: chargeLine, firstName: firstName, adcardStyles: adcardStyles, adcardSeasons: adcardSeasons, adFocusPoint: adFocusPoint, adPostitBox: adPostitBox,
       stubLines: stubLines, stubLine: stubLine, hostLine: hostLine, hostsOf: hostsOf,
       weekWindow: weekWindow, weekEvents: weekEvents, weekHeadlines: weekHeadlines, weekCopy: weekCopy,
       weekHandles: weekHandles, weekHandlesText: weekHandlesText, weekCaption: weekCaption, weekCalLink: function () { return WEEK_CAL_LINK; },
       weekIsoWeek: weekIsoWeek, weekComicLayout: weekComicLayout, flapLines: flapLines, weekComicWeight: weekComicWeight, weekMenuPrice: weekMenuPrice, weekHauntHeadlines: weekHauntHeadlines, showTagline: showTagline, weekDateBoard: weekDateBoard, weekInfoFor: weekInfoFor, stripEmoji: stripEmoji, weekInfoLines: weekInfoLines, weekVenueShort: weekVenueShort,
       isGuest: isGuest, guestName: guestName, guestToken: guestToken, instaHandle: instaHandle,
       lineupUtm: lineupUtm, ticketQuery: ticketQuery, toonPixels: toonPixels,
+      sinnedGrid: sinnedGrid, sinnedPlan: sinnedPlan, sinnedLines: sinnedLines, sinnedScale: sinnedScale,
       shapeDef: shapeDef, shapeNames: shapeNames, priNum: priNum, setLadder: setLadder, fitTimes: fitTimes,
       arrange: arrange, placeAct: placeAct, parseHHMM: parseHHMM, fmtClock: fmtClock, clockOf: clockOf,
       defaultWindow: defaultWindow, splitTimed: splitTimed, parseTimed: parseTimed, buildTimed: buildTimed, parseOpen: parseOpen, buildOpen: buildOpen, orderText: orderText
@@ -2932,6 +2933,15 @@
       { style: 'snow', text: '#10264D', field: '#EEF3FA', kind: 'small' },     // name in marker on the frosty frame
       { style: 'snow', text: '#10264D', field: '#B9CDE8', kind: 'small' },     // venue on the drift, worst case the shaded foot
       { style: 'snow', text: '#FFF3E0', field: '#E53935', kind: 'large' },     // date pill and HOST tag (bold)
+      { style: 'sinned', text: '#FFD54F', field: '#6C3232', kind: 'small' },   // the special's name and the kind line, on the lightest point of the graded photo
+      { style: 'sinned', text: '#FFF3E0', field: '#6C3232', kind: 'small' },   // show name, tagline, venue and the friends line, same worst case
+      { style: 'sinned', text: '#FFF3E0', field: '#E53935', kind: 'large' },   // ribbon (Anton, 31px and up) and date pill (bold 40px)
+      { style: 'sinned', text: '#FFF3E0', field: '#B71C1C', kind: 'small' },   // HOST tag in deep red, small on a long bill
+      { style: 'sinned', text: '#0F0F10', field: '#FFD54F', kind: 'small' },   // name in marker on the post-it
+      { style: 'sinned', text: '#0F0F10', field: '#FFB300', kind: 'small' },   // the same name where the gummed strip darkens the paper (never this dark, the bound)
+      { style: 'sinned', text: '#FFD54F', field: '#0F0F10', kind: 'large' },   // initial on a note without a photo
+      { style: 'adcard-xmas', text: '#0F0F10', field: '#FFD54F', kind: 'small' },   // the confession in marker ink on the post-it
+      { style: 'adcard-xmas', text: '#FFF3E0', field: '#E53935', kind: 'large' },   // CHRISTMAS SPECIAL on the red ribbon (Anton, 31px and up)
       { style: 'week-type', text: '#B9B2A6', field: '#0F0F10', kind: 'small' }, // venue and time on the ink field
       { style: 'week-swiss', text: '#5A5A5E', field: '#F2F2EE', kind: 'small' }, // venue line on the paper
       { style: 'week-ticket', text: '#2B2B2B', field: '#FBF7EE', kind: 'small' }, // stub text
@@ -3917,6 +3927,410 @@
     ]);
   }
 
+  // --- STYLE: Sinned (one show: the Comedy Brew Christmas Special, 17 December 2026) ---
+  // "Santa, I Have Sinned": the audience writes a sin of the year on a post-it and the host
+  // reads them out. So the wall of confessions is the bill: every performer is a photo on a
+  // yellow post-it. Around it the campaign of the approved flyer: the show photo under a red
+  // and ink grade, fairy lights along the top, snow, a red ribbon, a Santa hat on the first
+  // letter of the show name, the special's name as the loudest line. The words belong to
+  // the style because the style exists for this one night. Seeded by show and date.
+  var SINNED_RIBBON = 'CHRISTMAS SPECIAL';
+  var SINNED_NAME = 'SANTA, I HAVE SINNED';
+  var SINNED_TAGLINE = 'Confess your 2026. Enjoy your Christmas.';
+  var SINNED_KIND = 'English stand-up comedy';
+  // bulbs: brand red, brand yellow, a seasonal green, warm white (the brand cream)
+  var SINNED_BULBS = ['229,57,53', '255,213,79', '46,204,113', '255,243,224'];
+  var SINNED_RATIO = 1.2, SINNED_GAP = 16;
+
+  // The grid for n notes in a band: the widest note that fits, and between near ties (within
+  // 6 percent) the one with more rows, so a short bill fills the wall instead of standing in
+  // one thin line. Pure; exported. The 16 is SINNED_GAP (a var is not set in the test seam).
+  function sinnedGrid(n, bandW, bandH, ratio, cap) {
+    var gap = 16, all = [], best = null, pick;
+    for (var c = 1; c <= n; c++) {
+      var rows = Math.ceil(n / c);
+      var w = Math.min((bandW - gap * (c - 1)) / c, (bandH - gap * (rows - 1)) / (rows * ratio), cap);
+      if (w <= 0 || (rows - 1) * c >= n) continue;
+      var g = { cols: c, rows: rows, w: w };
+      all.push(g);
+      if (!best || w > best.w) best = g;
+    }
+    if (!best) return { cols: 1, rows: Math.max(1, n), w: 0 };
+    pick = best;
+    all.forEach(function (g) { if (g.w >= best.w * 0.94 && g.rows > pick.rows) pick = g; });
+    return pick;
+  }
+  // One line or two for the special's name. Two lines are louder but cost the notes room:
+  // take them when the notes stay at least 200 px wide or lose under a tenth. Pure; exported.
+  function sinnedPlan(n, bandW, hOne, hTwo, ratio, cap) {
+    var one = sinnedGrid(n, bandW, hOne, ratio, cap), two = sinnedGrid(n, bandW, hTwo, ratio, cap);
+    var useTwo = n === 0 || (two.w > 0 && (two.w >= 200 || two.w >= one.w * 0.9));
+    var g = useTwo ? two : one;
+    return { two: useTwo, cols: g.cols, rows: g.rows, w: g.w };
+  }
+  // "SANTA, I HAVE SINNED" breaks after its comma. Pure; exported.
+  function sinnedLines(name) {
+    var s = String(name || ''), i = s.indexOf(', ');
+    return i < 0 ? [s] : [s.slice(0, i + 1), s.slice(i + 2)];
+  }
+  // Note size by priority. Gentler than faceScale: a post-it carries a handwritten name,
+  // which has to stay readable on the smallest note of a long bill. Pure; exported.
+  function sinnedScale(priority) {
+    switch (norm(priority)) {
+      case 'high': return 1.0;
+      case 'low': return 0.84;
+      default: return 0.92;
+    }
+  }
+
+  // The night: the show photo under a deep red multiply and an ink scrim that closes
+  // towards the type block (plain dark red ink without a photo), warm red in the top corners.
+  // All type sits from the friends line down, under at least 0.5 ink. The lightest the
+  // field can be there: white x (0.25 + 0.75 x #B71C1C) under 0.5 ink = #6C3232, the field
+  // the contrast pairs are measured against. Above that the photo is left to show.
+  function drawSinnedField(ctx, spec, m, blockTop) {
+    var W = spec.w, H = spec.h;
+    if (m.bg) {
+      drawCover(ctx, m.bg, 0, 0, W, H, 0.47, 0.4);
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.75;   // 0.75: see the bound above
+      ctx.fillStyle = '#B71C1C'; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    } else {
+      var plain = ctx.createLinearGradient(0, 0, 0, H);
+      plain.addColorStop(0, '#8A1A1C'); plain.addColorStop(1, '#3A0A0E');
+      ctx.fillStyle = plain; ctx.fillRect(0, 0, W, H);
+    }
+    var t = Math.min(0.98, Math.max(0.2, blockTop / H));
+    var scrim = ctx.createLinearGradient(0, 0, 0, H);
+    scrim.addColorStop(0, 'rgba(15,15,16,0.12)');
+    scrim.addColorStop(Math.max(0.05, t - 0.1), 'rgba(15,15,16,0.5)');
+    scrim.addColorStop(t, 'rgba(15,15,16,0.86)');
+    scrim.addColorStop(1, 'rgba(15,15,16,0.95)');
+    ctx.fillStyle = scrim; ctx.fillRect(0, 0, W, H);
+    [0, W].forEach(function (gx) {
+      var glow = ctx.createRadialGradient(gx, 0, 0, gx, 0, W * 0.55);
+      glow.addColorStop(0, 'rgba(229,57,53,0.34)'); glow.addColorStop(1, 'rgba(229,57,53,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, W * 0.55);
+    });
+  }
+  // A string of fairy lights sagging between four pins, the wire starting at topY.
+  function drawSinnedLights(ctx, spec, topY) {
+    var W = spec.w, u = 16, pins = 4, span = W / (pins - 1), sag = u * 4.2, n = 11;
+    ctx.save();
+    ctx.strokeStyle = '#0F0F10'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(0, topY);
+    for (var i = 1; i < pins; i++) ctx.quadraticCurveTo((i - 0.5) * span, topY + sag * 2, i * span, topY);
+    ctx.stroke();
+    for (var b = 0; b < n; b++) {
+      var x = ((b + 0.5) / n) * W, t = (x % span) / span, y = topY + sag * 4 * t * (1 - t);
+      var c = SINNED_BULBS[b % SINNED_BULBS.length], rx = u * 0.62, ry = u * 0.9, by = y + ry + u * 0.3;
+      var glow = ctx.createRadialGradient(x, by, 0, x, by, u * 3.6);
+      glow.addColorStop(0, 'rgba(' + c + ',0.5)'); glow.addColorStop(0.4, 'rgba(' + c + ',0.2)'); glow.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.fillStyle = glow; ctx.fillRect(x - u * 3.6, by - u * 3.6, u * 7.2, u * 7.2);
+      ctx.fillStyle = '#0F0F10'; ctx.fillRect(x - rx * 0.5, y - u * 0.1, rx, u * 0.55);
+      ctx.beginPath(); ctx.ellipse(x, by, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgb(' + c + ')'; ctx.fill();
+      ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x - rx * 0.3, by - ry * 0.25, rx * 0.22, ry * 0.38, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fill();
+    }
+    ctx.restore();
+  }
+  // Seeded snow. keep is a list of boxes a flake must stay out of (faces and type), so the
+  // far layer falls anywhere and the near layer only into the gaps. Below calmFrom (the
+  // story sticker zone) only small flakes fall, fading out.
+  function sinnedSnow(ctx, spec, rnd, n, maxR, keep, calmFrom) {
+    var W = spec.w, H = spec.h;
+    ctx.save(); ctx.fillStyle = '#FFFFFF';
+    for (var i = 0; i < n; i++) {
+      var x = rnd() * W, y = rnd() * H, depth = rnd(), r = 1.5 + depth * depth * maxR, a = 0.3 + rnd() * 0.5, hit = false;
+      for (var k = 0; keep && k < keep.length; k++) {
+        var q = keep[k];
+        if (x > q.x - r && x < q.x + q.w + r && y > q.y - r && y < q.y + q.h + r) { hit = true; break; }
+      }
+      if (hit) continue;
+      if (calmFrom && y > calmFrom) { if (r > 3) continue; a *= Math.max(0.2, 1 - (y - calmFrom) / 160); }
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // The sheet of a post-it, centred on the origin: its shadow, the yellow paper with one
+  // bottom corner cut where it folds (sx 1 right, -1 left), a darker gummed strip at the top
+  // and a little light on the free end. Shared by the flyer notes and the ad card post-it.
+  function sinnedPaper(ctx, w, h, fold, sx) {
+    var y = -h / 2;
+    function sheet() {
+      ctx.beginPath();
+      ctx.moveTo(-sx * w / 2, y); ctx.lineTo(sx * w / 2, y);
+      ctx.lineTo(sx * w / 2, y + h - fold); ctx.lineTo(sx * (w / 2 - fold), y + h);
+      ctx.lineTo(-sx * w / 2, y + h); ctx.closePath();
+    }
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = Math.max(10, w * 0.08); ctx.shadowOffsetY = Math.max(7, w * 0.07);
+    sheet(); ctx.fillStyle = '#FFD54F'; ctx.fill();
+    ctx.restore();
+    var pg = ctx.createLinearGradient(0, y, 0, y + h);
+    pg.addColorStop(0, 'rgba(255,179,0,0.38)'); pg.addColorStop(0.16, 'rgba(255,179,0,0)');
+    pg.addColorStop(0.7, 'rgba(255,243,224,0)'); pg.addColorStop(1, 'rgba(255,243,224,0.3)');
+    sheet(); ctx.fillStyle = pg; ctx.fill();
+  }
+  // The folded corner of that sheet: the underside of the note, lighter, a shade in the crease.
+  function sinnedFold(ctx, w, h, fold, sx) {
+    var fx = sx * w / 2, fy = h / 2;
+    ctx.beginPath(); ctx.moveTo(fx, fy - fold); ctx.lineTo(fx - sx * fold, fy); ctx.lineTo(fx - sx * fold * 0.92, fy - fold * 0.92); ctx.closePath();
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = -sx * 2; ctx.shadowOffsetY = -2;
+    ctx.fillStyle = '#FFE9A6'; ctx.fill(); ctx.restore();
+  }
+  // One confession: a yellow post-it stuck to the wall by its top edge, the bottom lifting
+  // (a folded corner and a heavier shadow low down), the photo on it, the first name in
+  // marker ink underneath. HOST on a red tag, a star sticker on the headliner.
+  function drawSinnedNote(ctx, it, cx, cy, cellW, idx, seed) {
+    var rnd = snowRand(seed + idx * 7919);
+    var w = Math.round(cellW * 0.95), border = Math.max(7, Math.round(w * 0.075)), photo = w - border * 2;
+    var strip = Math.max(Math.round(w * 0.25), 32), h = border + photo + strip;
+    var ptilt = (rnd() - 0.5) * 3.6 * Math.PI / 180;   // the photo was stuck on by hand, never quite square
+    var tilt = (TILTS[idx % TILTS.length] * 0.55 + (rnd() - 0.5) * 1.4) * Math.PI / 180;
+    var fold = Math.round(w * (0.13 + rnd() * 0.04)), right = rnd() < 0.5, sx = right ? 1 : -1;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(tilt);
+    var x = -w / 2, y = -h / 2;
+    sinnedPaper(ctx, w, h, fold, sx);
+    ctx.save();
+    ctx.translate(0, y + border + photo / 2); ctx.rotate(ptilt);
+    ctx.shadowColor = 'rgba(60,30,0,0.5)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = '#0F0F10'; ctx.fillRect(-photo / 2, -photo / 2, photo, photo);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    if (it.img) drawCover(ctx, it.img, -photo / 2, -photo / 2, photo, photo, 0.5, 0.3);
+    else {
+      ctx.fillStyle = '#FFD54F'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '400 ' + Math.round(photo * 0.55) + 'px ' + FONT_DISPLAY;
+      ctx.fillText((it.name || '?').charAt(0).toUpperCase(), 0, 4);
+    }
+    ctx.restore();
+    sinnedFold(ctx, w, h, fold, sx);
+    // the name, kept clear of the fold
+    var cap = firstName(it.name);
+    ctx.fillStyle = '#0F0F10'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    fitFont(ctx, cap, w - border - fold * 0.7, Math.round(strip * 0.76), 16, '', FONT_ACCENT);
+    ctx.fillText(cap, -sx * fold * 0.35, y + border + photo + strip / 2 + 1);
+    if (it.isHost) {
+      var th = Math.max(28, Math.round(w * 0.16)), tw = Math.round(th * 2.7);
+      ctx.save();
+      ctx.translate(x + tw * 0.42, y + th * 0.2); ctx.rotate(-7 * Math.PI / 180);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+      roundRect(ctx, -tw / 2, -th / 2, tw, th, th / 2); ctx.fillStyle = '#B71C1C'; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.fillStyle = '#FFF3E0'; ctx.font = '700 ' + Math.round(th * 0.6) + 'px ' + FONT_BODY;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('HOST', 0, 1);
+      ctx.restore();
+    }
+    if (it.headliner) {
+      // a sticker star: red on a cream edge, so it shows on the paper and on any photo
+      var sr = Math.max(18, Math.round(w * 0.15));
+      drawStar(ctx, x + w - sr * 0.55, y + sr * 0.55, sr, '#FFF3E0', '#0F0F10');
+      drawStar(ctx, x + w - sr * 0.55, y + sr * 0.55, sr * 0.6, '#E53935', '#E53935');
+    }
+    ctx.restore();
+    return { x: cx - w / 2 - 8, y: cy - h / 2 - 8, w: w + 16, h: h + 16 };
+  }
+  // The wall: rows of notes, highest priority first and centred in its row, lower priority
+  // smaller and towards the edges. On a long bill, where the notes are already under 170 px,
+  // priority sets the place only: shrinking a small note costs the name its last pixels.
+  // Returns the boxes of the notes (the near snow avoids them).
+  function sinnedWall(ctx, bill, cx, top, bandH, plan, seed) {
+    var RANK = { high: 0, medium: 1, low: 2 }, boxes = [];
+    if (!bill.length || plan.w <= 0) return boxes;
+    var sorted = bill.slice().sort(function (a, b) {
+      var ra = RANK[norm(a.priority)]; if (ra == null) ra = 1;
+      var rb = RANK[norm(b.priority)]; if (rb == null) rb = 1;
+      return ra - rb;
+    });
+    var rowH = plan.w * SINNED_RATIO, gridH = plan.rows * rowH + (plan.rows - 1) * SINNED_GAP;
+    var y0 = top + Math.max(0, (bandH - gridH) / 2);
+    for (var r = 0; r < plan.rows; r++) {
+      var items = centerOut(sorted.slice(r * plan.cols, (r + 1) * plan.cols));
+      var ws = items.map(function (it) { return plan.w * (plan.w < 170 ? 1 : sinnedScale(it.priority)); });
+      var rowW = ws.reduce(function (a, b) { return a + b; }, 0) + SINNED_GAP * (items.length - 1);
+      var xx = cx - rowW / 2;
+      for (var i = 0; i < items.length; i++) {
+        boxes.push(drawSinnedNote(ctx, items[i], xx + ws[i] / 2, y0 + r * (rowH + SINNED_GAP) + rowH / 2, ws[i], r * plan.cols + i, seed));
+        xx += ws[i] + SINNED_GAP;
+      }
+    }
+    return boxes;
+  }
+  // The red ribbon: a pill with an ink edge and a hard ink drop, the words in spaced Anton.
+  // Centred on cx, or with its left edge on leftX when that is given (the ad card). Returns its width.
+  function drawSinnedRibbon(ctx, cx, cy, h, leftX) {
+    var px = Math.round(h * 0.62), sp = px * 0.08, chars = SINNED_RIBBON.split(''), tw = 0;
+    ctx.save();
+    ctx.font = '400 ' + px + 'px ' + FONT_DISPLAY; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var cw = chars.map(function (ch) { return ctx.measureText(ch).width; });
+    cw.forEach(function (v) { tw += v + sp; }); tw -= sp;
+    var w = tw + h * 1.1;
+    ctx.translate(leftX != null ? leftX + w / 2 : cx, cy); ctx.rotate(-2 * Math.PI / 180);
+    var asc = ctx.measureText('H').actualBoundingBoxAscent || px * 0.86;
+    roundRect(ctx, -w / 2, -h / 2 + 5, w, h, h / 2); ctx.fillStyle = '#0F0F10'; ctx.fill();
+    roundRect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = '#E53935'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#0F0F10'; ctx.stroke();
+    ctx.fillStyle = '#FFF3E0';
+    var x = -tw / 2;
+    chars.forEach(function (ch, i) { ctx.fillText(ch, x, asc / 2); x += cw[i] + sp; });
+    ctx.restore();
+    return w;
+  }
+  // A Santa hat, 210 x 170 in its own units, drawn w wide with the middle of its brim at
+  // (x, y) and tipped back.
+  function drawSantaHat(ctx, x, y, w) {
+    var s = w / 210;
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(-24 * Math.PI / 180); ctx.scale(s, s); ctx.translate(-98, -140);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#0F0F10'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(28, 128);
+    ctx.bezierCurveTo(34, 62, 92, 6, 150, 24); ctx.bezierCurveTo(182, 34, 196, 64, 188, 96);
+    ctx.bezierCurveTo(176, 70, 152, 62, 134, 76); ctx.bezierCurveTo(150, 94, 160, 110, 166, 130);
+    ctx.closePath(); ctx.fillStyle = '#E53935'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(60, 96); ctx.bezierCurveTo(72, 62, 100, 36, 132, 34);
+    ctx.strokeStyle = 'rgba(255,243,224,0.45)'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = '#0F0F10'; ctx.lineWidth = 8; ctx.fillStyle = '#FFF8EE';
+    roundRect(ctx, 12, 112, 172, 42, 21); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(190, 102, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  // The show name in cream Anton inside an ink outline, the hat on its first letter.
+  function drawSinnedShow(ctx, cx, baseY, text, px) {
+    ctx.save();
+    ctx.font = '400 ' + px + 'px ' + FONT_DISPLAY; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.lineJoin = 'round'; ctx.lineWidth = px * 0.16; ctx.strokeStyle = '#0F0F10';
+    ctx.strokeText(text, cx, baseY);
+    ctx.fillStyle = '#FFF3E0'; ctx.fillText(text, cx, baseY);
+    var tw = ctx.measureText(text).width, asc = ctx.measureText('H').actualBoundingBoxAscent || px * 0.86;
+    var c0 = ctx.measureText(text.charAt(0)).width;
+    drawSantaHat(ctx, cx - tw / 2 + c0 * 0.28, baseY - asc + px * 0.05, px * 0.8);
+    ctx.restore();
+  }
+  // The special's name measured in the weight and slant it is drawn in: the largest size at
+  // which the widest line fits maxW.
+  function sinnedNameFit(ctx, lines, maxW, startPx) {
+    var px = startPx, asc = 0;
+    for (; px > 40; px -= 2) {
+      ctx.font = '400 ' + px + 'px ' + FONT_DISPLAY;
+      asc = ctx.measureText('H').actualBoundingBoxAscent || px * 0.86;
+      var wide = 0;
+      lines.forEach(function (ln) { wide = Math.max(wide, ctx.measureText(ln).width); });
+      if (wide + asc * 0.1 + px * 0.13 <= maxW) break;
+    }
+    var pitch = asc + px * 0.16;
+    return { lines: lines, px: px, asc: asc, pitch: pitch, h: asc + (lines.length - 1) * pitch };
+  }
+  // The loudest line: yellow Anton leaning forward, an ink outline, a deep red offset,
+  // the whole block tilted up to the right. midY is the middle of the block.
+  function drawSinnedName(ctx, cx, midY, nm) {
+    var px = nm.px, dx = px * 0.04, dy = px * 0.05;
+    ctx.save();
+    ctx.translate(cx, midY); ctx.rotate(-2.5 * Math.PI / 180); ctx.transform(1, 0, -0.1, 1, 0, 0);
+    ctx.font = '400 ' + px + 'px ' + FONT_DISPLAY; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.lineJoin = 'round'; ctx.lineWidth = px * 0.1;
+    nm.lines.forEach(function (ln, i) {
+      var y = -nm.h / 2 + nm.asc + i * nm.pitch;
+      ctx.strokeStyle = '#B71C1C'; ctx.fillStyle = '#B71C1C';
+      ctx.strokeText(ln, dx, y + dy); ctx.fillText(ln, dx, y + dy);
+    });
+    nm.lines.forEach(function (ln, i) {
+      var y = -nm.h / 2 + nm.asc + i * nm.pitch;
+      ctx.strokeStyle = '#0F0F10'; ctx.strokeText(ln, 0, y);
+      ctx.fillStyle = '#FFD54F'; ctx.fillText(ln, 0, y);
+    });
+    ctx.restore();
+  }
+  // The lockup at the foot, as on the approved flyer: the logo beside two lines, what it is
+  // (yellow marker) over the date pill and the venue. Ends on bottomY.
+  function drawSinnedMeta(ctx, spec, m, bottomY, logoH) {
+    var story = spec.format === 'story', cx = spec.w / 2;
+    var dl = m.show ? flyerDate(m.show.next, spec.format, m.nowMs) : '';
+    var venue = (m.show && m.show.venue) ? String(m.show.venue).toUpperCase() : '';
+    var kindFont = (story ? 38 : 34) + 'px ' + FONT_ACCENT, pillFont = '700 40px ' + FONT_BODY, venFont = '700 38px ' + FONT_BODY;   // 700 both: a weight loadBrandFonts waits for
+    var pillH = story ? 64 : 60, pillPad = 24, gap = dl && venue ? 18 : 0;
+    ctx.save();
+    ctx.font = kindFont; var kindW = ctx.measureText(SINNED_KIND).width;
+    ctx.font = pillFont; var pillW = dl ? ctx.measureText(dl).width + pillPad * 2 : 0;
+    ctx.font = venFont; var venW = venue ? ctx.measureText(venue).width : 0;
+    var colW = Math.max(kindW, pillW + gap + venW);
+    var logoW = m.logo ? logoH * (m.logo.width / m.logo.height) : 0, lgap = m.logo ? 26 : 0;
+    var x0 = cx - (logoW + lgap + colW) / 2, colX = x0 + logoW + lgap, rowTop = bottomY - logoH;
+    if (m.logo) {
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      ctx.drawImage(m.logo, x0, rowTop, logoW, logoH); ctx.restore();
+    }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.font = kindFont; ctx.fillStyle = '#FFD54F';
+    ctx.fillText(SINNED_KIND, colX, rowTop + (logoH - pillH) / 2 - 2);
+    var pillCy = bottomY - pillH / 2 - 2;
+    if (dl) {
+      roundRect(ctx, colX, pillCy - pillH / 2, pillW, pillH, pillH / 2); ctx.fillStyle = '#E53935'; ctx.fill();
+      ctx.fillStyle = '#FFF3E0'; ctx.font = pillFont; ctx.textAlign = 'center';
+      ctx.fillText(dl, colX + pillW / 2, pillCy + 1);
+    }
+    if (venue) {
+      ctx.fillStyle = '#FFF3E0'; ctx.font = venFont; ctx.textAlign = 'left';
+      ctx.fillText(venue, colX + pillW + gap, pillCy + 1);
+    }
+    ctx.restore();
+  }
+
+  function paintSinned(ctx, spec, m) {
+    var W = spec.w, H = spec.h, story = spec.format === 'story';
+    var top = spec.keyTop, bottomY = H - spec.keyBottom, cx = W / 2;
+    var slug = m.show ? m.show.slug : '', iso = m.show ? m.show.next : '';
+    var seed = ticketHash(slug + '|' + iso + '|sinned');
+    var bill = hostPrints(m).concat(m.bill.slice());
+    // the type block first, measured bottom up in the weights it is drawn in
+    var maxW = W - (spec.keySide + 34) * 2, logoH = story ? 124 : 108, tilt = 22;
+    var tagPx = fitFont(ctx, SINNED_TAGLINE, maxW, story ? 46 : 40, 26, '', FONT_ACCENT);
+    var tagMid = bottomY - logoH - 22 - tagPx * 0.55;
+    var nameBottom = tagMid - tagPx * 0.6 - 10 - tilt;
+    var cap = story ? 200 : 170;
+    var one = sinnedNameFit(ctx, [SINNED_NAME], maxW, cap), two = sinnedNameFit(ctx, sinnedLines(SINNED_NAME), maxW, cap);
+    var showText = (m.show ? splitTitle(m.show.title) : 'IN YOUR FACE').toUpperCase();
+    var showPx = fitFont(ctx, showText, maxW * 0.9, story ? 112 : 92, 48, '400', FONT_DISPLAY);
+    var showAsc = ctx.measureText('H').actualBoundingBoxAscent || showPx * 0.86;
+    var ribH = story ? 58 : 50;
+    function showBase(nm) { return nameBottom - nm.h - tilt - 16; }
+    function blockTop(nm) { return showBase(nm) - showAsc - 16 - ribH - 6; }
+    var friendsH = m.hasGuests ? 56 : 0, facesTop = top + (story ? 4 : 12), bandW = W - (spec.keySide + 6) * 2;
+    function bandH(nm) { return blockTop(nm) - 20 - friendsH - facesTop; }
+    var plan = sinnedPlan(bill.length, bandW, bandH(one), bandH(two), SINNED_RATIO, story ? 260 : 240);
+    var nm = plan.two ? two : one, bTop = blockTop(nm);
+
+    drawSinnedField(ctx, spec, m, bTop);
+    sinnedSnow(ctx, spec, snowRand(seed), story ? 230 : 170, 4.5, null, story ? bottomY + 20 : 0);
+    drawSinnedLights(ctx, spec, story ? 112 : 6);
+    var keep = sinnedWall(ctx, bill, cx, facesTop, bandH(nm), plan, seed);
+    if (m.hasGuests) {
+      ctx.save();
+      ctx.fillStyle = '#FFF3E0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '40px ' + FONT_ACCENT;
+      ctx.shadowColor = 'rgba(15,15,16,0.9)'; ctx.shadowBlur = 10;
+      ctx.fillText('… and friends', cx, bTop - 20 - friendsH / 2 + 6);
+      ctx.restore();
+    }
+    drawSinnedRibbon(ctx, cx, bTop + 6 + ribH / 2, ribH);
+    drawSinnedShow(ctx, cx, showBase(nm), showText, showPx);
+    drawSinnedName(ctx, cx, nameBottom - nm.h / 2, nm);
+    ctx.save();
+    ctx.font = tagPx + 'px ' + FONT_ACCENT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(15,15,16,0.9)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = '#FFF3E0'; ctx.fillText(SINNED_TAGLINE, cx, tagMid);
+    ctx.restore();
+    drawSinnedMeta(ctx, spec, m, bottomY, logoH);
+    // near snow, only in the gaps: never on a face, a name or the type
+    keep.push({ x: 0, y: bTop - friendsH - 20, w: W, h: (story ? H : bottomY + 10) - bTop + friendsH + 20 });
+    sinnedSnow(ctx, spec, snowRand(seed ^ 0x9E3779B9), story ? 70 : 50, 8, keep);
+  }
+
   // Style registry - keys map to painters; unknown/empty falls back to classic.
   var FLYER_STYLES = {
     classic: paintFlyer,
@@ -3928,7 +4342,8 @@
     swiss: paintSwiss,
     lineup: paintLineup,
     vice: paintVice,
-    snow: paintSnow
+    snow: paintSnow,
+    sinned: paintSinned
   };
 
   // Resolve lineup state -> draw the flyer -> callback. done(err|null).
@@ -4071,10 +4486,10 @@
     panel.appendChild(el('p', 'lineup-lab__copy-hint',
       'A ready-to-post flyer built from this lineup. Pick a style + format and download.'));
 
-    // Style toggle - ten looks, same lineup. Persists on the host like the format does.
+    // Style toggle - eleven looks, same lineup (the last one made for a single night). Persists on the host like the format does.
     var styleToggle = el('div', 'lineup-lab__fmt-toggle lineup-lab__style-toggle');
     [['classic', '🎞️ Polaroid'], ['ticket', '🎟️ Ticket'], ['riso', '🖨️ Risograph'], ['neon', '🌃 Neon'], ['type', '🔠 Bold Type'],
-     ['lava', '🫧 Lava'], ['swiss', '🔴 Swiss'], ['lineup', '📏 Lineup'], ['vice', '🌴 GTA'], ['snow', '❄️ Snow']].forEach(function (p) {
+     ['lava', '🫧 Lava'], ['swiss', '🔴 Swiss'], ['lineup', '📏 Lineup'], ['vice', '🌴 GTA'], ['snow', '❄️ Snow'], ['sinned', '🎅 Sinned']].forEach(function (p) {
       var b = button('lineup-lab__fmt-btn' + (sty === p[0] ? ' is-on' : ''), p[1]);
       b.setAttribute('aria-pressed', sty === p[0] ? 'true' : 'false');
       b.addEventListener('click', function () { container.__iyfStyle = p[0]; openFlyer(container, st); });
@@ -5628,7 +6043,32 @@
   // window.__iyfDrawAdCard for script/meta-bank.ts.
   var AD_INK = '#0F0F10', AD_CREAM = '#FFF3E0', AD_YELLOW = '#FFD54F', AD_RED = '#E53935', AD_SCRIM = '#1A1A1D';
   var AD_WINTER_INK = '#2A0E0B', AD_GOLD = '#E8B84A';   // the winter look: ember scrim, gold rule (season=winter)
-  function adcardSeasons() { return ['winter']; }
+  function adcardSeasons() { return ['winter', 'xmas']; }
+  // Where drawCover puts the focus point of an iw x ih photo on a W x H card, in card pixels.
+  // focus = [x, y], 0 to 1 of the photo. Pure; exported.
+  function adFocusPoint(iw, ih, W, H, focus) {
+    if (!focus || !iw || !ih) return null;
+    var ir = iw / ih, rr = W / H;
+    if (ir > rr) { var sw = ih * rr; return [(focus[0] * iw - (iw - sw) * focus[0]) * (W / sw), focus[1] * H]; }
+    var sh = iw / rr;
+    return [focus[0] * W, (focus[1] * ih - (ih - sh) * focus[1]) * (H / sh)];
+  }
+  // The box of the post-it on a photo card: upper part, the side away from the face (right
+  // without one), under the logo when it goes left, never below limitY (the top of the words).
+  // A face is taken as a circle of 0.17 of the card width: the note stays beside it or above
+  // it, whichever leaves the bigger note. tight says neither left 240 px. Pure; exported.
+  function adPostitBox(spec, face, logoBottom, limitY, want) {
+    var W = spec.w, edge = spec.keySide + 26, right = !face || face[0] < W / 2;
+    var top = right ? spec.keyTop + 24 : logoBottom + 24;
+    var s = Math.max(0, Math.min(want, limitY - top, W - edge * 2)), tight = false;
+    if (face) {
+      var R = W * 0.17;
+      var beside = right ? (W - edge) - (face[0] + R) : (face[0] - R) - edge, above = face[1] - R - top;
+      if (face[1] + R > top && face[1] - R < top + s) s = Math.min(s, Math.max(beside, above));
+      if (s < 240) { tight = true; s = Math.min(240, Math.max(0, limitY - top)); }
+    }
+    return { x: right ? W - edge - s : edge, y: top, s: s, right: right, tight: tight };
+  }
   function adcardStyles() { return ['photo', 'swiss', 'type', 'chalk', 'station', 'logo']; }
   var AD_STATION_BG = '/assets/img/uploads/comedybrew_featured.png';   // the station board's default backdrop; bg= in the URL overrides, empty for none
   // Shrink from startPx until the text fits in maxLines (or minPx). Returns { px, lines }.
@@ -5656,26 +6096,71 @@
   // m.season = 'winter' (the December and January lines, meta-ads/winter-plan.md) warms the
   // scrim: ember red where the plain look is grey ink, and a thin gold rule above the headline.
   // The photo, the face and the words are untouched; no snow, no stars, no red-and-green.
+  // m.season = 'xmas' (the Christmas Special, 17 December 2026) keeps the ember scrim and ties
+  // the card to the Sinned flyer: its fairy lights along the top, its red ribbon where winter
+  // draws the gold rule, a little seeded snow that stays off the face, the note and the words.
+  // m.postit (any season) sticks a confession on the photo: the flyer's post-it, see adPostit.
   function paintAdPhoto(ctx, spec, m) {
     var W = spec.w, H = spec.h, story = spec.format === 'story', pad = spec.keySide + 30, maxW = W - pad * 2;
-    var winter = m.season === 'winter';
+    var xmas = m.season === 'xmas', winter = m.season === 'winter' || xmas;
     ctx.fillStyle = winter ? AD_WINTER_INK : AD_INK; ctx.fillRect(0, 0, W, H);
     if (m.photo) drawCover(ctx, m.photo, 0, 0, W, H, m.focus ? m.focus[0] : undefined, m.focus ? m.focus[1] : undefined);
     var g = ctx.createLinearGradient(0, H * 0.3, 0, H);
     if (winter) { g.addColorStop(0, 'rgba(96,28,14,0)'); g.addColorStop(0.45, 'rgba(96,28,14,0.74)'); g.addColorStop(1, 'rgba(42,14,11,0.96)'); }
     else { g.addColorStop(0, 'rgba(15,15,16,0)'); g.addColorStop(0.45, 'rgba(15,15,16,0.72)'); g.addColorStop(1, 'rgba(15,15,16,0.95)'); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    adLogo(ctx, m, pad - 10, spec.keyTop + 10, story ? 130 : 100);
+    if (xmas) drawSinnedLights(ctx, spec, story ? 112 : 6);
+    var logoH = story ? 130 : 100, logoW = adLogo(ctx, m, pad - 10, spec.keyTop + 10, logoH);
     var bottom = H - spec.keyBottom - 26;
     var sub = m.sub ? adFit(ctx, m.sub, maxW, story ? 46 : 40, 30, 2, '600', FONT_BODY) : null;
     var subH = sub ? sub.lines.length * sub.px * 1.2 + 18 : 0;
     var head = adFit(ctx, m.headline, maxW, story ? 124 : 108, 56, 3, '400', FONT_DISPLAY);
     var headH = head.lines.length * head.px * 1.04;
     var y = bottom - subH - headH;
-    if (winter) { ctx.fillStyle = AD_GOLD; ctx.fillRect(pad, y - (story ? 34 : 28), Math.round(maxW * 0.22), story ? 8 : 6); }
+    var wordsTop = y - 10, ribH = story ? 58 : 50;
+    if (xmas) { wordsTop = y - 14 - ribH - 8; drawSinnedRibbon(ctx, 0, y - 14 - ribH / 2, ribH, pad); }
+    else if (winter) { ctx.fillStyle = AD_GOLD; ctx.fillRect(pad, y - (story ? 34 : 28), Math.round(maxW * 0.22), story ? 8 : 6); }
     ctx.font = '400 ' + head.px + 'px ' + FONT_DISPLAY;
     adLines(ctx, head, pad, y, AD_CREAM, 'left', 1.04);
     if (sub) { ctx.font = '600 ' + sub.px + 'px ' + FONT_BODY; adLines(ctx, sub, pad, bottom - subH + 10, AD_YELLOW, 'left', 1.2); }
+    if (!xmas && !m.postit) return;
+    var face = m.photo ? adFocusPoint(m.photo.width, m.photo.height, W, H, m.focus) : null;
+    var keep = [{ x: 0, y: wordsTop, w: W, h: H - wordsTop }, { x: pad - 20, y: spec.keyTop, w: logoW + 30, h: logoH + 20 }];
+    if (face) keep.push({ x: face[0] - W * 0.2, y: face[1] - W * 0.24, w: W * 0.4, h: W * 0.5 });
+    if (m.postit) keep.push(adPostit(ctx, spec, m.postit, face, spec.keyTop + 10 + logoH, wordsTop - 14));
+    if (xmas) sinnedSnow(ctx, spec, snowRand(ticketHash(m.headline + '|xmas')), story ? 110 : 80, 5, keep, 0);
+  }
+  // The post-it on a photo card: the flyer's sheet and fold, the confession in marker ink,
+  // tilted by a seed of its own words. As big as its box allows up to 400 px (story 430), then
+  // shrunk to the text so a short line does not sit on an empty sheet. Returns its box.
+  function adPostit(ctx, spec, text, face, logoBottom, limitY) {
+    var story = spec.format === 'story', box = adPostitBox(spec, face, logoBottom, limitY, story ? 430 : 400);
+    var rnd = snowRand(ticketHash(text + '|postit')), fit = null, s = box.s;
+    function fitAt(size) {
+      var iw = size * 0.82, ih = size * 0.7;
+      for (var px = story ? 64 : 60; px >= 24; px -= 2) {
+        ctx.font = px + 'px ' + FONT_ACCENT;
+        var lines = wrapWords(ctx, text, iw), wide = 0;
+        lines.forEach(function (ln) { wide = Math.max(wide, ctx.measureText(ln).width); });
+        if (lines.length * px * 1.14 <= ih && wide <= iw) return { px: px, lines: lines, wide: wide };
+      }
+      return { px: 24, lines: wrapWords(ctx, text, iw), wide: iw };
+    }
+    fit = fitAt(s);
+    var need = Math.max(fit.wide / 0.82, fit.lines.length * fit.px * 1.14 / 0.7, 260);
+    if (need < s) { s = Math.round(need); fit = fitAt(s); }
+    var cx = box.right ? box.x + box.s - s / 2 : box.x + s / 2, cy = box.y + s / 2;
+    var fold = Math.round(s * 0.14), sx = box.right ? -1 : 1, lh = fit.px * 1.14;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate((box.right ? 1 : -1) * (2.5 + rnd() * 2) * Math.PI / 180);
+    sinnedPaper(ctx, s, s, fold, sx);
+    sinnedFold(ctx, s, s, fold, sx);
+    ctx.fillStyle = AD_INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = fit.px + 'px ' + FONT_ACCENT;
+    var ty = -s * 0.02 - (fit.lines.length - 1) * lh / 2;
+    fit.lines.forEach(function (ln, i) { ctx.fillText(ln, 0, ty + i * lh); });
+    ctx.restore();
+    return { x: cx - s / 2 - 14, y: cy - s / 2 - 14, w: s + 28, h: s + 34 };
   }
   // 2. Swiss: the near-white paper, one red circle, Inter 800 flush left in ink.
   function paintAdSwiss(ctx, spec, m) {
@@ -5820,8 +6305,9 @@
     if (isNaN(x) || isNaN(y)) return null;
     return [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))];
   }
-  // ad = { headline, sub, style, photo, focus } (photo a root-relative gallery path or empty;
-  // focus "x,y" or [x, y], the point of the photo to keep in frame, photo look only).
+  // ad = { headline, sub, style, photo, focus, season, postit } (photo a root-relative gallery
+  // path or empty; focus "x,y" or [x, y], the point of the photo to keep in frame; season one of
+  // adcardSeasons(); postit a handwritten line of up to 60 characters; the last three photo look only).
   function drawAdCard(canvas, ad, format, done) {
     var paint = AD_STYLES[ad.style] || paintAdPhoto;
     // Ad cards also run on Reels, whose own controls cover the bottom third and the top strip:
@@ -5834,7 +6320,7 @@
     loadBrandFonts()
       .then(function () { return Promise.all(srcs.map(function (s) { return s ? loadImg(s) : Promise.resolve(null); })); })
       .then(function (imgs) {
-        paint(ctx, spec, { headline: stripEmoji(ad.headline || ''), sub: stripEmoji(ad.sub || ''), logo: imgs[0], photo: imgs[1], bg: imgs[2], focus: parseFocus(ad.focus), season: adcardSeasons().indexOf(ad.season) >= 0 ? ad.season : '' });
+        paint(ctx, spec, { headline: stripEmoji(ad.headline || ''), sub: stripEmoji(ad.sub || ''), logo: imgs[0], photo: imgs[1], bg: imgs[2], focus: parseFocus(ad.focus), season: adcardSeasons().indexOf(ad.season) >= 0 ? ad.season : '', postit: stripEmoji(String(ad.postit || '')).trim().slice(0, 60) });
         if (done) done(null);
       })
       .catch(function (e) { if (done) done(e); });
@@ -5844,12 +6330,12 @@
   function renderAdcard() {
     ensureFlyerCss(); ensureWeekCss();
     var p = new URLSearchParams(window.location.search);
-    var ad = { headline: (p.get('headline') || 'Lost in Zürich? Find your funny.').trim(), sub: (p.get('sub') || '').trim(), style: (p.get('style') || 'photo').trim().toLowerCase(), photo: (p.get('photo') || '').trim(), focus: (p.get('focus') || '').trim(), bg: p.has('bg') ? (p.get('bg') || '').trim() : undefined, season: (p.get('season') || '').trim().toLowerCase(), format: (p.get('format') || 'post').trim().toLowerCase() };
+    var ad = { headline: (p.get('headline') || 'Lost in Zürich? Find your funny.').trim(), sub: (p.get('sub') || '').trim(), style: (p.get('style') || 'photo').trim().toLowerCase(), photo: (p.get('photo') || '').trim(), focus: (p.get('focus') || '').trim(), bg: p.has('bg') ? (p.get('bg') || '').trim() : undefined, season: (p.get('season') || '').trim().toLowerCase(), postit: (p.get('postit') || '').trim().slice(0, 60), format: (p.get('format') || 'post').trim().toLowerCase() };
     if (!AD_STYLES[ad.style]) ad.style = 'photo';
     if (adcardSeasons().indexOf(ad.season) < 0) ad.season = '';
     if (ad.format !== 'story') ad.format = 'post';
     function sync() {
-      var q = 'headline=' + enc(ad.headline) + '&sub=' + enc(ad.sub) + '&style=' + enc(ad.style) + '&photo=' + enc(ad.photo) + (ad.focus ? '&focus=' + enc(ad.focus) : '') + (ad.bg !== undefined ? '&bg=' + enc(ad.bg) : '') + (ad.season ? '&season=' + enc(ad.season) : '') + '&format=' + enc(ad.format);
+      var q = 'headline=' + enc(ad.headline) + '&sub=' + enc(ad.sub) + '&style=' + enc(ad.style) + '&photo=' + enc(ad.photo) + (ad.focus ? '&focus=' + enc(ad.focus) : '') + (ad.bg !== undefined ? '&bg=' + enc(ad.bg) : '') + (ad.season ? '&season=' + enc(ad.season) : '') + (ad.postit ? '&postit=' + enc(ad.postit) : '') + '&format=' + enc(ad.format);
       try { window.history.replaceState(null, '', window.location.pathname + '?' + q); } catch (e) { /* sandbox */ }
     }
     function build() {
@@ -5863,7 +6349,7 @@
         var lab = el('label', '', label); var inp = document.createElement('input'); inp.type = 'text'; inp.value = ad[key]; inp.style.minWidth = wide ? '320px' : '200px';
         inp.addEventListener('change', function () { ad[key] = inp.value.trim(); paint(); }); lab.appendChild(inp); form.appendChild(lab);
       }
-      field('Headline', 'headline', true); field('Sub', 'sub', true); field('Photo path', 'photo', true); field('Focus x,y (0 to 1, the face)', 'focus', false);
+      field('Headline', 'headline', true); field('Sub', 'sub', true); field('Photo path', 'photo', true); field('Focus x,y (0 to 1, the face)', 'focus', false); field('Post-it (photo look, 60 characters)', 'postit', true);
       adRoot.appendChild(form);
       var styles = el('div', 'iyf-week__actions');
       adcardStyles().forEach(function (s) { var b = el('button', 'lineup-lab__copy' + (s === ad.style ? ' is-active' : ''), s); b.type = 'button'; b.addEventListener('click', function () { ad.style = s; paint(); }); styles.appendChild(b); });

@@ -92,7 +92,9 @@ export interface Concept {
   // left, the point the 4:5 and 9:16 crops keep in frame (the face); without it the crop is centred.
   // season (photo look only): a tint on the card, one of SEASONS; the render also writes a plain
   // twin (<id>-plain-<format>.png) and the comparison sheet, so the tint can be judged.
-  image: { style: string; photo?: string; focus?: [number, number]; bg?: string; headline?: string; sub?: string; week_style?: string; note?: string; season?: string };
+  // postit (photo look only): a short handwritten line on a post-it stuck on the photo (the
+  // Christmas special of 2026: the audience confesses a sin on one). The plain twin drops it too.
+  image: { style: string; photo?: string; focus?: [number, number]; bg?: string; headline?: string; sub?: string; week_style?: string; note?: string; season?: string; postit?: string };
   // A Remotion composition in video/ (rendered to video/out/<composition>.mp4). `twin: true`
   // (the default): the still ad <group>-<id> runs beside the video ad <group>-<id>v with the
   // same words, so the two can be compared. `twin: false`: the video ad only. `status` is the
@@ -120,11 +122,13 @@ export function loadBank(group: Group, dir = BANK_DIR): Bank {
     if (m && (m.when === "season") !== (m.season !== undefined)) throw new Error(`${group} ${c.id}: a moment.season goes with when: season, and when: season needs one`);
     if (m?.season && !(m.phase !== "planner" && [m.season.from, m.season.until].every((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) && m.season.from <= m.season.until)) throw new Error(`${group} ${c.id}: moment.season must be { from: YYYY-MM-DD, until: YYYY-MM-DD } on a tomorrow or tonight line`);
     if (f !== undefined && !(Array.isArray(f) && f.length === 2 && f.every((n) => typeof n === "number" && n >= 0 && n <= 1))) throw new Error(`${group} ${c.id}: image.focus must be [x, y] with both between 0 and 1`);
-    if (c.image.season !== undefined && !(SEASONS.includes(c.image.season) && c.image.style === "photo")) throw new Error(`${group} ${c.id}: image.season must be ${SEASONS.join("|")} on the photo look`);
+    if (c.image.season !== undefined && !((SEASONS as readonly string[]).includes(c.image.season) && c.image.style === "photo")) throw new Error(`${group} ${c.id}: image.season must be ${SEASONS.join("|")} on the photo look`);
+    if (c.image.postit !== undefined && !(typeof c.image.postit === "string" && c.image.postit.trim().length > 0 && c.image.postit.length <= POSTIT_MAX && c.image.style === "photo")) throw new Error(`${group} ${c.id}: image.postit must be 1 to ${POSTIT_MAX} characters on the photo look`);
   }
   return b;
 }
-export const SEASONS = ["winter"] as const;
+export const SEASONS = ["winter", "xmas"] as const;
+export const POSTIT_MAX = 60;
 
 // The card's URL on the page (the page reads these fields; state lives in the URL).
 // plain: true leaves the season tint off (the comparison twin).
@@ -133,6 +137,7 @@ export function adcardUrl(base: string, c: Concept, format: "post" | "story", pl
   if (c.image.focus) q.set("focus", c.image.focus.join(","));
   if (c.image.bg !== undefined) q.set("bg", c.image.bg);
   if (c.image.season && !plain) q.set("season", c.image.season);
+  if (c.image.postit && !plain) q.set("postit", c.image.postit);
   return `${base}/adcard/?${q}`;
 }
 
@@ -142,6 +147,7 @@ function adcardExpression(c: Concept, format: "post" | "story", plain = false): 
   if (c.image.focus) ad.focus = c.image.focus.join(",");
   if (c.image.bg !== undefined) ad.bg = c.image.bg;   // absent: the page's default per style (the station board's show photo)
   if (c.image.season && !plain) ad.season = c.image.season;
+  if (c.image.postit && !plain) ad.postit = c.image.postit;
   return `(async () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     for (let i = 0; i < 60 && typeof window.__iyfDrawAdCard !== "function"; i++) await wait(500);

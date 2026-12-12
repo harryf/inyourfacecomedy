@@ -158,14 +158,14 @@ concepts:
     body: "Skip one Glühwein and that is a Comedy Brew ticket. Tomorrow at ROBIN's: ten acts, doors 19:30, tickets on the door."
     title: "Skip one Glühwein"
     image: { style: photo, photo: /assets/img/gallery/IMG_5488_20261021.jpg, focus: [0.17, 0.29], season: winter, headline: "Skip one Glühwein. Come to this.", sub: "Comedy Brew tomorrow, 19:30 at ROBIN's" }
-    moment: { phase: tomorrow, when: season, season: { from: 2026-11-27, until: 2026-12-23 } }
+    moment: { phase: tomorrow, when: season, season: { from: 2026-11-27, until: 2026-12-16 } }
     status: live         # Harry's go 2026-11-14; the scheduler adds and switches it
   - id: W27
     person: Knows the name, has done the markets (the woman in the grey blazer laughing, the packed room behind)
     body: "Glühwein money, better spent. Comedy Brew is on tonight at ROBIN's: ten acts, doors 19:30, tickets on the door."
     title: "Better than a Glühwein"
     image: { style: photo, photo: /assets/img/gallery/IMG_5488_20261021.jpg, focus: [0.17, 0.29], season: winter, headline: "Glühwein money. Better spent.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
-    moment: { phase: tonight, when: season, season: { from: 2026-11-27, until: 2026-12-23 } }
+    moment: { phase: tonight, when: season, season: { from: 2026-11-27, until: 2026-12-16 } }
     status: live         # Harry's go 2026-11-14; the scheduler adds and switches it
   - id: W28
     person: Follower still in town on Christmas Eve (the laugh behind a hand in the red sweater, the bar row laughing)
@@ -209,3 +209,18 @@ concepts:
     image: { style: photo, photo: /assets/img/gallery/IMG_5603_20261105.jpg, focus: [0.86, 0.33], season: winter, headline: "January needs a laugh. Tonight.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
     moment: { phase: tonight, when: season, season: { from: 2027-01-01, until: 2027-01-14 } }
     status: live         # Harry's go 2026-11-14
+  # --- The Christmas special, Thursday 17 December 2026: see the note above C40 in cold.yml. ---
+  - id: W34
+    person: Knows the Brew, has a 2026 to answer for (the woman in the grey blazer laughing, the packed room behind)
+    body: "The Comedy Brew Christmas Special is tomorrow: confess a 2026 sin on a post-it, six invited comedians, 19:30 at ROBIN's."
+    title: "Santa, I have sinned"
+    image: { style: photo, photo: /assets/img/gallery/IMG_5488_20261021.jpg, focus: [0.17, 0.29], season: xmas, postit: "I said \"on my way\" from bed.", headline: "Santa, I have sinned.", sub: "Comedy Brew Christmas Special, tomorrow 19:30" }
+    moment: { phase: tomorrow, when: season, season: { from: 2026-12-17, until: 2026-12-17 } }
+    status: live         # Harry's go 2026-12-12
+  - id: W35
+    person: Knows the Brew, wants to hear the neighbours' sins (the man laughing with his arms crossed, his friends either side, the packed room behind)
+    body: "Tonight: the Comedy Brew Christmas Special. Write a 2026 sin on a post-it and the room votes naughty or nice. Doors 19:30."
+    title: "Naughty or nice?"
+    image: { style: photo, photo: /assets/img/gallery/IMG_5487_20261021.jpg, focus: [0.42, 0.33], season: xmas, postit: "I ghosted my dentist.", headline: "Naughty or nice? The room decides.", sub: "Comedy Brew Christmas Special, tonight 19:30" }
+    moment: { phase: tonight, when: season, season: { from: 2026-12-17, until: 2026-12-17 } }
+    status: live         # Harry's go 2026-12-12

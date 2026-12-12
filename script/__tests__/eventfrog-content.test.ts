@@ -1,7 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { COPY_FIELDS, EventfrogWriter, WRITE_PATHS, copyBody } from "../lib/eventfrog-write";
+import { COPY_FIELDS, EMBLEM_PATHS, EventfrogWriter, WRITE_PATHS, checkEmblem, copyBody, pngSize } from "../lib/eventfrog-write";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { eventOn } from "../eventfrog-emblem";
 import {
-  COMEDY_BREW, HOOK_MAX, changedFields, cleanQuote, essence, eventCopy, eventTitle, fmtDay, history, matchesBrew, pickHook, pickReview, planJobs, roundDown10, seriesCopy, utmLink, zurichDate,
+  COMEDY_BREW, HOOK_MAX, changedFields, checkSpecial, loadCopyPool, cleanQuote, essence, eventCopy, eventTitle, fmtDay, history, matchesBrew, pickHook, pickReview, planJobs, roundDown10, seriesCopy, utmLink, zurichDate,
   type Reviews,
   type EventLite,
 } from "../eventfrog-content";
@@ -255,5 +259,101 @@ describe("Google reviews in the copy", () => {
     expect(d).toContain("Anton B., on Google.");
     expect(d).not.toContain("T., on Google.");
     expect(d).toContain("/comedybrew/?utm_source=eventfrog&utm_medium=referral&utm_campaign=comedybrew&utm_content=series");
+  });
+});
+
+// A PNG header with the given size and nothing behind it: enough for the size check.
+function png(w: number, h: number): Uint8Array {
+  const b = new Uint8Array(33);
+  b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+  const v = new DataView(b.buffer); v.setUint32(16, w); v.setUint32(20, h);
+  return b;
+}
+
+describe("a one-off night: its own opening, the template for the rest", () => {
+  const ev = { beginDate: "2026-12-17T19:30:00+01:00" };
+  const special = { short: "Santa, I Have Sinned. Confess a 2026 sin on a post-it.", lead: [["Santa, I Have Sinned.", "The Christmas Special."], ["Confess a 2026 sin.", "On a post-it & no names."]] as [string, string][] };
+
+  test("the special replaces the open mic opening and the short description, nothing else", () => {
+    const plain = eventCopy(ev, "Santa, I Have Sinned", REVIEWS);
+    const c = eventCopy(ev, "Santa, I Have Sinned", REVIEWS, COMEDY_BREW, special);
+    expect(c.title).toBe("Comedy Brew, English Stand-Up: Santa, I Have Sinned");
+    expect(c.shortDescription).toBe(special.short);
+    const d = c.description!;
+    expect(d.startsWith("<p><strong>Santa, I Have Sinned.</strong> The Christmas Special.</p>\n<p><strong>Confess a 2026 sin.</strong> On a post-it &amp; no names.</p>\n")).toBe(true);
+    expect(d).not.toContain("open mic:");
+    expect(d.split("\n").slice(2)).toEqual(plain.description!.split("\n").slice(1));
+    expect(d).toContain("Thursday 17 December");
+  });
+
+  test("the plan gives the special to its date only", () => {
+    const group = { id: "7", localizedInfo: [{ locale: "en_CH", title: "x", description: "" }] };
+    const events: EventLite[] = ["2026-12-17", "2026-12-24"].map((d, i) => ({ id: String(i + 1), beginDate: d + "T19:30:00+01:00", endDate: d + "T22:00:00+01:00", visibility: { published: true }, localizedInfo: [{ locale: "de_CH", title: "old", description: "" }] }));
+    const jobs = planJobs(group, events, { nights: 160, since: "February 2022" }, HOOKS, REVIEWS, "2026-12-12T12:00:00.000Z", COMEDY_BREW, { "2026-12-17": "Santa, I Have Sinned" }, { "2026-12-17": special });
+    expect(jobs[1].wanted.shortDescription).toBe(special.short);
+    expect(jobs[2].wanted.description).toContain("open mic:");
+  });
+
+  test("the pool file refuses a special without a pinned hook, an em dash, a long short text or a bad pair", () => {
+    const dates = { "2026-12-17": "Santa, I Have Sinned" };
+    expect(checkSpecial("2026-12-17", special, dates)).toEqual(special);
+    expect(() => checkSpecial("2026-12-24", special, dates)).toThrow(/pin its hook/);
+    expect(() => checkSpecial("2026-12-17", { ...special, short: "x".repeat(256) }, dates)).toThrow(/over 255/);
+    expect(() => checkSpecial("2026-12-17", { ...special, short: "a \u2014 b" }, dates)).toThrow(/em dash/);
+    expect(() => checkSpecial("2026-12-17", { ...special, lead: [["only one"]] }, dates)).toThrow(/pair/);
+    expect(() => checkSpecial("2026-12-17", { short: "fine text" }, dates)).toThrow(/lead paragraphs/);
+    const real = loadCopyPool();
+    for (const d of Object.keys(real.specials)) expect(real.dates[d]).toBeTruthy();
+  });
+});
+
+describe("the flyer verb: one event, a PNG in the right ratio, the key in the header", () => {
+  const dir = mkdtempSync(join(tmpdir(), "emblem-"));
+  const good = join(dir, "good.png"); writeFileSync(good, png(1568, 958));
+
+  test("the size check: PNG only, 784 x 479 ratio, not smaller", () => {
+    expect(pngSize(png(1568, 958))).toEqual({ w: 1568, h: 958 });
+    expect(checkEmblem(png(784, 479))).toEqual({ w: 784, h: 479 });
+    expect(() => checkEmblem(png(1920, 1005))).toThrow(/ratio/);
+    expect(() => checkEmblem(png(392, 240))).toThrow(/smaller/);
+    expect(() => checkEmblem(new Uint8Array(40))).toThrow(/not a PNG/);
+  });
+
+  test("a PUT of a form with file and credits to the event's emblem path, nothing else reachable", async () => {
+    const seen: { url: string; init: RequestInit }[] = [];
+    const w = new EventfrogWriter(KEY, { fetchFn: (async (u: any, init: any) => { seen.push({ url: String(u), init }); return new Response(null, { status: 204 }); }) as any, maxWrites: 1 });
+    await w.putEmblem("123", "de_CH", good, "IN YOUR FACE Comedy");
+    expect(seen[0].init.method).toBe("PUT");
+    expect(seen[0].url).toBe("https://api.eventfrog.net/organizer/v1/events/123/localizedinfos/de_CH/emblem");
+    expect(seen[0].url).not.toContain(KEY);
+    expect((seen[0].init.headers as any).Authorization).toBe(`Bearer ${KEY}`);
+    const form = seen[0].init.body as FormData;
+    expect([...form.keys()].sort()).toEqual(["credits", "file"]);
+    expect(form.get("credits")).toBe("IN YOUR FACE Comedy");
+    await expect(w.putEmblem("124", "de_CH", good, "IN YOUR FACE Comedy")).rejects.toThrow(/write cap/);
+    expect(EMBLEM_PATHS.length).toBe(1);
+    expect(EMBLEM_PATHS[0].test("/organizer/v1/eventgroups/1/localizedinfos/en_CH/emblem")).toBe(false);
+  });
+
+  test("bad ids, locales, credits and files are refused before any fetch", async () => {
+    let calls = 0;
+    const w = new EventfrogWriter(KEY, { fetchFn: (async () => { calls++; return new Response(null, { status: 204 }); }) as any });
+    const bad = join(dir, "bad.png"); writeFileSync(bad, png(1920, 1005));
+    await expect(w.putEmblem("1/../2", "de_CH", good, "c")).rejects.toThrow(/bad event id/);
+    await expect(w.putEmblem("1", "../x", good, "c")).rejects.toThrow(/bad locale/);
+    await expect(w.putEmblem("1", "de_CH", good, " ")).rejects.toThrow(/credits/);
+    await expect(w.putEmblem("1", "de_CH", bad, "c")).rejects.toThrow(/ratio/);
+    expect(calls).toBe(0);
+  });
+
+  test("the date picks exactly one live event", () => {
+    const evs: EventLite[] = [
+      { id: "1", beginDate: "2026-12-17T19:30:00+01:00" },
+      { id: "2", beginDate: "2026-12-24T19:30:00+01:00" },
+      { id: "3", beginDate: "2026-12-24T19:30:00+01:00", cancelled: true },
+    ];
+    expect(eventOn(evs, "2026-12-17").id).toBe("1");
+    expect(eventOn(evs, "2026-12-24").id).toBe("2");
+    expect(() => eventOn(evs, "2026-12-31")).toThrow(/0 events/);
   });
 });

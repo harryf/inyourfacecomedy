@@ -71,7 +71,28 @@ export function groupIdFromPost(slug: string, postsDir = join(REPO_ROOT, "_posts
 
 /** The copy pool file: the evergreen `hooks` walked by week, `dates` pinned to one day each
  *  (the season, a long weekend), and the `horizon` eventfrog-dates.ts creates dates up to. */
-export interface CopyPool { hooks: string[]; dates: Record<string, string>; horizon?: string }
+export interface CopyPool { hooks: string[]; dates: Record<string, string>; horizon?: string; specials: Record<string, Special> }
+
+/** A one-off night (the Christmas special): its own short description and its own opening
+ *  paragraphs, each a bold lead and a sentence or two. The night, ticket, review and link
+ *  paragraphs still come from the template, and the title is the date's pinned hook. */
+export interface Special { short: string; lead: [string, string][] }
+
+export function checkSpecial(date: string, v: unknown, dates: Record<string, string>): Special {
+  const what = `specials[${date}]`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + "T00:00:00Z"))) throw new Error(`specials key is not a date: ${date}`);
+  if (!dates[date]) throw new Error(`${what}: pin its hook under dates first (the hook is the title)`);
+  const o = v as { short?: unknown; lead?: unknown };
+  if (!o || typeof o !== "object" || typeof o.short !== "string" || o.short.trim().length < 3) throw new Error(`${what}: needs a short description`);
+  if (o.short.length > SHORT_MAX) throw new Error(`${what}: short description over ${SHORT_MAX} characters`);
+  if (!Array.isArray(o.lead) || !o.lead.length) throw new Error(`${what}: needs lead paragraphs`);
+  const lead = o.lead.map((p): [string, string] => {
+    if (!Array.isArray(p) || p.length !== 2 || typeof p[0] !== "string" || typeof p[1] !== "string" || !p[0].trim() || !p[1].trim()) throw new Error(`${what}: each lead paragraph is a pair of bold lead and text`);
+    return [p[0], p[1]];
+  });
+  if (/—/.test(o.short + lead.flat().join(""))) throw new Error(`${what} has an em dash`);
+  return { short: o.short, lead };
+}
 
 export function checkHook(h: string, what = "hook"): void {
   if (/—/.test(h)) throw new Error(`${what} has an em dash: ${h}`);
@@ -80,7 +101,7 @@ export function checkHook(h: string, what = "hook"): void {
 }
 
 export function loadCopyPool(path = join(REPO_ROOT, "_data", "eventfrog-copy.json")): CopyPool {
-  const j = JSON.parse(readFileSync(path, "utf8")) as { hooks?: unknown; dates?: unknown; horizon?: unknown };
+  const j = JSON.parse(readFileSync(path, "utf8")) as { hooks?: unknown; dates?: unknown; horizon?: unknown; specials?: unknown };
   const hooks = Array.isArray(j.hooks) ? j.hooks.filter((h): h is string => typeof h === "string" && h.trim().length > 0) : [];
   if (!hooks.length) throw new Error(`${path}: no hooks`);
   for (const h of hooks) checkHook(h);
@@ -99,7 +120,12 @@ export function loadCopyPool(path = join(REPO_ROOT, "_data", "eventfrog-copy.jso
     if (typeof j.horizon !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(j.horizon) || Number.isNaN(Date.parse(j.horizon + "T00:00:00Z"))) throw new Error(`${path}: horizon must be YYYY-MM-DD`);
     horizon = j.horizon;
   }
-  return { hooks, dates, horizon };
+  const specials: Record<string, Special> = {};
+  if (j.specials !== undefined) {
+    if (!j.specials || typeof j.specials !== "object" || Array.isArray(j.specials)) throw new Error(`${path}: specials must be an object of YYYY-MM-DD to a special`);
+    for (const [d, v] of Object.entries(j.specials as Record<string, unknown>)) specials[d] = checkSpecial(d, v, dates);
+  }
+  return { hooks, dates, horizon, specials };
 }
 
 export function loadHooks(path = join(REPO_ROOT, "_data", "eventfrog-copy.json")): string[] {
@@ -205,15 +231,18 @@ export function eventTitle(hook: string, show = COMEDY_BREW): string {
   return t;
 }
 
-export function eventCopy(ev: { beginDate: string }, hook: string, reviews: Reviews, show = COMEDY_BREW): Copy {
+export function eventCopy(ev: { beginDate: string }, hook: string, reviews: Reviews, show = COMEDY_BREW, special?: Special): Copy {
   const date = zurichDate(ev.beginDate);
   const calendar = utmLink("/calendar/", `event-${date}`, show.slug);
   const faq = utmLink("/faq/", `event-${date}`, show.slug);
   const page = utmLink(`/${show.slug}/`, `event-${date}`, show.slug);
-  const shortDescription = `${hook}. About ten comedians, all in English, every Thursday at ROBIN's near Central. Doors 19:30, done by 22:00.`;
+  const shortDescription = special ? special.short : `${hook}. About ten comedians, all in English, every Thursday at ROBIN's near Central. Doors 19:30, done by 22:00.`;
   if (shortDescription.length > SHORT_MAX) throw new Error("shortDescription too long");
+  const opening = special
+    ? special.lead.map(([bold, text]) => `<p><strong>${esc(bold)}</strong> ${esc(text)}</p>`)
+    : [`<p><strong>${esc(hook)}.</strong> Comedy Brew is Zürich's weekly English stand-up open mic: about ten comedians a night, pros trying new jokes next to someone's first five minutes.</p>`];
   const description = [
-    `<p><strong>${esc(hook)}.</strong> Comedy Brew is Zürich's weekly English stand-up open mic: about ten comedians a night, pros trying new jokes next to someone's first five minutes.</p>`,
+    ...opening,
     `<p><strong>${fmtDay(ev.beginDate)}.</strong> Doors 19:30, first comedian 19:50, done by 22:00 with a break in the middle. ROBIN's, Zähringerstrasse 33, two minutes from Central and five from the main station.</p>`,
     `<p><strong>Grab your ticket above.</strong> ${show.capacity} seats, first come first served, and the busy weeks sell out. Door sales hold up the start, so book now and walk straight in.</p>`,
     reviewLine(pickReview(date, reviews.reviews), reviews),
@@ -283,7 +312,7 @@ export function currentCopy(li: EventLite["localizedInfo"]): { locale: string; c
 
 export interface PageJob { kind: "group" | "event"; path: string; label: string; date?: string; locale: string; current: Copy; wanted: Copy; changed: Field[] }
 
-export function planJobs(group: { id: string; localizedInfo: EventLite["localizedInfo"] }, events: EventLite[], hist: { nights: number; since: string }, hooks: string[], reviews: Reviews, nowIso: string, show = COMEDY_BREW, dates: Record<string, string> = {}): PageJob[] {
+export function planJobs(group: { id: string; localizedInfo: EventLite["localizedInfo"] }, events: EventLite[], hist: { nights: number; since: string }, hooks: string[], reviews: Reviews, nowIso: string, show = COMEDY_BREW, dates: Record<string, string> = {}, specials: Record<string, Special> = {}): PageJob[] {
   const jobs: PageJob[] = [];
   const g = currentCopy(group.localizedInfo);
   const gw = seriesCopy(hist, reviews, show);
@@ -294,7 +323,7 @@ export function planJobs(group: { id: string; localizedInfo: EventLite["localize
   for (const e of upcoming) {
     const c = currentCopy(e.localizedInfo);
     const date = zurichDate(e.beginDate);
-    const w = eventCopy(e, pickHook(date, hooks, dates), reviews, show);
+    const w = eventCopy(e, pickHook(date, hooks, dates), reviews, show, specials[date]);
     jobs.push({ kind: "event", path: `/organizer/v1/events/${e.id}`, label: date, date, locale: c.locale, current: c.copy, wanted: w, changed: changedFields(c.copy, w) });
   }
   return jobs;
@@ -332,7 +361,7 @@ async function main(): Promise<void> {
   const hist = history(all, nowIso);
   log(`${show.slug}: group ${groupId}, ${inGroup.length} events in the group, history ${hist.nights} nights since ${hist.since || "?"}`);
 
-  let jobs = planJobs(group, inGroup, hist, hooks, reviews, nowIso, show, pool.dates);
+  let jobs = planJobs(group, inGroup, hist, hooks, reviews, nowIso, show, pool.dates, pool.specials);
   if (groupOnly) jobs = jobs.filter((j) => j.kind === "group");
   if (eventsOnly) jobs = jobs.filter((j) => j.kind === "event");
   if (only) jobs = jobs.filter((j) => j.kind === "event" && j.date === only);

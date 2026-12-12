@@ -259,7 +259,7 @@ async function main(): Promise<void> {
       }
 
       // 3. Its own copy: title, short description, description for this date, not the source's.
-      const wanted: Copy = eventCopy(copy, p.hook, reviews, show);
+      const wanted: Copy = eventCopy(copy, p.hook, reviews, show, pool.specials[p.date]);
       const cur = currentCopy(copy.localizedInfo);
       const changed = changedFields(cur.copy, wanted);
       let copyNote = "copy in sync";
