@@ -3,11 +3,11 @@
  "title": "Mike Casa uf Schwiizerdütsch",
  "ticket_url": "https://eventfrog.ch/de/p/comedy/comedy-kabarett/30-jan-mike-casa-uf-schwiizerduetsch-tryout-robin-s-zurich-zuerich-7524856337496327654.html",
  "event_type": "one-off",
- "generated_at": "2026-12-11T09:20:01.549Z",
+ "generated_at": "2026-12-12T09:20:02.046Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-11",
- "complete_through": "2026-12-09",
+ "through": "2026-12-12",
+ "complete_through": "2026-12-10",
  "totals": {
   "clicks": 7,
   "redirect": 0,
@@ -15,9 +15,9 @@
   "clicks_30d": 7,
   "redirect_30d": 0,
   "click_30d": 7,
-  "views": 23,
+  "views": 24,
   "views_30d": 23,
-  "sessions": 26,
+  "sessions": 27,
   "sessions_30d": 26,
   "broken_links": 0,
   "untagged": 0
@@ -876,7 +876,7 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
@@ -886,6 +886,14 @@
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-12",
+   "redirect": 0,
+   "click": 0,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
   }
  ],
  "by_source": [
@@ -893,8 +901,8 @@
    "source": "google",
    "medium": "organic",
    "clicks": 5,
-   "views": 13,
-   "sessions": 14
+   "views": 14,
+   "sessions": 15
   },
   {
    "source": "(direct)",
