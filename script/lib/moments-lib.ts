@@ -260,6 +260,15 @@ export function inSeason(season: { from: string; until: string } | undefined, sh
   return !!season && show >= season.from && show <= season.until;
 }
 
+// A line runs for a show when the bank marks it live and, for a season line, the show is inside
+// its season. A season line whose season was cut short after its ad went into a show's sets
+// (the Glühwein lines under the Christmas special of 17 December 2026) is paused there like a
+// resting line. Without a show (no Brew within six days) a season line does not count.
+export function runsFor(c: { status: string; moment?: { when: string; season?: { from: string; until: string } } }, show: string | null | undefined): boolean {
+  if (c.status !== "live") return false;
+  return c.moment?.when !== "season" || (!!show && inSeason(c.moment.season, show));
+}
+
 // ---------- money ----------
 
 export interface MomentsConfig {

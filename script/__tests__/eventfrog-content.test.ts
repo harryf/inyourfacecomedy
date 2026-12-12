@@ -284,6 +284,9 @@ describe("a one-off night: its own opening, the template for the rest", () => {
     expect(d).not.toContain("open mic:");
     expect(d.split("\n").slice(2)).toEqual(plain.description!.split("\n").slice(1));
     expect(d).toContain("Thursday 17 December");
+    expect(d).toContain("60 seats");
+    expect(eventCopy(ev, "Santa, I Have Sinned", REVIEWS, COMEDY_BREW, { ...special, seats: 30 }).description).toContain("30 seats, first come");
+    expect(() => checkSpecial("2026-12-17", { ...special, seats: "30" }, { "2026-12-17": "x" })).toThrow(/whole number/);
   });
 
   test("the plan gives the special to its date only", () => {

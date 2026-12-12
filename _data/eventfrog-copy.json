@@ -1,5 +1,5 @@
 {
-  "_comment": "Hook lines for the Comedy Brew Eventfrog pages, written by script/eventfrog-content.ts. One hook per date: a line pinned under `dates` wins for that date; otherwise `hooks` is walked one line per week from the first night in 2022, so a page keeps its line and consecutive Thursdays never repeat (adding or reordering pool lines shifts future dates once). Each hook ends up as the title suffix after 'Comedy Brew, English Stand-Up: ' and as the first bold sentence of the description. Pool lines stay evergreen (no tonight, no weather, no weekday but Thursday); a pinned line may name the season or the long weekend, never a forecast, a price or a name. At most 29 characters (Eventfrog caps a title at 60 and the prefix takes 31), no full stop, and no city: Eventfrog appends 'in Zürich' to the title itself. `horizon` is the last Thursday script/eventfrog-dates.ts creates on Eventfrog. `specials` gives one date its own short description and opening paragraphs (pairs of bold lead and text) for a one-off night; the date needs its hook pinned under `dates`, and the night, ticket, review and link paragraphs still come from the template. Edit freely; the next 09:20 run rewrites the pages that changed.",
+  "_comment": "Hook lines for the Comedy Brew Eventfrog pages, written by script/eventfrog-content.ts. One hook per date: a line pinned under `dates` wins for that date; otherwise `hooks` is walked one line per week from the first night in 2022, so a page keeps its line and consecutive Thursdays never repeat (adding or reordering pool lines shifts future dates once). Each hook ends up as the title suffix after 'Comedy Brew, English Stand-Up: ' and as the first bold sentence of the description. Pool lines stay evergreen (no tonight, no weather, no weekday but Thursday); a pinned line may name the season or the long weekend, never a forecast, a price or a name. At most 29 characters (Eventfrog caps a title at 60 and the prefix takes 31), no full stop, and no city: Eventfrog appends 'in Zürich' to the title itself. `horizon` is the last Thursday script/eventfrog-dates.ts creates on Eventfrog. `specials` gives one date its own short description and opening paragraphs (pairs of bold lead and text) for a one-off night, plus `seats` when the room is not the usual one; the date needs its hook pinned under `dates`, and the night, ticket, review and link paragraphs still come from the template. Edit freely; the next 09:20 run rewrites the pages that changed.",
   "horizon": "2027-07-29",
   "hooks": [
     "Fix your Thursday boredom",
@@ -36,10 +36,11 @@
   },
   "specials": {
     "2026-12-17": {
+      "seats": 30,
       "short": "Santa, I Have Sinned. The Comedy Brew Christmas Special: confess a 2026 sin on a post-it, then six hand-picked comedians, all in English, at ROBIN's near Central. Doors 19:30, done by 22:00.",
       "lead": [
         ["Santa, I Have Sinned.", "This is the Comedy Brew Christmas Special. It is your last night out before the family, so come clean about 2026 first."],
-        ["Confess a 2026 sin.", "Write the worst thing you did this year on a post-it. No names. Your host Harry Fücks reads the best ones out on stage and the room decides: naughty or nice."],
+        ["Confess a 2026 sin.", "Write the worst thing you did this year on a post-it. No names. Your comedians read the best ones out on stage and the room decides: naughty or nice."],
         ["One night, no open mic.", "No sign-up list this week. We invited six comedians who had great nights at the Brew this year: Martina, Pouya, Benjamin, Jack Roberts, Woocash and Prak The Comedian. You get their best jokes and your neighbour's worst secret."]
       ]
     }

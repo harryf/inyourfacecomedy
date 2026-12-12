@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { aheadShows, budgetPlan, cityEventFor, csvRows, easter, holidaysFromApi, inSeason, isLongWeekend, nextShow, nthWeekdayOfMonth, openWindow, pickWhen, wetVerdict, windowsFor, zurichHolidays, zurichIso, type CityEvent, type MomentsConfig } from "../lib/moments-lib";
+import { runsFor, aheadShows, budgetPlan, cityEventFor, csvRows, easter, holidaysFromApi, inSeason, isLongWeekend, nextShow, nthWeekdayOfMonth, openWindow, pickWhen, wetVerdict, windowsFor, zurichHolidays, zurichIso, type CityEvent, type MomentsConfig } from "../lib/moments-lib";
 
 const at = (iso: string) => new Date(iso);
 const CFG: MomentsConfig = { weekly_envelope_chf: 91, cold_share: 0.7, split: { planner: 0.2, evergreen: 0.2, tomorrow: 0.2, tonight: 0.4 }, wet_boost: 1.5, long_weekend_boost: 1.5, max_boost: 1.75, floor_chf: 1, old_set_month_chf: 130, postcode_point: "800100", station_point: "71" };
@@ -226,5 +226,18 @@ describe("city events (2026-11-19: the Lucy lights night sold nothing)", () => {
     const capped = budgetPlan(CFG, true, true, 1, 0.25);
     expect(capped.boost).toEqual({ planner: 0.25, tomorrow: 0.25, tonight: 0.25 });
     expect(budgetPlan(CFG, false, false, 600).city_factor).toBe(1);
+  });
+});
+
+describe("which lines run for a show", () => {
+  const season = { from: "2026-11-27", until: "2026-12-16" };
+  test("a live line runs; a season line only for a show inside its season", () => {
+    expect(runsFor({ status: "live", moment: { when: "any" } }, "2026-12-17")).toBe(true);
+    expect(runsFor({ status: "resting", moment: { when: "any" } }, "2026-12-17")).toBe(false);
+    expect(runsFor({ status: "live", moment: { when: "season", season } }, "2026-12-10")).toBe(true);
+    expect(runsFor({ status: "live", moment: { when: "season", season } }, "2026-12-17")).toBe(false);
+    expect(runsFor({ status: "live", moment: { when: "season", season: { from: "2026-12-17", until: "2026-12-17" } } }, "2026-12-17")).toBe(true);
+    expect(runsFor({ status: "live", moment: { when: "season", season } }, null)).toBe(false);
+    expect(runsFor({ status: "live" }, null)).toBe(true);
   });
 });

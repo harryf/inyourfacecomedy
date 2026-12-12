@@ -911,7 +911,8 @@ weekend, never a forecast. `horizon` is the last Thursday `eventfrog-dates.ts` c
 at most 255 characters) and its own opening paragraphs (`lead`: pairs of a bold lead and its
 text), in place of the open mic opening. The title is still the date's pinned hook, so the
 date must be pinned under `dates` too, and the night, ticket, review and link paragraphs
-still come from the template. Comedian names are fine here (it is one night with a fixed
+still come from the template (`seats` changes the seat count in the ticket paragraph when the
+night is in another room). Comedian names are fine here (it is one night with a fixed
 bill); change the entry when the bill changes and the next run rewrites the page.
 
 ### `eventfrog-emblem.ts`

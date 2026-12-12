@@ -37,7 +37,7 @@ import { join } from "node:path";
 import { fail, flagBool, flagString, log, parseArgs, warn } from "./lib/email/cli";
 import { OUT_DIR, REPO_ROOT, chfToMinor, healthcheck, loadConfig, metaFromEnv, minorToChf, type MetaConfig } from "./lib/meta-api";
 import { CREATIVE_DIR, adName, creativeSpec, imageFiles, loadBank, patient, uploadImage, writeBoard, type Bank, type Concept } from "./meta-bank";
-import { AUDIENCES, PERSISTENT_PHASES, WINDOWED_PHASES, adsetKey, budgetPlan, cityEventFor, csvRows, holidaysFromApi, inSeason, isLongWeekend, migrateState, aheadShows, nextShow, openWindow, orphanWindows, pickWhen, wetVerdict, windowAdsetName, windowBudgetChf, windowFor, windowStart, windowsFor, zurichHolidays, zurichParts, type Audience, type CityEvent, type MomentPhase, type MomentsConfig, type MomentsState, type WeatherVerdict, type WindowSet } from "./lib/moments-lib";
+import { AUDIENCES, PERSISTENT_PHASES, WINDOWED_PHASES, adsetKey, budgetPlan, cityEventFor, csvRows, holidaysFromApi, inSeason, isLongWeekend, runsFor, migrateState, aheadShows, nextShow, openWindow, orphanWindows, pickWhen, wetVerdict, windowAdsetName, windowBudgetChf, windowFor, windowStart, windowsFor, zurichHolidays, zurichParts, type Audience, type CityEvent, type MomentPhase, type MomentsConfig, type MomentsState, type WeatherVerdict, type WindowSet } from "./lib/moments-lib";
 
 const USAGE = `usage: bun script/meta-moments.ts [--setup [--validate]] [--dry-run [--validate]] [--at ISO] | --refresh --only IDS [--dry-run | --validate] | --ahead DATES [--dry-run [--validate]]`;
 const STATE_FILE = join(CREATIVE_DIR, "moments-state.json");   // gitignored with the rest of creative/
@@ -310,11 +310,11 @@ async function run(dryRun: boolean, validate: boolean, atIso: string | undefined
   // ads are written before their ad set, so the wrong line never runs for a moment. A season ad
   // is only ever put in the sets of a show inside its season, so having one means it runs.
   // A line the bank no longer marks live (resting, retired) stays paused and is not picked.
-  const live = new Set(AUDIENCES.flatMap((aud) => loadBank(aud).concepts.filter((c) => c.status === "live").map((c) => adName(aud, c))));
+  const live = new Set(AUDIENCES.flatMap((aud) => loadBank(aud).concepts.filter((c) => runsFor(c, show)).map((c) => adName(aud, c))));
   const pickAds = async (key: string, phase: MomentPhase, all: [string, { ad_id: string; when: string }][]) => {
     for (const [name, a] of all.filter(([n]) => !live.has(n))) {
       const curAd = await meta.get(a.ad_id, { fields: "status" });
-      if (curAd.status !== "PAUSED") await write(a.ad_id, `${name} status (not live in the bank)`, { status: "PAUSED" }, curAd.status, "PAUSED");
+      if (curAd.status !== "PAUSED") await write(a.ad_id, `${name} status (not live for this show)`, { status: "PAUSED" }, curAd.status, "PAUSED");
     }
     const ads = all.filter(([n]) => live.has(n));
     let when = pickWhen(phase, longWeekend, wet, ads.some(([, a]) => a.when === "season"));
@@ -434,8 +434,8 @@ async function ahead(arg: string, dryRun: boolean, validate: boolean) {
   const say = (s: string) => { log(s); lines.push(s); };
   const z = zurichParts(now);
   say(`# Moments ahead, ${z.date} ${String(z.hour).padStart(2, "0")}:${String(z.minute).padStart(2, "0")}${dryRun ? " (dry run)" : ""}: ${shows.join(", ")}`);
-  const live = new Set(AUDIENCES.flatMap((aud) => loadBank(aud).concepts.filter((c) => c.status === "live").map((c) => adName(aud, c))));
   for (const show of shows) {
+    const live = new Set(AUDIENCES.flatMap((aud) => loadBank(aud).concepts.filter((c) => runsFor(c, show)).map((c) => adName(aud, c))));
     say("");
     const h = await holidaysAround(show);
     const longWeekend = isLongWeekend(show, h.dates);

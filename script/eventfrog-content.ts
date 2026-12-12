@@ -76,7 +76,7 @@ export interface CopyPool { hooks: string[]; dates: Record<string, string>; hori
 /** A one-off night (the Christmas special): its own short description and its own opening
  *  paragraphs, each a bold lead and a sentence or two. The night, ticket, review and link
  *  paragraphs still come from the template, and the title is the date's pinned hook. */
-export interface Special { short: string; lead: [string, string][] }
+export interface Special { short: string; lead: [string, string][]; seats?: number }   // seats: the room that night, when it is not the usual one
 
 export function checkSpecial(date: string, v: unknown, dates: Record<string, string>): Special {
   const what = `specials[${date}]`;
@@ -91,7 +91,9 @@ export function checkSpecial(date: string, v: unknown, dates: Record<string, str
     return [p[0], p[1]];
   });
   if (/—/.test(o.short + lead.flat().join(""))) throw new Error(`${what} has an em dash`);
-  return { short: o.short, lead };
+  const seats = (o as { seats?: unknown }).seats;
+  if (seats !== undefined && !(typeof seats === "number" && Number.isInteger(seats) && seats > 0)) throw new Error(`${what}: seats must be a whole number`);
+  return seats === undefined ? { short: o.short, lead } : { short: o.short, lead, seats };
 }
 
 export function checkHook(h: string, what = "hook"): void {
@@ -244,7 +246,7 @@ export function eventCopy(ev: { beginDate: string }, hook: string, reviews: Revi
   const description = [
     ...opening,
     `<p><strong>${fmtDay(ev.beginDate)}.</strong> Doors 19:30, first comedian 19:50, done by 22:00 with a break in the middle. ROBIN's, Zähringerstrasse 33, two minutes from Central and five from the main station.</p>`,
-    `<p><strong>Grab your ticket above.</strong> ${show.capacity} seats, first come first served, and the busy weeks sell out. Door sales hold up the start, so book now and walk straight in.</p>`,
+    `<p><strong>Grab your ticket above.</strong> ${special?.seats ?? show.capacity} seats, first come first served, and the busy weeks sell out. Door sales hold up the start, so book now and walk straight in.</p>`,
     reviewLine(pickReview(date, reviews.reviews), reviews),
     `<p>Can't make this one? <a href="${calendar}">Every IN YOUR FACE show, every week</a>.</p>`,
     `<p>In English. 16 and over recommended. Comedians sometimes film their sets. Food, seating, how to perform and the rest: <a href="${faq}">the FAQ</a>. The night in full, with photos and the hosts: <a href="${page}">the Comedy Brew page</a>. Questions: ${show.contact}.</p>`,
