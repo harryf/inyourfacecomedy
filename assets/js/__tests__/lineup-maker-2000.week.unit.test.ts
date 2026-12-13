@@ -337,3 +337,33 @@ describe("the Halloween week style", () => {
     for (const p of pairs) expect(lm5.contrastRatio(p.text, p.field), p.text + " on " + p.field).toBeGreaterThanOrEqual(p.kind === "small" ? 4.5 : 3.0);
   });
 });
+
+describe("the Christmas week style", () => {
+  const lm7 = require("../lineup-maker-2000.js") as {
+    weekCopy: (from: string, v: number, n?: number, style?: string) => { headline: string };
+    weekHeadlines: () => string[];
+    weekHauntHeadlines: () => string[];
+    weekXmasHeadlines: () => string[];
+    newStylePairs: () => { style: string; text: string; field: string; kind: string }[];
+    contrastRatio: (a: string, b: string) => number;
+  };
+  test("the xmas style draws its headline from its own pool, halloween and the others keep theirs", () => {
+    const xmas = lm7.weekXmasHeadlines().map((x) => x.replace("{n}", "5"));
+    for (let v = 0; v < 30; v++) {
+      expect(xmas).toContain(lm7.weekCopy("2026-12-13", v, 5, "xmas").headline);
+      expect(lm7.weekHauntHeadlines().map((x) => x.replace("{n}", "5"))).toContain(lm7.weekCopy("2026-12-13", v, 5, "halloween").headline);
+      expect(lm7.weekHeadlines().map((x) => x.replace("{n}", "5"))).toContain(lm7.weekCopy("2026-12-13", v, 5).headline);
+    }
+  });
+  test("a {n} headline never shows with fewer than two shows", () => {
+    for (let v = 0; v < 50; v++) expect(lm7.weekCopy("2026-12-13", v, 1, "xmas").headline).not.toContain("{n}");
+  });
+  test("christmas headlines follow the house rules: no you or your", () => {
+    for (const h of lm7.weekXmasHeadlines()) expect(h).not.toMatch(/\bYOU(R)?\b/);
+  });
+  test("the christmas style declares contrast pairs that clear WCAG", () => {
+    const pairs = lm7.newStylePairs().filter((p) => p.style === "week-xmas");
+    expect(pairs.length).toBeGreaterThanOrEqual(4);
+    for (const p of pairs) expect(lm7.contrastRatio(p.text, p.field), p.text + " on " + p.field).toBeGreaterThanOrEqual(p.kind === "small" ? 4.5 : 3.0);
+  });
+});

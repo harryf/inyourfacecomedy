@@ -436,7 +436,7 @@
       stubLines: stubLines, stubLine: stubLine, hostLine: hostLine, hostsOf: hostsOf,
       weekWindow: weekWindow, weekEvents: weekEvents, weekHeadlines: weekHeadlines, weekCopy: weekCopy,
       weekHandles: weekHandles, weekHandlesText: weekHandlesText, weekCaption: weekCaption, weekCalLink: function () { return WEEK_CAL_LINK; },
-      weekIsoWeek: weekIsoWeek, weekComicLayout: weekComicLayout, flapLines: flapLines, weekComicWeight: weekComicWeight, weekMenuPrice: weekMenuPrice, weekHauntHeadlines: weekHauntHeadlines, showTagline: showTagline, weekDateBoard: weekDateBoard, weekInfoFor: weekInfoFor, stripEmoji: stripEmoji, weekInfoLines: weekInfoLines, weekVenueShort: weekVenueShort,
+      weekIsoWeek: weekIsoWeek, weekComicLayout: weekComicLayout, flapLines: flapLines, weekComicWeight: weekComicWeight, weekMenuPrice: weekMenuPrice, weekHauntHeadlines: weekHauntHeadlines, weekXmasHeadlines: weekXmasHeadlines, showTagline: showTagline, weekDateBoard: weekDateBoard, weekInfoFor: weekInfoFor, stripEmoji: stripEmoji, weekInfoLines: weekInfoLines, weekVenueShort: weekVenueShort,
       isGuest: isGuest, guestName: guestName, guestToken: guestToken, instaHandle: instaHandle,
       lineupUtm: lineupUtm, ticketQuery: ticketQuery, toonPixels: toonPixels,
       sinnedGrid: sinnedGrid, sinnedPlan: sinnedPlan, sinnedLines: sinnedLines, sinnedScale: sinnedScale,
@@ -2968,6 +2968,10 @@
       { style: 'week-haunt', text: '#F3E9FF', field: '#2A1540', kind: 'small' },    // show names at the lightest point of the sky
       { style: 'week-haunt', text: '#FF7A1A', field: '#2A1540', kind: 'small' },    // time and venue, headline
       { style: 'week-haunt', text: '#CDB8E8', field: '#2A1540', kind: 'small' },    // the Info line
+      { style: 'week-xmas', text: '#FFF3E0', field: '#7A1518', kind: 'small' },     // show names at the lightest point of the night
+      { style: 'week-xmas', text: '#FFD54F', field: '#7A1518', kind: 'small' },     // time and venue, headline
+      { style: 'week-xmas', text: '#F6D9C8', field: '#7A1518', kind: 'small' },     // the Info line
+      { style: 'week-xmas', text: '#FFF3E0', field: '#E53935', kind: 'large' },     // weekday and date on the lightest point of the bauble
       { style: 'week-haunt', text: '#2A1206', field: '#D9560A', kind: 'large' },    // weekday and date on the darkest pumpkin lobe
       { style: 'adcard-photo', text: '#FFF3E0', field: '#1A1A1D', kind: 'large' },   // headline on the scrim
       { style: 'adcard-photo', text: '#FFD54F', field: '#1A1A1D', kind: 'small' },   // sub line on the scrim
@@ -4591,7 +4595,7 @@
   // Same week + same variant = same words. The page rolls a random variant on each fresh load
   // and writes it into the URL; "other words" bumps it. Pure; exported.
   function weekCopy(fromIso, variant, n, style) {
-    var w = weekWindow(fromIso), v = (variant | 0), hs = style === 'halloween' ? weekHauntHeadlines() : weekHeadlines();
+    var w = weekWindow(fromIso), v = (variant | 0), hs = style === 'halloween' ? weekHauntHeadlines() : style === 'xmas' ? weekXmasHeadlines() : weekHeadlines();
     var h = hs[ticketHash(w.from + '|week|head|' + v) % hs.length];
     n = (n == null) ? 0 : (n | 0);
     if (h.indexOf('{n}') >= 0) h = n >= 2 ? h.replace('{n}', String(n)) : hs[0];
@@ -5765,6 +5769,117 @@
     });
   }
 
+  // STYLE: Christmas. The night of the Sinned flyer without its one show: a deep red sky
+  // closing to ink, the fairy lights along the top, seeded snow, firs on a drift under the
+  // floor (where the link sticker goes). The headline comes from its own pool in yellow
+  // capitals with a red drop and a Santa hat on its first letter, then one row per show: the
+  // weekday and date on a red bauble, the name in cream, time and venue in yellow, the Info
+  // line in a warm pale pink. No artwork, like Halloween.
+  var XMAS_TOP = '#7A1518', XMAS_BOT = '#140809', XMAS_CREAM = '#FFF3E0', XMAS_YELLOW = '#FFD54F', XMAS_PINK = '#F6D9C8', XMAS_RED = '#E53935', XMAS_INK = '#0F0F10';
+  // Harry's headline rules hold here too: nothing bossy, no "you" or "your". Pure; exported.
+  function weekXmasHeadlines() {
+    return ['HO HO HA HA', 'JINGLE ALL THE WEEK', 'MERRY AND LOUD', 'A VERY FUNNY CHRISTMAS', 'SILENT NIGHT? NOT HERE',
+      '{n} SHOWS BEFORE CHRISTMAS', 'THE NAUGHTY LIST', 'LAUGHS UNDER THE LIGHTS', 'ALL IS CALM? NOT THIS WEEK'];
+  }
+  // A bauble of radius r centred on (cx, cy): a gold cap and ring, a red ball, a highlight.
+  function xmasBauble(ctx, cx, cy, r) {
+    ctx.save();
+    ctx.strokeStyle = XMAS_YELLOW; ctx.lineWidth = Math.max(2, r * 0.06);
+    ctx.beginPath(); ctx.arc(cx, cy - r * 1.2, r * 0.13, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#E0A82E'; roundRect(ctx, cx - r * 0.2, cy - r * 1.1, r * 0.4, r * 0.22, r * 0.05); ctx.fill();
+    var g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
+    g.addColorStop(0, XMAS_RED); g.addColorStop(1, '#9E1616');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.05); ctx.strokeStyle = XMAS_INK; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = r * 0.08; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.78, Math.PI * 1.08, Math.PI * 1.36); ctx.stroke();
+    ctx.restore();
+  }
+  // The drift along the bottom edge with three firs standing in it.
+  function xmasGround(ctx, W, H, gh, rnd) {
+    var g = H - gh;
+    snowFir(ctx, W * 0.1, g + gh * 0.55, gh * 1.0, rnd);
+    snowFir(ctx, W * 0.9, g + gh * 0.5, gh * 0.85, rnd);
+    snowFir(ctx, W * 0.22, g + gh * 0.6, gh * 0.6, rnd);
+    var snow = ctx.createLinearGradient(0, g, 0, H);
+    snow.addColorStop(0, '#FFFFFF'); snow.addColorStop(1, '#E9C9C4');
+    ctx.save(); ctx.fillStyle = snow;
+    ctx.beginPath(); ctx.moveTo(0, g + gh * 0.45);
+    ctx.quadraticCurveTo(W * 0.18, g + gh * 0.2, W * 0.38, g + gh * 0.5);
+    ctx.quadraticCurveTo(W * 0.6, g + gh * 0.75, W * 0.78, g + gh * 0.42);
+    ctx.quadraticCurveTo(W * 0.92, g + gh * 0.28, W, g + gh * 0.5);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function paintWeekXmas(ctx, spec, m) {
+    var W = spec.w, H = spec.h, story = spec.format === 'story', pad = spec.keySide + 20;
+    var sky = chalkRnd('xmas|sky');   // the night is the same every week; only the writing changes
+    var bgr = ctx.createLinearGradient(0, 0, 0, H);
+    bgr.addColorStop(0, XMAS_TOP); bgr.addColorStop(0.55, '#3A0A0E'); bgr.addColorStop(1, XMAS_BOT);
+    ctx.fillStyle = bgr; ctx.fillRect(0, 0, W, H);
+    [0, W].forEach(function (gx) {
+      var glow = ctx.createRadialGradient(gx, 0, 0, gx, 0, W * 0.55);
+      glow.addColorStop(0, 'rgba(229,57,53,0.3)'); glow.addColorStop(1, 'rgba(229,57,53,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, W * 0.55);
+    });
+    sinnedSnow(ctx, spec, sky, story ? 130 : 100, 2.2, null, 0);   // the far snow, behind everything
+    xmasGround(ctx, W, H, story ? 190 : 110, sky);
+    drawSinnedLights(ctx, spec, story ? spec.keyTop - 170 : 0);
+    // logo, then the headline in yellow capitals with a red drop, an ink outline and the hat
+    var y = weekLogo(ctx, spec, m, spec.keyTop + 6, story ? 100 : 80) + (story ? 34 : 24);
+    var ttl = fitTitle(ctx, m.copy.headline, W - pad * 2, story ? 132 : 104, 60, 2, FONT_DISPLAY);
+    var drop = Math.max(4, ttl.px * 0.05);
+    ctx.font = '400 ' + ttl.px + 'px ' + FONT_DISPLAY; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+    ttl.lines.forEach(function (ln, li) {
+      var by = y + ttl.px * (li + 0.88) + li * ttl.px * 0.08;
+      ctx.lineWidth = Math.max(8, ttl.px * 0.1); ctx.strokeStyle = XMAS_INK;
+      ctx.strokeText(ln, W / 2 + drop, by + drop); ctx.fillStyle = XMAS_RED; ctx.fillText(ln, W / 2 + drop, by + drop);
+      ctx.strokeText(ln, W / 2, by); ctx.fillStyle = XMAS_YELLOW; ctx.fillText(ln, W / 2, by);
+    });
+    if (ttl.lines.length) {
+      var l0 = ttl.lines[0], tw = ctx.measureText(l0).width, c0 = ctx.measureText(l0.charAt(0)).width;
+      var asc = ctx.measureText('H').actualBoundingBoxAscent || ttl.px * 0.86;
+      drawSantaHat(ctx, W / 2 - tw / 2 + c0 * 0.28, y + ttl.px * 0.88 - asc + ttl.px * 0.05, ttl.px * 0.8);
+    }
+    y += ttl.lines.length * ttl.px * 1.08 + (story ? 36 : 22);
+    if (!m.rows.length) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = XMAS_CREAM; ctx.font = '400 ' + (story ? 72 : 60) + 'px ' + FONT_DISPLAY; ctx.fillText('NO SHOWS THIS WEEK', W / 2, H / 2);
+      ctx.fillStyle = XMAS_PINK; ctx.font = '600 30px ' + FONT_BODY; ctx.fillText('the calendar has the next ones', W / 2, H / 2 + 60);
+      return;
+    }
+    var gap = 14, bandBot = weekFloor(spec);
+    var rowH = weekRowH(bandBot - y, m.rows.length, gap, story ? 200 : 150);
+    var startY = y + Math.max(0, (bandBot - y - (rowH * m.rows.length + gap * (m.rows.length - 1))) / 2);
+    m.rows.forEach(function (row, i) {
+      var t = startY + i * (rowH + gap), cy = t + rowH / 2;
+      // weekday and date on a bauble at the left
+      var pr = Math.min(rowH * 0.4, story ? 80 : 62), pcx = pad + pr;
+      xmasBauble(ctx, pcx, cy + pr * 0.1, pr);
+      ctx.fillStyle = XMAS_CREAM; ctx.textAlign = 'center';
+      ctx.font = '400 ' + Math.round(pr * 0.58) + 'px ' + FONT_DISPLAY; ctx.fillText(row.day, pcx, cy + pr * 0.02);
+      ctx.font = '400 ' + Math.round(pr * 0.56) + 'px ' + FONT_DISPLAY; ctx.fillText(String(parseInt(row.date, 10) || ''), pcx, cy + pr * 0.62);
+      // name in cream, time and venue in yellow, the Info line in pale pink
+      var nx = pad + pr * 2 + (story ? 30 : 22), nameW = W - pad - nx;
+      var info = row.info ? weekInfoLines(ctx, row.info, nameW, Math.round(rowH * 0.18), 15, '500', FONT_BODY) : { lines: [] };
+      var k = info.lines.length, nameH = k ? 0.32 : 0.38, subH = k ? 0.16 : 0.2, pitch = 0.19, top = cy - rowH * (nameH + subH + pitch * k) / 2;
+      ctx.textAlign = 'left';
+      var npx = fitFont(ctx, row.name, nameW, Math.round(rowH * nameH), 24, '400', FONT_DISPLAY);
+      ctx.fillStyle = XMAS_CREAM; ctx.fillText(row.name, nx, top + rowH * nameH / 2 + npx * 0.36);
+      var sub = [row.time, row.venue].filter(Boolean).join('  ·  ');
+      var spx = fitFont(ctx, sub, nameW, Math.max(24, Math.round(rowH * subH * 0.9)), 15, '700', FONT_BODY);
+      ctx.fillStyle = XMAS_YELLOW; ctx.fillText(sub, nx, top + rowH * (nameH + subH / 2) + spx * 0.36);
+      if (k) {
+        ctx.fillStyle = XMAS_PINK; ctx.font = '500 ' + info.px + 'px ' + FONT_BODY;
+        info.lines.forEach(function (ln, li) { ctx.fillText(ln, nx, top + rowH * (nameH + subH + pitch * (li + 0.5)) + info.px * 0.36); });
+      }
+      if (i < m.rows.length - 1) {   // a dotted line of snow between rows
+        ctx.save(); ctx.fillStyle = XMAS_CREAM; ctx.globalAlpha = 0.3;
+        for (var dx = pad; dx <= W - pad; dx += 18) { ctx.beginPath(); ctx.arc(dx, t + rowH + gap / 2, 1.8, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+    });
+  }
+
   // STYLE: Restaurant menu. A paper card with double rules on a deep red cover, the headline
   // as the menu title, one course heading per day, items with dotted leaders to the price
   // (the calendar's price: FREE when it is 0), the time and venue as the item's description.
@@ -5878,7 +5993,7 @@
     });
   }
 
-  var WEEK_STYLES = { classic: paintWeekPolaroid, ticket: paintWeekTicket, swiss: paintWeekSwiss, type: paintWeekType, lava: paintWeekLava, comic: paintWeekComic, flap: paintWeekFlap, station: paintWeekStation, chalk: paintWeekChalk, menu: paintWeekMenu, halloween: paintWeekHaunt };
+  var WEEK_STYLES = { classic: paintWeekPolaroid, ticket: paintWeekTicket, swiss: paintWeekSwiss, type: paintWeekType, lava: paintWeekLava, comic: paintWeekComic, flap: paintWeekFlap, station: paintWeekStation, chalk: paintWeekChalk, menu: paintWeekMenu, halloween: paintWeekHaunt, xmas: paintWeekXmas };
   var WEEK_EVENTS = parseCatalog('iyf-week-events');
   var WEEK_INFO = parseCatalog('iyf-week-info');   // the calendar's Info line per show and date
 
@@ -5976,7 +6091,7 @@
       var panel = el('div', 'lineup-lab__flyer');
       panel.appendChild(el('h2', 'lineup-lab__outputs-title', '🎨 Share image'));
       var styleToggle = el('div', 'lineup-lab__fmt-toggle lineup-lab__style-toggle');
-      [['classic', '🎞️ Polaroid'], ['ticket', '🎟️ Ticket'], ['swiss', '🔴 Swiss'], ['type', '🔠 Bold Type'], ['lava', '🌋 Lava'], ['comic', '💥 Comic'], ['flap', '🛫 Departures'], ['station', '🚉 Station'], ['chalk', '🖍️ Chalkboard'], ['menu', '🍽️ Menu'], ['halloween', '🎃 Halloween']].forEach(function (pr) {
+      [['classic', '🎞️ Polaroid'], ['ticket', '🎟️ Ticket'], ['swiss', '🔴 Swiss'], ['type', '🔠 Bold Type'], ['lava', '🌋 Lava'], ['comic', '💥 Comic'], ['flap', '🛫 Departures'], ['station', '🚉 Station'], ['chalk', '🖍️ Chalkboard'], ['menu', '🍽️ Menu'], ['halloween', '🎃 Halloween'], ['xmas', '🎄 Christmas']].forEach(function (pr) {
         var b = button('lineup-lab__fmt-btn' + (wk.style === pr[0] ? ' is-on' : ''), pr[1]);
         b.setAttribute('aria-pressed', wk.style === pr[0] ? 'true' : 'false');
         b.addEventListener('click', function () { wk.style = pr[0]; paint(); });
