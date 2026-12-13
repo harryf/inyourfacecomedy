@@ -3,22 +3,22 @@
  "title": "Jackpot Comedy",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html",
  "event_type": "series",
- "generated_at": "2026-12-12T09:20:02.046Z",
+ "generated_at": "2026-12-13T09:20:01.941Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-12",
- "complete_through": "2026-12-10",
+ "through": "2026-12-13",
+ "complete_through": "2026-12-11",
  "totals": {
-  "clicks": 1400,
-  "redirect": 1277,
+  "clicks": 1405,
+  "redirect": 1282,
   "click": 123,
   "clicks_30d": 335,
-  "redirect_30d": 314,
-  "click_30d": 21,
-  "views": 287,
-  "views_30d": 27,
-  "sessions": 266,
-  "sessions_30d": 24,
+  "redirect_30d": 315,
+  "click_30d": 20,
+  "views": 290,
+  "views_30d": 24,
+  "sessions": 269,
+  "sessions_30d": 22,
   "broken_links": 0,
   "untagged": 0
  },
@@ -884,14 +884,22 @@
    "redirect": 4,
    "click": 1,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-12",
-   "redirect": 0,
+   "redirect": 4,
    "click": 0,
-   "views": 1,
+   "views": 4,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-13",
+   "redirect": 1,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -900,7 +908,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1239,
+   "clicks": 1243,
    "views": 3,
    "sessions": 2
   },
@@ -908,13 +916,13 @@
    "source": "google",
    "medium": "organic",
    "clicks": 67,
-   "views": 122,
-   "sessions": 111
+   "views": 123,
+   "sessions": 112
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 28,
+   "clicks": 29,
    "views": 1,
    "sessions": 1
   },
@@ -922,8 +930,8 @@
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 24,
-   "views": 73,
-   "sessions": 72
+   "views": 75,
+   "sessions": 74
   },
   {
    "source": "chatgpt.com",
@@ -1036,13 +1044,13 @@
    "campaign": "jackpotcomedy",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1238,
+   "clicks": 1242,
    "first": "2026-08-30",
-   "last": "2026-12-11",
+   "last": "2026-12-13",
    "content": [
     {
      "content": "6964168949947",
-     "clicks": 1209
+     "clicks": 1213
     }
    ]
   },
@@ -1050,13 +1058,13 @@
    "campaign": "jackpotcomedy",
    "source": "instagram",
    "medium": "social",
-   "clicks": 14,
+   "clicks": 15,
    "first": "2026-08-26",
-   "last": "2026-12-08",
+   "last": "2026-12-12",
    "content": [
     {
      "content": "link_in_bio",
-     "clicks": 13
+     "clicks": 14
     }
    ]
   },
