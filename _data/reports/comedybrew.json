@@ -3,22 +3,22 @@
  "title": "Comedy Brew",
  "ticket_url": "https://eventfrog.ch/en/p/groups/comedy-brew-english-stand-up-open-mic-every-thursday-7132091334890862636.html",
  "event_type": "series",
- "generated_at": "2026-12-13T09:20:01.941Z",
+ "generated_at": "2026-12-14T09:20:02.343Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-13",
- "complete_through": "2026-12-11",
+ "through": "2026-12-14",
+ "complete_through": "2026-12-12",
  "totals": {
-  "clicks": 8287,
-  "redirect": 7782,
-  "click": 505,
-  "clicks_30d": 2688,
-  "redirect_30d": 2581,
-  "click_30d": 107,
-  "views": 1253,
-  "views_30d": 290,
-  "sessions": 1183,
-  "sessions_30d": 272,
+  "clicks": 8334,
+  "redirect": 7827,
+  "click": 507,
+  "clicks_30d": 2590,
+  "redirect_30d": 2484,
+  "click_30d": 106,
+  "views": 1258,
+  "views_30d": 287,
+  "sessions": 1189,
+  "sessions_30d": 270,
   "broken_links": 0,
   "untagged": 0
  },
@@ -892,13 +892,21 @@
    "redirect": 69,
    "click": 3,
    "views": 8,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-13",
-   "redirect": 10,
-   "click": 1,
+   "redirect": 47,
+   "click": 3,
+   "views": 5,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-14",
+   "redirect": 8,
+   "click": 0,
    "views": 1,
    "provisional": true,
    "clicks_tracked": true
@@ -908,30 +916,30 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 7601,
+   "clicks": 7645,
    "views": 9,
    "sessions": 9
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 249,
-   "views": 474,
-   "sessions": 450
+   "clicks": 250,
+   "views": 477,
+   "sessions": 454
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 167,
-   "views": 82,
-   "sessions": 73
+   "clicks": 168,
+   "views": 83,
+   "sessions": 74
   },
   {
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 118,
-   "views": 374,
-   "sessions": 350
+   "views": 375,
+   "sessions": 351
   },
   {
    "source": "meetup",
@@ -957,7 +965,7 @@
   {
    "source": "IN YOUR FACE Comedy",
    "medium": "email",
-   "clicks": 20,
+   "clicks": 21,
    "views": 32,
    "sessions": 31
   },
@@ -1135,13 +1143,13 @@
    "campaign": "comedybrew",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1770,
+   "clicks": 1774,
    "first": "2026-08-26",
    "last": "2026-12-13",
    "content": [
     {
      "content": "120203748201470314",
-     "clicks": 1712
+     "clicks": 1716
     }
    ]
   },
@@ -1199,13 +1207,13 @@
    "campaign": "cold",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1213,
+   "clicks": 1222,
    "first": "2026-09-13",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "content": [
     {
      "content": "cold-C13",
-     "clicks": 600
+     "clicks": 609
     },
     {
      "content": "cold-C7",
@@ -1257,13 +1265,13 @@
    "campaign": "warm",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 749,
+   "clicks": 756,
    "first": "2026-09-13",
-   "last": "2026-12-12",
+   "last": "2026-12-14",
    "content": [
     {
      "content": "warm-W6",
-     "clicks": 561
+     "clicks": 568
     },
     {
      "content": "warm-W9",
@@ -1399,13 +1407,13 @@
    "campaign": "cold-planner",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 535,
+   "clicks": 557,
    "first": "2026-10-04",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "content": [
     {
      "content": "cold-C18",
-     "clicks": 421
+     "clicks": 443
     },
     {
      "content": "cold-C19",
@@ -1471,13 +1479,13 @@
    "campaign": "warm-planner",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 200,
+   "clicks": 202,
    "first": "2026-10-04",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "content": [
     {
      "content": "warm-W12",
-     "clicks": 171
+     "clicks": 173
     },
     {
      "content": "warm-W13",
@@ -1673,13 +1681,13 @@
    "campaign": "comedybrew-20261217",
    "source": "instagram",
    "medium": "social",
-   "clicks": 5,
+   "clicks": 6,
    "first": "2026-12-12",
    "last": "2026-12-13",
    "content": [
     {
      "content": "tickets",
-     "clicks": 5
+     "clicks": 6
     }
    ]
   },

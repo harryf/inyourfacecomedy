@@ -3,21 +3,21 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-13T09:20:01.941Z",
+ "generated_at": "2026-12-14T09:20:02.343Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-13",
- "complete_through": "2026-12-11",
+ "through": "2026-12-14",
+ "complete_through": "2026-12-12",
  "totals": {
-  "clicks": 1979,
-  "redirect": 1808,
+  "clicks": 2015,
+  "redirect": 1844,
   "click": 171,
-  "clicks_30d": 1105,
-  "redirect_30d": 1053,
-  "click_30d": 52,
-  "views": 243,
+  "clicks_30d": 1103,
+  "redirect_30d": 1052,
+  "click_30d": 51,
+  "views": 244,
   "views_30d": 50,
-  "sessions": 234,
+  "sessions": 235,
   "sessions_30d": 48,
   "broken_links": 0,
   "untagged": 0
@@ -892,12 +892,20 @@
    "redirect": 13,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-13",
-   "redirect": 6,
+   "redirect": 41,
+   "click": 0,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-14",
+   "redirect": 1,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -908,7 +916,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1748,
+   "clicks": 1783,
    "views": 0,
    "sessions": 0
   },
@@ -916,8 +924,8 @@
    "source": "google",
    "medium": "organic",
    "clicks": 84,
-   "views": 70,
-   "sessions": 67
+   "views": 71,
+   "sessions": 68
   },
   {
    "source": "instagram",
@@ -957,7 +965,7 @@
   {
    "source": "reddit",
    "medium": "social",
-   "clicks": 5,
+   "clicks": 6,
    "views": 0,
    "sessions": 0
   },
@@ -1051,9 +1059,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1280,
+   "clicks": 1315,
    "first": "2026-10-13",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "content": [
     {
      "content": "52679097035400",
@@ -1061,15 +1069,15 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 211
+     "clicks": 214
     },
     {
      "content": "52691430067000",
-     "clicks": 177
+     "clicks": 185
     },
     {
      "content": "52693598452000",
-     "clicks": 63
+     "clicks": 70
     },
     {
      "content": "52683271279600",
@@ -1080,12 +1088,12 @@
      "clicks": 29
     },
     {
-     "content": "52693626380400",
-     "clicks": 8
+     "content": "52693626377000",
+     "clicks": 21
     },
     {
-     "content": "52693626377000",
-     "clicks": 5
+     "content": "52693626380400",
+     "clicks": 8
     }
    ]
   },
@@ -1118,6 +1126,15 @@
    ]
   },
   {
+   "campaign": "jokesjokesjokes",
+   "source": "reddit",
+   "medium": "social",
+   "clicks": 6,
+   "first": "2026-11-07",
+   "last": "2026-12-13",
+   "content": []
+  },
+  {
    "campaign": "jokesjokesjokes-20260929",
    "source": "instagram",
    "medium": "social",
@@ -1147,15 +1164,6 @@
    "clicks": 5,
    "first": "2026-09-15",
    "last": "2026-12-01",
-   "content": []
-  },
-  {
-   "campaign": "jokesjokesjokes",
-   "source": "reddit",
-   "medium": "social",
-   "clicks": 5,
-   "first": "2026-11-07",
-   "last": "2026-11-27",
    "content": []
   },
   {
@@ -1264,7 +1272,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 312,
+   "clicks_30d": 297,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }
