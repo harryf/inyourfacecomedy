@@ -13,3 +13,9 @@
 - name: "Lucy: the Bahnhofstrasse Christmas lights go on at 18:00 and the Christmas markets open"
   rule: { month: 11, weekday: 4, nth: -2 }     # ewz's rule: the second-to-last Thursday of November
   factor: 0.25
+
+# The other direction, once: the Comedy Brew Christmas special (30 seats, front room). Harry
+# 2026-12-14, with 9 of 30 sold: double the Wednesday and Thursday budgets to fill the room.
+- name: "Santa, I Have Sinned: budgets doubled to sell out the 30 seats"
+  dates: ["2026-12-17"]
+  factor: 2
