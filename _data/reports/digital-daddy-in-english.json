@@ -3,11 +3,11 @@
  "title": "Digital Daddy (in English)",
  "ticket_url": "https://eventfrog.ch/en/p/comedy/comedy-cabaret/digital-daddy-in-english-zuerich-7521622493477487873.html",
  "event_type": "one-off",
- "generated_at": "2026-12-14T09:20:02.343Z",
+ "generated_at": "2026-12-15T09:20:02.269Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-14",
- "complete_through": "2026-12-12",
+ "through": "2026-12-15",
+ "complete_through": "2026-12-13",
  "totals": {
   "clicks": 9,
   "redirect": 0,
@@ -15,10 +15,10 @@
   "clicks_30d": 8,
   "redirect_30d": 0,
   "click_30d": 8,
-  "views": 10,
-  "views_30d": 7,
-  "sessions": 10,
-  "sessions_30d": 7,
+  "views": 11,
+  "views_30d": 8,
+  "sessions": 11,
+  "sessions_30d": 8,
   "broken_links": 0,
   "untagged": 0
  },
@@ -900,11 +900,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-14",
+   "redirect": 0,
+   "click": 0,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-15",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -931,8 +939,8 @@
    "source": "chatgpt.com",
    "medium": "ai-assistant",
    "clicks": 2,
-   "views": 3,
-   "sessions": 3
+   "views": 4,
+   "sessions": 4
   }
  ],
  "by_campaign": [],
