@@ -3,9 +3,23 @@
 # EventFrog group pages only list upcoming instances, so past shows can't be
 # re-fetched — they are carried here as they roll out of calendar.yml.
 # Consumed by the crowdwork tool's `thanks` workflow (most-recent-past show).
-generated_at: '2026-12-11T10:25:24+00:00'
+generated_at: '2026-12-16T08:00:01+00:00'
 past_count: 20
 events:
+- show: jokesjokesjokes
+  name: Jokes, Jokes, Jokes
+  title: Jokes, Jokes, Jokes - English Stand-up comedy show
+  url: "/jokesjokesjokes/"
+  date: '2026-12-15'
+  start: '2026-12-15T20:00:00+01:00'
+  end: '2026-12-15T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165938438986.html
+  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
 - show: latarima
   name: La Tarima
   title: La Tarima - Comedia en Español
@@ -271,17 +285,3 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-come-alone-leave-with-mates-zuerich-7466831890344846441.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Come alone, leave with mates'
-- show: jokesjokesjokes
-  name: Jokes, Jokes, Jokes
-  title: Jokes, Jokes, Jokes - English Stand-up comedy show
-  url: "/jokesjokesjokes/"
-  date: '2026-11-10'
-  start: '2026-11-10T20:00:00+01:00'
-  end: '2026-11-10T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  price_chf: 4
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7519756165674197658.html
-  eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
