@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-15T09:20:02.269Z",
+ "generated_at": "2026-12-16T09:40:34.262Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-15",
- "complete_through": "2026-12-13",
+ "through": "2026-12-16",
+ "complete_through": "2026-12-14",
  "totals": {
-  "clicks": 2060,
-  "redirect": 1888,
-  "click": 172,
-  "clicks_30d": 1071,
-  "redirect_30d": 1023,
-  "click_30d": 48,
-  "views": 245,
-  "views_30d": 49,
-  "sessions": 236,
-  "sessions_30d": 47,
+  "clicks": 2090,
+  "redirect": 1914,
+  "click": 176,
+  "clicks_30d": 1029,
+  "redirect_30d": 979,
+  "click_30d": 50,
+  "views": 246,
+  "views_30d": 47,
+  "sessions": 237,
+  "sessions_30d": 45,
   "broken_links": 0,
   "untagged": 0
  },
@@ -908,12 +908,20 @@
    "redirect": 31,
    "click": 1,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-15",
-   "redirect": 14,
+   "redirect": 37,
+   "click": 4,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-16",
+   "redirect": 3,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -924,21 +932,21 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1827,
+   "clicks": 1853,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 85,
-   "views": 72,
-   "sessions": 69
+   "clicks": 86,
+   "views": 73,
+   "sessions": 70
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 57,
+   "clicks": 58,
    "views": 6,
    "sessions": 7
   },
@@ -959,7 +967,7 @@
   {
    "source": "chatgpt.com",
    "medium": "ai-assistant",
-   "clicks": 11,
+   "clicks": 12,
    "views": 8,
    "sessions": 6
   },
@@ -997,6 +1005,13 @@
    "clicks": 1,
    "views": 2,
    "sessions": 2
+  },
+  {
+   "source": "ch.search.yahoo.com",
+   "medium": "referral",
+   "clicks": 1,
+   "views": 0,
+   "sessions": 0
   },
   {
    "source": "ecosia.org",
@@ -1067,9 +1082,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1359,
+   "clicks": 1385,
    "first": "2026-10-13",
-   "last": "2026-12-15",
+   "last": "2026-12-16",
    "content": [
     {
      "content": "52679097035400",
@@ -1077,19 +1092,19 @@
     },
     {
      "content": "52686062235600",
-     "clicks": 221
+     "clicks": 226
     },
     {
      "content": "52691430067000",
-     "clicks": 192
+     "clicks": 197
     },
     {
      "content": "52693598452000",
-     "clicks": 80
+     "clicks": 86
     },
     {
      "content": "52693626377000",
-     "clicks": 41
+     "clicks": 48
     },
     {
      "content": "52683271279600",
@@ -1280,7 +1295,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 260,
+   "clicks_30d": 229,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }

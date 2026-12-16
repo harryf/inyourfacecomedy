@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2026-12-15T09:20:02.269Z",
+ "generated_at": "2026-12-16T09:40:34.262Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-15",
- "complete_through": "2026-12-13",
+ "through": "2026-12-16",
+ "complete_through": "2026-12-14",
  "totals": {
-  "clicks": 6215,
-  "redirect": 6147,
-  "click": 68,
-  "clicks_30d": 2247,
-  "redirect_30d": 2225,
-  "click_30d": 22,
-  "views": 171,
-  "views_30d": 61,
-  "sessions": 162,
-  "sessions_30d": 57,
+  "clicks": 6469,
+  "redirect": 6399,
+  "click": 70,
+  "clicks_30d": 2220,
+  "redirect_30d": 2197,
+  "click_30d": 23,
+  "views": 174,
+  "views_30d": 63,
+  "sessions": 165,
+  "sessions_30d": 59,
   "broken_links": 0,
   "untagged": 0
  },
@@ -908,12 +908,20 @@
    "redirect": 256,
    "click": 3,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-15",
-   "redirect": 36,
+   "redirect": 246,
+   "click": 2,
+   "views": 3,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-16",
+   "redirect": 42,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -924,14 +932,14 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 5912,
+   "clicks": 6157,
    "views": 2,
    "sessions": 2
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 150,
+   "clicks": 157,
    "views": 2,
    "sessions": 2
   },
@@ -943,6 +951,13 @@
    "sessions": 0
   },
   {
+   "source": "(direct)",
+   "medium": "(none)",
+   "clicks": 24,
+   "views": 68,
+   "sessions": 59
+  },
+  {
    "source": "dolcevita",
    "medium": "social",
    "clicks": 24,
@@ -950,18 +965,11 @@
    "sessions": 0
   },
   {
-   "source": "(direct)",
-   "medium": "(none)",
-   "clicks": 22,
-   "views": 66,
-   "sessions": 57
-  },
-  {
    "source": "google",
    "medium": "organic",
    "clicks": 19,
-   "views": 60,
-   "sessions": 58
+   "views": 61,
+   "sessions": 59
   },
   {
    "source": "whatsapp-sharing",
@@ -1102,13 +1110,13 @@
    "campaign": "promessi-spassi",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 5250,
+   "clicks": 5495,
    "first": "2026-08-30",
-   "last": "2026-12-15",
+   "last": "2026-12-16",
    "content": [
     {
      "content": "52688271936600",
-     "clicks": 2019
+     "clicks": 2236
     },
     {
      "content": "52672614093400",
@@ -1120,7 +1128,7 @@
     },
     {
      "content": "52688271670800",
-     "clicks": 71
+     "clicks": 96
     },
     {
      "content": "52672431580800",
@@ -1128,7 +1136,7 @@
     },
     {
      "content": "52693627580000",
-     "clicks": 49
+     "clicks": 50
     },
     {
      "content": "52688271412800",
@@ -1140,6 +1148,10 @@
     },
     {
      "content": "52691790615200",
+     "clicks": 1
+    },
+    {
+     "content": "52694963923400",
      "clicks": 1
     }
    ]
@@ -1162,13 +1174,13 @@
    "campaign": "promessi-spassi",
    "source": "instagram",
    "medium": "social",
-   "clicks": 138,
+   "clicks": 145,
    "first": "2026-08-27",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "content": [
     {
      "content": "link_in_bio",
-     "clicks": 125
+     "clicks": 132
     }
    ]
   },
