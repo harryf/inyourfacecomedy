@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2026-12-16T09:40:34.262Z",
+ "generated_at": "2026-12-17T09:20:11.244Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-16",
- "complete_through": "2026-12-14",
+ "through": "2026-12-17",
+ "complete_through": "2026-12-15",
  "totals": {
-  "clicks": 6469,
-  "redirect": 6399,
-  "click": 70,
-  "clicks_30d": 2220,
-  "redirect_30d": 2197,
-  "click_30d": 23,
-  "views": 174,
-  "views_30d": 63,
-  "sessions": 165,
-  "sessions_30d": 59,
+  "clicks": 6664,
+  "redirect": 6591,
+  "click": 73,
+  "clicks_30d": 2123,
+  "redirect_30d": 2098,
+  "click_30d": 25,
+  "views": 182,
+  "views_30d": 66,
+  "sessions": 172,
+  "sessions_30d": 62,
   "broken_links": 0,
   "untagged": 0
  },
@@ -916,12 +916,20 @@
    "redirect": 246,
    "click": 2,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-16",
-   "redirect": 42,
+   "redirect": 221,
+   "click": 3,
+   "views": 8,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-17",
+   "redirect": 13,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -932,16 +940,16 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 6157,
+   "clicks": 6344,
    "views": 2,
    "sessions": 2
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 157,
-   "views": 2,
-   "sessions": 2
+   "clicks": 160,
+   "views": 4,
+   "sessions": 4
   },
   {
    "source": "gmail_reminder",
@@ -954,8 +962,8 @@
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 24,
-   "views": 68,
-   "sessions": 59
+   "views": 69,
+   "sessions": 60
   },
   {
    "source": "dolcevita",
@@ -967,9 +975,9 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 19,
-   "views": 61,
-   "sessions": 59
+   "clicks": 22,
+   "views": 66,
+   "sessions": 63
   },
   {
    "source": "whatsapp-sharing",
@@ -1033,6 +1041,13 @@
    "clicks": 2,
    "views": 2,
    "sessions": 2
+  },
+  {
+   "source": "thank_you_email_dec",
+   "medium": "social",
+   "clicks": 2,
+   "views": 0,
+   "sessions": 0
   },
   {
    "source": "eventfrog",
@@ -1110,13 +1125,13 @@
    "campaign": "promessi-spassi",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 5495,
+   "clicks": 5678,
    "first": "2026-08-30",
-   "last": "2026-12-16",
+   "last": "2026-12-17",
    "content": [
     {
      "content": "52688271936600",
-     "clicks": 2236
+     "clicks": 2332
     },
     {
      "content": "52672614093400",
@@ -1128,19 +1143,19 @@
     },
     {
      "content": "52688271670800",
-     "clicks": 96
+     "clicks": 117
+    },
+    {
+     "content": "52693627580000",
+     "clicks": 110
     },
     {
      "content": "52672431580800",
      "clicks": 51
     },
     {
-     "content": "52693627580000",
-     "clicks": 50
-    },
-    {
      "content": "52688271412800",
-     "clicks": 33
+     "clicks": 37
     },
     {
      "content": "52673618076600",
@@ -1160,9 +1175,9 @@
    "campaign": "promessi-spassi-20261118",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 660,
+   "clicks": 664,
    "first": "2026-10-23",
-   "last": "2026-12-09",
+   "last": "2026-12-16",
    "content": [
     {
      "content": "52683068634000",
@@ -1174,13 +1189,13 @@
    "campaign": "promessi-spassi",
    "source": "instagram",
    "medium": "social",
-   "clicks": 145,
+   "clicks": 148,
    "first": "2026-08-27",
-   "last": "2026-12-15",
+   "last": "2026-12-16",
    "content": [
     {
      "content": "link_in_bio",
-     "clicks": 132
+     "clicks": 135
     }
    ]
   },
@@ -1236,6 +1251,15 @@
    "clicks": 3,
    "first": "2026-08-27",
    "last": "2026-08-27",
+   "content": []
+  },
+  {
+   "campaign": "promessi-spassi",
+   "source": "thank_you_email_dec",
+   "medium": "social",
+   "clicks": 2,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
    "content": []
   },
   {
