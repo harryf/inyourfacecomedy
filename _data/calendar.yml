@@ -5,23 +5,9 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-16T08:00:01+00:00'
-event_count: 52
+generated_at: '2026-12-17T08:00:01+00:00'
+event_count: 51
 events:
-- show: promessi-spassi
-  name: PROMESSI SPASSI
-  title: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
-  url: "/promessi-spassi/"
-  date: '2026-12-16'
-  start: '2026-12-16T20:00:00+01:00'
-  end: '2026-12-16T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  price_chf: 5
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7478864081170004456.html
-  eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -737,6 +723,10 @@ events:
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-skipped-the-beach-good-call-zuerich-7521850616202684879.html
   eventfrog_name: 'Comedy Brew, English Stand-Up: Skipped the beach? Good call'
 unresolved:
+- show: pulpnonfiction
+  ticket_url: https://eventfrog.ch/pulpnonfiction/
+  reason: HTTP 404 at https://eventfrog.ch/pulpnonfiction/ (vanity slug dead? update
+    ticket_url to the canonical /p/groups/ URL)
 - show: randomfactsexchange
   ticket_url: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
   reason: EventFrog error page https://eventfrog.ch/en/error404.html (event or series
@@ -749,12 +739,7 @@ no_upcoming:
 - show: jackpotcomedy
   ticket_url: https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
   resolved_to: https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
-  reason: resolved but 0 future events — ticket_url may point at one past event instead
-    of the series
-- show: pulpnonfiction
-  ticket_url: https://eventfrog.ch/pulpnonfiction/
-  resolved_to: https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html
-  reason: resolved but no event links found at https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html
+  reason: resolved but no event links found at https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
 - show: latarima
   ticket_url: https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html
   resolved_to: https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html
