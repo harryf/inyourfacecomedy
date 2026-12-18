@@ -168,31 +168,31 @@ concepts:
     moment: { phase: tonight, when: season, season: { from: 2026-11-27, until: 2026-12-16 } }
     status: live         # Harry's go 2026-11-14; the scheduler adds and switches it
   - id: W28
-    person: Follower still in town on Christmas Eve (the laugh behind a hand in the red sweater, the bar row laughing)
+    person: Follower still in town on Christmas Eve (the man in the grey jumper and the woman beside him laughing, the bar row behind)
     body: "Christmas Eve plans? Comedy Brew is on. Tomorrow at ROBIN's, ten acts, doors 19:30, tickets on the door."
     title: "Comedy Brew on Christmas Eve"
-    image: { style: photo, photo: /assets/img/gallery/IMG_5608_20261105.jpg, focus: [0.66, 0.37], season: winter, headline: "Yes, there's a Brew on Christmas Eve.", sub: "Tomorrow, 19:30 at ROBIN's" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-08_20261217.jpg, focus: [0.3, 0.24], season: winter, headline: "Yes, there's a Brew on Christmas Eve.", sub: "Tomorrow, 19:30 at ROBIN's" }
     moment: { phase: tomorrow, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
     status: live         # Harry's go 2026-11-14
   - id: W29
-    person: Follower still in town on Christmas Eve (the laugh behind a hand in the red sweater, the bar row laughing)
+    person: Follower still in town on Christmas Eve (the man in the grey jumper and the woman beside him laughing, the bar row behind)
     body: "Christmas Eve and still in town? Comedy Brew tonight at ROBIN's: ten acts, doors 19:30, tickets on the door."
     title: "Brew tonight. Christmas Eve."
-    image: { style: photo, photo: /assets/img/gallery/IMG_5608_20261105.jpg, focus: [0.66, 0.37], season: winter, headline: "Still in town? So is the Brew.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-08_20261217.jpg, focus: [0.3, 0.24], season: winter, headline: "Still in town? So is the Brew.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
     status: live         # Harry's go 2026-11-14
   - id: W30
-    person: Follower with a late party on New Year's Eve (the woman in green laughing, a spritz in the row, the room behind)
+    person: Follower with a late party on New Year's Eve (the front row man laughing with his eyes shut, wine glasses in the row)
     body: "New Year's Eve, early shift: Comedy Brew at ROBIN's, doors 19:30, ten acts, then the night is yours."
     title: "Comedy Brew, New Year's Eve"
-    image: { style: photo, photo: "/assets/img/gallery/IMG_5151 Large.jpeg", focus: [0.38, 0.35], season: winter, headline: "The early shift of New Year's Eve.", sub: "Comedy Brew tomorrow, 19:30 at ROBIN's" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-09_20261217.jpg, focus: [0.65, 0.24], season: winter, headline: "The early shift of New Year's Eve.", sub: "Comedy Brew tomorrow, 19:30 at ROBIN's" }
     moment: { phase: tomorrow, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
     status: live         # Harry's go 2026-11-14; if the card reads flat, IMG_5603_20261105 focus [0.86, 0.33] is the swap
   - id: W31
-    person: Follower with a late party on New Year's Eve (the woman in green laughing, a spritz in the row, the room behind)
+    person: Follower with a late party on New Year's Eve (the front row man laughing with his eyes shut, wine glasses in the row)
     body: "Before the fireworks: Comedy Brew tonight at ROBIN's, ten acts, doors 19:30, tickets on the door."
     title: "Before the fireworks"
-    image: { style: photo, photo: "/assets/img/gallery/IMG_5151 Large.jpeg", focus: [0.38, 0.35], season: winter, headline: "Laugh first. Fireworks later.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-09_20261217.jpg, focus: [0.65, 0.24], season: winter, headline: "Laugh first. Fireworks later.", sub: "Comedy Brew tonight, 19:30 at ROBIN's" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
     status: live         # Harry's go 2026-11-14
   - id: W32

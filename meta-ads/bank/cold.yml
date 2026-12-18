@@ -194,31 +194,31 @@ concepts:
     moment: { phase: tonight, when: season, season: { from: 2026-11-27, until: 2026-12-16 } }
     status: live         # Harry's go 2026-11-14; the scheduler adds and switches it
   - id: C34
-    person: In Zürich for Christmas, no family table (the man in black laughing at the room, the red sweater and the rows behind)
+    person: In Zürich for Christmas, no family table (the man in the Christmas jumper roaring, smiling faces around him)
     body: "In Zürich for Christmas and not at a family table? Tomorrow, Christmas Eve: English stand-up at ROBIN's. Doors 19:30."
     title: "Christmas Eve, in English"
-    image: { style: photo, photo: /assets/img/gallery/IMG_5490_20261021.jpg, focus: [0.39, 0.44], season: winter, headline: "Not flying home? Come to this.", sub: "English stand-up on Christmas Eve, doors 19:30" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-07_20261217.jpg, focus: [0.4, 0.24], season: winter, headline: "Not flying home? Come to this.", sub: "English stand-up on Christmas Eve, doors 19:30" }
     moment: { phase: tomorrow, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
     status: live         # Harry's go 2026-11-14; the face sits at 0.44, so the story headline stays one line
   - id: C35
-    person: In Zürich for Christmas, no family table (the man in black laughing at the room, the red sweater and the rows behind)
+    person: In Zürich for Christmas, no family table (the man in the Christmas jumper roaring, smiling faces around him)
     body: "Christmas Eve in Zürich with no plans? English stand-up tonight at ROBIN's, near Central. Doors 19:30."
     title: "Christmas Eve, no plans?"
-    image: { style: photo, photo: /assets/img/gallery/IMG_5490_20261021.jpg, focus: [0.39, 0.44], season: winter, headline: "Christmas Eve, with strangers who laugh.", sub: "English stand-up tonight, doors 19:30" }
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-07_20261217.jpg, focus: [0.4, 0.24], season: winter, headline: "Christmas Eve, with strangers who laugh.", sub: "English stand-up tonight, doors 19:30" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
     status: live         # Harry's go 2026-11-14
   - id: C36
-    person: New Year's Eve plans still open (the woman in denim grinning, drinks in hand all around, the neon behind)
+    person: New Year's Eve plans still open (the woman in the red jumper laughing with a glass in each hand, her friend with a beer, the bar behind)
     body: "New Year's Eve plans still open? Start with English stand-up at ROBIN's, near Central. Doors 19:30, then the night is yours."
     title: "Start New Year's Eve laughing"
-    image: { style: photo, photo: /assets/img/gallery/IMG_5279_20260924.jpg, focus: [0.34, 0.33], season: winter, headline: "Start the last night of the year laughing.", sub: "English stand-up tomorrow, doors 19:30" }
+    image: { style: photo, photo: /assets/img/gallery/promessi-audience-11_20261216.jpg, focus: [0.3, 0.24], season: winter, headline: "Start the last night of the year laughing.", sub: "English stand-up tomorrow, doors 19:30" }
     moment: { phase: tomorrow, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
     status: live         # Harry's go 2026-11-14
   - id: C37
-    person: New Year's Eve plans still open (the woman in denim grinning, drinks in hand all around, the neon behind)
+    person: New Year's Eve plans still open (the woman in the red jumper laughing with a glass in each hand, her friend with a beer, the bar behind)
     body: "Nothing fixed for tonight yet? English stand-up at ROBIN's first, near Central. Doors 19:30, then wherever next."
     title: "New Year's Eve starts here"
-    image: { style: photo, photo: /assets/img/gallery/IMG_5279_20260924.jpg, focus: [0.34, 0.33], season: winter, headline: "Start New Year's Eve here.", sub: "English stand-up tonight, doors 19:30" }
+    image: { style: photo, photo: /assets/img/gallery/promessi-audience-11_20261216.jpg, focus: [0.3, 0.24], season: winter, headline: "Start New Year's Eve here.", sub: "English stand-up tonight, doors 19:30" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
     status: live         # Harry's go 2026-11-14
   - id: C38
