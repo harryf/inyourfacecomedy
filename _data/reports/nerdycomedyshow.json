@@ -3,18 +3,18 @@
  "title": "The NERDY COMEDY Show",
  "ticket_url": "https://eventfrog.ch/de/p/gruppen/nerdy-stand-up-comedy-en-7284304661632248367.html",
  "event_type": "series",
- "generated_at": "2026-12-17T09:20:11.244Z",
+ "generated_at": "2026-12-18T09:20:02.136Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-17",
- "complete_through": "2026-12-15",
+ "through": "2026-12-18",
+ "complete_through": "2026-12-16",
  "totals": {
-  "clicks": 558,
-  "redirect": 458,
-  "click": 100,
-  "clicks_30d": 21,
-  "redirect_30d": 1,
-  "click_30d": 20,
+  "clicks": 561,
+  "redirect": 460,
+  "click": 101,
+  "clicks_30d": 24,
+  "redirect_30d": 3,
+  "click_30d": 21,
   "views": 173,
   "views_30d": 32,
   "sessions": 177,
@@ -924,13 +924,21 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-17",
    "redirect": 0,
    "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-18",
+   "redirect": 2,
+   "click": 1,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -947,14 +955,14 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 45,
+   "clicks": 46,
    "views": 71,
    "sessions": 72
   },
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 24,
+   "clicks": 26,
    "views": 32,
    "sessions": 33
   },
