@@ -1,6 +1,6 @@
 # Search Console loop: week of 2026-12-18
 
-Snapshot window 2026-11-18 to 2026-12-15 (28 days of final data, 238 query and page pairs with 3 or more impressions over 80 pages) drives the trend, the movers and the experiment verdicts. Discovery window 2026-09-17 to 2026-12-15 (90 days, 484 pairs) drives the opportunities and page briefs, because small queries only show over a longer run. Generated 2026-12-18T09:42:28.076Z. How to read this and how to log a change: `seo/README.md`.
+Snapshot window 2026-11-18 to 2026-12-15 (28 days of final data, 238 query and page pairs with 3 or more impressions over 80 pages) drives the trend, the movers and the experiment verdicts. Discovery window 2026-09-17 to 2026-12-15 (90 days, 484 pairs) drives the opportunities and page briefs, because small queries only show over a longer run. Generated 2026-12-18T09:43:17.624Z. How to read this and how to log a change: `seo/README.md`.
 
 ## Trend
 
