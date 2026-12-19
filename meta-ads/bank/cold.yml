@@ -255,3 +255,21 @@ concepts:
     image: { style: photo, photo: /assets/img/gallery/IMG_5489_20261021.jpg, focus: [0.19, 0.28], season: xmas, postit: "I recycled glass on a Sunday.", headline: "Confess your 2026. Laugh at theirs.", sub: "Christmas comedy special tonight, doors 19:30" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-17, until: 2026-12-17 } }
     status: live         # Harry's go 2026-12-12
+  # --- Holiday planner lines, 2026-12-18: the first season lines in the planner sets (Saturday to
+  # Monday before the show; meta-moments.ts --setup takes them since that day). One per holiday
+  # night, for the people who stay in Zürich when everyone else has gone home. They say the day,
+  # never "tomorrow" or "tonight". ---
+  - id: C42
+    person: Still in Zürich while everyone flies home (the man in the grey jumper and the woman beside him laughing, the bar row behind)
+    body: "Everyone's flown home and you're still in Zürich? Thursday, Christmas Eve: English stand-up at ROBIN's, near Central. 19:30."
+    title: "Still in Zürich for Christmas?"
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-08_20261217.jpg, focus: [0.3, 0.24], season: winter, headline: "Everyone's gone home. We haven't.", sub: "English stand-up on Christmas Eve, doors 19:30" }
+    moment: { phase: planner, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
+    status: live
+  - id: C43
+    person: New Year's Eve still unplanned (the front row man laughing with his eyes shut, wine glasses in the row)
+    body: "No plan for New Year's Eve yet? Start it with English stand-up at ROBIN's, near Central. Thursday 19:30, done by 22:00."
+    title: "A plan for New Year's Eve"
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-09_20261217.jpg, focus: [0.65, 0.24], season: winter, headline: "Done by ten. Midnight is yours.", sub: "English stand-up on New Year's Eve, doors 19:30" }
+    moment: { phase: planner, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
+    status: live

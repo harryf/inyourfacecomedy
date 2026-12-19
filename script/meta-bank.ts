@@ -120,7 +120,7 @@ export function loadBank(group: Group, dir = BANK_DIR): Bank {
     const m = c.moment;
     if (m !== undefined && !(PHASES.includes(m?.phase) && WHENS.includes(m?.when))) throw new Error(`${group} ${c.id}: moment must be { phase: ${PHASES.join("|")}, when: ${WHENS.join("|")} }`);
     if (m && (m.when === "season") !== (m.season !== undefined)) throw new Error(`${group} ${c.id}: a moment.season goes with when: season, and when: season needs one`);
-    if (m?.season && !(m.phase !== "planner" && [m.season.from, m.season.until].every((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) && m.season.from <= m.season.until)) throw new Error(`${group} ${c.id}: moment.season must be { from: YYYY-MM-DD, until: YYYY-MM-DD } on a tomorrow or tonight line`);
+    if (m?.season && !([m.season.from, m.season.until].every((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) && m.season.from <= m.season.until)) throw new Error(`${group} ${c.id}: moment.season must be { from: YYYY-MM-DD, until: YYYY-MM-DD }`);
     if (f !== undefined && !(Array.isArray(f) && f.length === 2 && f.every((n) => typeof n === "number" && n >= 0 && n <= 1))) throw new Error(`${group} ${c.id}: image.focus must be [x, y] with both between 0 and 1`);
     if (c.image.season !== undefined && !((SEASONS as readonly string[]).includes(c.image.season) && c.image.style === "photo")) throw new Error(`${group} ${c.id}: image.season must be ${SEASONS.join("|")} on the photo look`);
     if (c.image.postit !== undefined && !(typeof c.image.postit === "string" && c.image.postit.trim().length > 0 && c.image.postit.length <= POSTIT_MAX && c.image.style === "photo")) throw new Error(`${group} ${c.id}: image.postit must be 1 to ${POSTIT_MAX} characters on the photo look`);

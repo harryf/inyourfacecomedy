@@ -224,3 +224,18 @@ concepts:
     image: { style: photo, photo: /assets/img/gallery/IMG_5487_20261021.jpg, focus: [0.42, 0.33], season: xmas, postit: "I ghosted my dentist.", headline: "Naughty or nice? The room decides.", sub: "Comedy Brew Christmas Special, tonight 19:30" }
     moment: { phase: tonight, when: season, season: { from: 2026-12-17, until: 2026-12-17 } }
     status: live         # Harry's go 2026-12-12
+  # --- Holiday planner lines, 2026-12-18: see the note above C42 in cold.yml. ---
+  - id: W36
+    person: Follower staying in town for Christmas (the man in the Christmas jumper roaring, smiling faces around him)
+    body: "Staying in Zürich for Christmas? So is the Brew. Thursday, Christmas Eve, at ROBIN's: ten acts, doors 19:30."
+    title: "The Brew is staying for Christmas"
+    image: { style: photo, photo: /assets/img/gallery/santa-sinned-audience-07_20261217.jpg, focus: [0.4, 0.24], season: winter, headline: "Staying in town? So are we.", sub: "Comedy Brew on Christmas Eve, 19:30 at ROBIN's" }
+    moment: { phase: planner, when: season, season: { from: 2026-12-24, until: 2026-12-24 } }
+    status: live
+  - id: W37
+    person: Follower planning New Year's Eve (the woman in the red jumper laughing, her friend raising a beer, the bar behind)
+    body: "New Year's Eve starts at the Brew: Thursday at ROBIN's, ten acts, doors 19:30, done by 22:00. Midnight is still yours."
+    title: "New Year's Eve starts at the Brew"
+    image: { style: photo, photo: /assets/img/gallery/promessi-audience-11_20261216.jpg, focus: [0.3, 0.24], season: winter, headline: "The last laughs of 2026.", sub: "Comedy Brew on New Year's Eve, 19:30 at ROBIN's" }
+    moment: { phase: planner, when: season, season: { from: 2026-12-31, until: 2026-12-31 } }
+    status: live

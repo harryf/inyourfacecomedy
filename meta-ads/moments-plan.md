@@ -84,7 +84,7 @@ when the day's rain at postcode 8001 is 3 mm or more, or the 3-hour rain chance 
 before. MeteoSwiss on 4 October for Thursday 8 October: 16.2 mm, evening chance up to 63%, high
 14.1 °C after 20.8 °C. All three hold.
 
-**Season lines** (2026-10-25, Halloween week). A tomorrow or tonight line can carry
+**Season lines** (2026-10-25, Halloween week; planner lines too since 2026-12-18, first use C42, C43, W36, W37 for the holiday nights). A planner, tomorrow or tonight line can carry
 `when: season` and `season: { from, until }` (show dates, both ends included). It joins only the
 sets of a show inside its season and, once there, runs in place of every other line, whatever the
 weather or holiday. The scheduler adds ads only for `status: live` lines, so a new line waits on

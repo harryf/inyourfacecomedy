@@ -72,9 +72,11 @@ function momentsConfig(config: MetaConfig): MomentsConfig {
   return m;
 }
 // Only live lines get ads (a bench line waits for Harry's go); a season line joins only the sets
-// of a show inside its season (planner sets take none).
+// of a show inside its season. The planner sets are persistent, so --setup calls this with
+// show "all" and puts every live planner line in them, season lines included: the daily run
+// then switches a season line on only for a show inside its season (runsFor, pickWhen).
 function momentConcepts(bank: Bank, phase: MomentPhase, show?: string): Concept[] {
-  return bank.concepts.filter((c) => c.moment?.phase === phase && c.status === "live" && (c.moment.when !== "season" || (!!show && inSeason(c.moment.season, show))));
+  return bank.concepts.filter((c) => c.moment?.phase === phase && c.status === "live" && (c.moment.when !== "season" || show === "all" || (!!show && inSeason(c.moment.season, show))));
 }
 
 // ---------- setup ----------
@@ -91,7 +93,7 @@ async function setup(validate: boolean, dryRun: boolean) {
     const bank = loadBank(aud);
     for (const phase of PERSISTENT_PHASES) {
       const key = adsetKey(aud, phase);
-      const concepts = momentConcepts(bank, phase);
+      const concepts = momentConcepts(bank, phase, "all");
       if (!concepts.length) { warn(`${key}: no moment concepts in the bank, skipped`); continue; }
       const body: Record<string, unknown> = { name: key, status: "PAUSED", daily_budget: chfToMinor(mc.floor_chf), ...adsetBase(config, parent) };
       if (dryRun) { log(`${key}: would create (targeting of ${aud}) with ${concepts.map((c) => c.id).join(", ")}`); continue; }
@@ -340,15 +342,20 @@ async function run(dryRun: boolean, validate: boolean, atIso: string | undefined
       if (cur.status !== "PAUSED") await write(id, `${key} status`, { status: "PAUSED" }, cur.status, "PAUSED");
       continue;
     }
+    // The end goes first, with the set still paused: Meta refuses to switch on an ad in an ad
+    // set whose end has passed (code 100/3858750, seen 2026-12-19 when the long weekend line
+    // was picked for the first time after the set's last window). Nothing runs until the status
+    // write below, so the wrong line still never runs.
+    const wantEnd = Date.parse(window!.endIso);
+    const endMoved = !cur.end_time || Date.parse(cur.end_time) !== wantEnd;
+    if (endMoved) await write(id, `${key} end`, { end_time: window!.endIso }, cur.end_time || "never", window!.endIso);
     const when = await pickAds(key, phase, ads);
     const body: Record<string, unknown> = {};
     const wantBudget = chfToMinor(plan.daily[key]);
-    const wantEnd = Date.parse(window!.endIso);
     if (Number(cur.daily_budget) !== wantBudget) body.daily_budget = wantBudget;
-    if (!cur.end_time || Date.parse(cur.end_time) !== wantEnd) body.end_time = window!.endIso;
     if (cur.status !== "ACTIVE") body.status = "ACTIVE";
-    if (Object.keys(body).length) await write(id, `${key} (${when})`, body, `${cur.status}, CHF ${minorToChf(cur.daily_budget)}, ends ${cur.end_time || "never"}`, `ACTIVE, CHF ${plan.daily[key]}, ends ${window!.endIso}`);
-    else changes.push({ what: `${key} (${when})`, from: "as wanted", to: "no change" });
+    if (Object.keys(body).length) await write(id, `${key} (${when})`, body, `${cur.status}, CHF ${minorToChf(cur.daily_budget)}`, `ACTIVE, CHF ${plan.daily[key]}`);
+    else if (!endMoved) changes.push({ what: `${key} (${when})`, from: "as wanted", to: "no change" });
   }
 
   // The week's tomorrow and tonight sets: made when missing, then the pick, the lifetime budget
