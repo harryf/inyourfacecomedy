@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2026-12-18T09:20:02.136Z",
+ "generated_at": "2026-12-19T09:20:02.327Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-18",
- "complete_through": "2026-12-16",
+ "through": "2026-12-19",
+ "complete_through": "2026-12-17",
  "totals": {
-  "clicks": 6684,
-  "redirect": 6611,
+  "clicks": 6698,
+  "redirect": 6625,
   "click": 73,
-  "clicks_30d": 1920,
-  "redirect_30d": 1896,
-  "click_30d": 24,
+  "clicks_30d": 1895,
+  "redirect_30d": 1872,
+  "click_30d": 23,
   "views": 182,
-  "views_30d": 65,
+  "views_30d": 63,
   "sessions": 172,
-  "sessions_30d": 61,
+  "sessions_30d": 59,
   "broken_links": 0,
   "untagged": 0
  },
@@ -932,12 +932,20 @@
    "redirect": 24,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-18",
-   "redirect": 9,
+   "redirect": 19,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-19",
+   "redirect": 4,
    "click": 0,
    "views": 0,
    "provisional": true,
@@ -948,14 +956,14 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 6361,
+   "clicks": 6374,
    "views": 2,
    "sessions": 2
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 160,
+   "clicks": 161,
    "views": 4,
    "sessions": 4
   },
@@ -1140,13 +1148,13 @@
    "campaign": "promessi-spassi",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 5695,
+   "clicks": 5708,
    "first": "2026-08-30",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "content": [
     {
      "content": "52688271936600",
-     "clicks": 2332
+     "clicks": 2338
     },
     {
      "content": "52672614093400",
@@ -1158,11 +1166,11 @@
     },
     {
      "content": "52688271670800",
-     "clicks": 126
+     "clicks": 132
     },
     {
      "content": "52693627580000",
-     "clicks": 117
+     "clicks": 118
     },
     {
      "content": "52672431580800",
@@ -1204,13 +1212,13 @@
    "campaign": "promessi-spassi",
    "source": "instagram",
    "medium": "social",
-   "clicks": 148,
+   "clicks": 149,
    "first": "2026-08-27",
-   "last": "2026-12-16",
+   "last": "2026-12-19",
    "content": [
     {
      "content": "link_in_bio",
-     "clicks": 135
+     "clicks": 136
     }
    ]
   },

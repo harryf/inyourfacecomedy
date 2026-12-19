@@ -3,11 +3,11 @@
  "title": "Random Facts Exchange",
  "ticket_url": "https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html",
  "event_type": "series",
- "generated_at": "2026-12-18T09:20:02.136Z",
+ "generated_at": "2026-12-19T09:20:02.327Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-18",
- "complete_through": "2026-12-16",
+ "through": "2026-12-19",
+ "complete_through": "2026-12-17",
  "totals": {
   "clicks": 99,
   "redirect": 0,
@@ -16,9 +16,9 @@
   "redirect_30d": 0,
   "click_30d": 34,
   "views": 183,
-  "views_30d": 41,
+  "views_30d": 40,
   "sessions": 176,
-  "sessions_30d": 40,
+  "sessions_30d": 39,
   "broken_links": 0,
   "untagged": 0
  },
@@ -932,11 +932,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-18",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-19",
    "redirect": 0,
    "click": 0,
    "views": 0,
