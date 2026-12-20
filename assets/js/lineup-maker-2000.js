@@ -4475,9 +4475,16 @@
       '.lineup-lab__flyer .lineup-lab__fmt-toggle{display:flex;justify-content:center;width:max-content;max-width:100%;margin:0 auto .75rem}' +
       '.lineup-lab__flyer p.lineup-lab__copy-status{display:block;text-align:center;max-width:420px;margin:.5rem auto}' +
       '.lineup-lab__style-toggle{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;border:0;overflow:visible;max-width:440px;margin:0 auto .6rem}' +
-      '.lineup-lab__style-toggle .lineup-lab__fmt-btn{border:2px solid var(--border-strong,rgba(255,243,224,.4));border-radius:8px;font-size:.82rem;padding:.4rem .6rem}';
+      '.lineup-lab__style-toggle .lineup-lab__fmt-btn{border:2px solid var(--border-strong,rgba(255,243,224,.4));border-radius:8px;font-size:.82rem;padding:.4rem .6rem}' +
+      '.lineup-lab__style-toggle .lineup-lab__archive-btn{border-style:dashed}';
     document.head.appendChild(st);
   }
+
+  // The flyer style picker: [style key, button label]. FLYER_ARCHIVE holds the looks kept but
+  // out of sight (seasonal, or made for one night); they still render and old links still work.
+  var FLYER_PICKER = [['classic', '🎞️ Polaroid'], ['ticket', '🎟️ Ticket'], ['riso', '🖨️ Risograph'], ['neon', '🌃 Neon'], ['type', '🔠 Bold Type'],
+    ['lava', '🫧 Lava'], ['swiss', '🔴 Swiss'], ['lineup', '📏 Lineup']];
+  var FLYER_ARCHIVE = [['vice', '🌴 GTA'], ['snow', '❄️ Snow'], ['sinned', '🎅 Sinned']];
 
   // Build/refresh the flyer panel for a lineup snapshot. Format persists on the host.
   function openFlyer(container, st) {
@@ -4490,15 +4497,26 @@
     panel.appendChild(el('p', 'lineup-lab__copy-hint',
       'A ready-to-post flyer built from this lineup. Pick a style + format and download.'));
 
-    // Style toggle - eleven looks, same lineup (the last one made for a single night). Persists on the host like the format does.
+    // Style toggle - eight everyday looks, then an Archive button that shows the retired ones
+    // (seasonal or made for one night) on an extra click. The archive opens by itself when the
+    // style in use is one of them. Style, format and the open archive persist on the host.
     var styleToggle = el('div', 'lineup-lab__fmt-toggle lineup-lab__style-toggle');
-    [['classic', '🎞️ Polaroid'], ['ticket', '🎟️ Ticket'], ['riso', '🖨️ Risograph'], ['neon', '🌃 Neon'], ['type', '🔠 Bold Type'],
-     ['lava', '🫧 Lava'], ['swiss', '🔴 Swiss'], ['lineup', '📏 Lineup'], ['vice', '🌴 GTA'], ['snow', '❄️ Snow'], ['sinned', '🎅 Sinned']].forEach(function (p) {
+    function styleBtn(p) {
       var b = button('lineup-lab__fmt-btn' + (sty === p[0] ? ' is-on' : ''), p[1]);
       b.setAttribute('aria-pressed', sty === p[0] ? 'true' : 'false');
       b.addEventListener('click', function () { container.__iyfStyle = p[0]; openFlyer(container, st); });
-      styleToggle.appendChild(b);
-    });
+      return b;
+    }
+    FLYER_PICKER.forEach(function (p) { styleToggle.appendChild(styleBtn(p)); });
+    var inArchive = FLYER_ARCHIVE.some(function (p) { return p[0] === sty; });
+    var archiveOpen = inArchive || !!container.__iyfArchive;
+    var arch = button('lineup-lab__fmt-btn lineup-lab__archive-btn', '🗄️ Archive ' + (archiveOpen ? '▴' : '▾'));
+    arch.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
+    // With an archived style in use the archive stays open: closing it would hide the pressed button.
+    arch.disabled = inArchive;
+    arch.addEventListener('click', function () { container.__iyfArchive = !archiveOpen; openFlyer(container, st); });
+    styleToggle.appendChild(arch);
+    if (archiveOpen) FLYER_ARCHIVE.forEach(function (p) { styleToggle.appendChild(styleBtn(p)); });
     panel.appendChild(styleToggle);
 
     var toggle = el('div', 'lineup-lab__fmt-toggle');

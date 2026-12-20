@@ -404,4 +404,41 @@ describe("lineup-maker-2000 • window.__iyfDrawFlyer keeps accepting a string h
       expect(() => draw!(c, { ...base, host }, "post", "polaroid", () => {})).not.toThrow();
     }
   });
+
+  test("the style picker keeps GTA, Snow and Sinned behind the Archive button", () => {
+    buildLineupDOM({ shows: SHOWS, comedians: ROSTER });
+    setURL("?show=soonshow&type=flat&host=aaa&lineup=bbb&stage=order", "/lineup/");
+    runScript(SRC);
+    const open = (window as unknown as { __iyfOpenFlyer?: (c: HTMLElement, st: unknown) => void }).__iyfOpenFlyer;
+    expect(typeof open).toBe("function");
+    const st = { show: "soonshow", type: "flat", host: "aaa", headliner: [], lineup: ["bbb"], first: [], second: [] };
+    const box = document.createElement("div");
+    document.body.appendChild(box);
+    const labels = () => Array.from(box.querySelectorAll(".lineup-lab__style-toggle button")).map((b) => b.textContent || "");
+    const press = (word: string) => (Array.from(box.querySelectorAll(".lineup-lab__style-toggle button")).find((b) => (b.textContent || "").includes(word)) as HTMLButtonElement).click();
+    const archive = () => box.querySelector(".lineup-lab__archive-btn") as HTMLButtonElement;
+
+    open!(box, st);
+    expect(labels().length).toBe(9); // eight styles and the Archive button
+    expect(labels().some((l) => /GTA|Snow|Sinned/.test(l))).toBe(false);
+    expect(archive().getAttribute("aria-expanded")).toBe("false");
+
+    press("Archive");
+    expect(labels().length).toBe(12);
+    expect(archive().getAttribute("aria-expanded")).toBe("true");
+
+    press("Archive"); // closes again
+    expect(labels().length).toBe(9);
+
+    press("Archive");
+    press("Snow"); // an archived style in use keeps the archive open
+    expect(labels().length).toBe(12);
+    expect(archive().disabled).toBe(true);
+    const on = box.querySelector('.lineup-lab__style-toggle button[aria-pressed="true"]');
+    expect(on && on.textContent).toContain("Snow");
+
+    press("Polaroid"); // back to an everyday style: the archive stays as the user left it, open
+    expect(archive().disabled).toBe(false);
+    expect(labels().length).toBe(12);
+  });
 });

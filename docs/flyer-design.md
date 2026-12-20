@@ -197,6 +197,8 @@ Legibility for these three is a unit test, not a screenshot: `newStylePairs()` l
 
 ## 6d. Closing notes (2026-09-12)
 
+**The picker (2026-12-20).** `openFlyer()` draws the buttons from two lists: `FLYER_PICKER` (the eight everyday styles) and `FLYER_ARCHIVE` (Vice, Snow, Sinned: seasonal or made for one night). The archived ones sit behind a dashed **Archive** button, one extra click. The archive opens by itself, and cannot be closed, while an archived style is in use. To retire a style, move its pair from one list to the other; to bring one back for a season, move it the other way. Nothing else changes: the painters, `FLYER_STYLES` and the contrast pairs stay.
+
 Eight styles shipped in this round: Polaroid, Ticket, Risograph, Neon, Bold Type, Lava, Swiss, Lineup (Vice followed on 18 November 2026, see 6f). What held up across all of them, and what to keep doing when another arrives:
 
 - **One metaphor object per style, drawn big.** The ticket stub, the lava blob, the red circle, the height wall. If a style has no object that reads at thumbnail size, it is a colour scheme, not a style.
