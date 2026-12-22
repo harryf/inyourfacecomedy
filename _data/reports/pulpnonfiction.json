@@ -3,11 +3,11 @@
  "title": "Pulp Non-Fiction",
  "ticket_url": "https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html",
  "event_type": "monthly",
- "generated_at": "2026-12-21T09:20:01.969Z",
+ "generated_at": "2026-12-22T09:20:01.474Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-21",
- "complete_through": "2026-12-19",
+ "through": "2026-12-22",
+ "complete_through": "2026-12-20",
  "totals": {
   "clicks": 107,
   "redirect": 32,
@@ -956,11 +956,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-21",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-22",
    "redirect": 0,
    "click": 0,
    "views": 0,

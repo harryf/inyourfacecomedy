@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-21T09:20:01.969Z",
+ "generated_at": "2026-12-22T09:20:01.474Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-21",
- "complete_through": "2026-12-19",
+ "through": "2026-12-22",
+ "complete_through": "2026-12-20",
  "totals": {
-  "clicks": 2186,
-  "redirect": 2006,
-  "click": 180,
-  "clicks_30d": 963,
-  "redirect_30d": 919,
-  "click_30d": 44,
-  "views": 251,
-  "views_30d": 48,
-  "sessions": 242,
-  "sessions_30d": 46,
+  "clicks": 2201,
+  "redirect": 2016,
+  "click": 185,
+  "clicks_30d": 905,
+  "redirect_30d": 858,
+  "click_30d": 47,
+  "views": 253,
+  "views_30d": 47,
+  "sessions": 244,
+  "sessions_30d": 45,
   "broken_links": 0,
   "untagged": 0
  },
@@ -956,13 +956,21 @@
    "redirect": 33,
    "click": 1,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-21",
-   "redirect": 10,
-   "click": 0,
+   "redirect": 19,
+   "click": 1,
+   "views": 2,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-22",
+   "redirect": 1,
+   "click": 4,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -972,21 +980,21 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1942,
+   "clicks": 1950,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 88,
-   "views": 73,
-   "sessions": 70
+   "clicks": 91,
+   "views": 75,
+   "sessions": 71
   },
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 61,
+   "clicks": 64,
    "views": 6,
    "sessions": 7
   },
@@ -995,7 +1003,7 @@
    "medium": "(none)",
    "clicks": 29,
    "views": 67,
-   "sessions": 68
+   "sessions": 69
   },
   {
    "source": "guidle",
@@ -1021,7 +1029,7 @@
   {
    "source": "reddit",
    "medium": "social",
-   "clicks": 7,
+   "clicks": 8,
    "views": 0,
    "sessions": 0
   },
@@ -1122,7 +1130,7 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1474,
+   "clicks": 1482,
    "first": "2026-10-13",
    "last": "2026-12-21",
    "content": [
@@ -1136,11 +1144,11 @@
     },
     {
      "content": "52691430067000",
-     "clicks": 228
+     "clicks": 230
     },
     {
      "content": "52693598452000",
-     "clicks": 123
+     "clicks": 129
     },
     {
      "content": "52693626377000",
@@ -1175,6 +1183,15 @@
    ]
   },
   {
+   "campaign": "jokesjokesjokes",
+   "source": "reddit",
+   "medium": "social",
+   "clicks": 8,
+   "first": "2026-11-07",
+   "last": "2026-12-22",
+   "content": []
+  },
+  {
    "campaign": "jokesjokesjokes-20261201",
    "source": "instagram",
    "medium": "social",
@@ -1187,15 +1204,6 @@
      "clicks": 8
     }
    ]
-  },
-  {
-   "campaign": "jokesjokesjokes",
-   "source": "reddit",
-   "medium": "social",
-   "clicks": 7,
-   "first": "2026-11-07",
-   "last": "2026-12-20",
-   "content": []
   },
   {
    "campaign": "jokesjokesjokes-20260929",
@@ -1285,6 +1293,20 @@
    "content": []
   },
   {
+   "campaign": "jokesjokesjokes-20261222",
+   "source": "instagram",
+   "medium": "social",
+   "clicks": 3,
+   "first": "2026-12-20",
+   "last": "2026-12-21",
+   "content": [
+    {
+     "content": "tickets",
+     "clicks": 3
+    }
+   ]
+  },
+  {
    "campaign": "jokesjokesjokes-20260901",
    "source": "instagram",
    "medium": "social",
@@ -1306,20 +1328,6 @@
    "first": "2026-11-02",
    "last": "2026-11-02",
    "content": []
-  },
-  {
-   "campaign": "jokesjokesjokes-20261222",
-   "source": "instagram",
-   "medium": "social",
-   "clicks": 2,
-   "first": "2026-12-20",
-   "last": "2026-12-20",
-   "content": [
-    {
-     "content": "tickets",
-     "clicks": 2
-    }
-   ]
   },
   {
    "campaign": "jokesjokesjokes",
@@ -1349,7 +1357,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 128,
+   "clicks_30d": 83,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }
