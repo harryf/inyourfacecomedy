@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { keyOf, notesFor, oneNight, planUpdate, roomFor, ticketsLine, titleFor, withTicketsLine } from "../robins-calendar";
+import { adoptPlaceholder, isKeyed, isPlaceholder, keyOf, notesFor, oneNight, planUpdate, roomFor, ticketsLine, titleFor, withTicketsLine } from "../robins-calendar";
 
 const desired = { title: "🎤 Comedy Brew [Back]", start: "2026-09-24T19:30:00+02:00", end: "2026-09-24T22:00:00+02:00", notes: "Hosted by: A\nTickets: 24", location: "ROBIN's" };
 const cal = (over: any = {}) => ({ id: "x", url: "", all_day: false, ...desired, start: "2026-09-24T17:30:00Z", end: "2026-09-24T20:00:00Z", ...over });
@@ -59,5 +59,35 @@ describe("robins-calendar", () => {
     const { set, human } = planUpdate(current, current, desired, null);
     expect(human).toEqual([]);
     expect(set).toEqual({ title: desired.title, notes: desired.notes });
+  });
+  test("placeholder: a hand-made event with the marker in its title, never one of ours", () => {
+    expect(isPlaceholder({ title: "🎤 Chadmax [Back] [Placeholder]", url: "" })).toBe(true);
+    expect(isPlaceholder({ title: "[PLACEHOLDER] Gratis", url: "" })).toBe(true);
+    expect(isPlaceholder({ title: "🎤 Comedy Brew [Back]", url: "" })).toBe(false);
+    expect(isPlaceholder({ title: "🎤 Chadmax [Placeholder]", url: "https://inyourfacecomedy.ch/chadmax/#2027-02-05" })).toBe(false);
+    expect(isKeyed({ url: "https://inyourfacecomedy.ch/chadmax/#2027-02-05" })).toBe(true);
+    expect(isKeyed({ url: "https://example.com/#x" })).toBe(false);
+  });
+  test("taking over a placeholder: full details, marker gone, everything recorded as ours", () => {
+    const want = { ...desired, title: "🎤 Chadmax [Back]", notes: "Hosted by: A" };
+    const { set, written } = adoptPlaceholder({ title: "🎤 Chadmax [Back] [Placeholder]", notes: "[Placeholder] Date held, ticket link to come." }, "Chadmax", "back", want);
+    expect(set).toEqual(want);
+    expect(written).toEqual(want);
+    expect(set.title).not.toContain("laceholder");
+  });
+  test("taking over a placeholder: its room and a person's note lines carry over as human edits", () => {
+    const want = { ...desired, title: "🎤 Chadmax [Back]", notes: "Hosted by: A" };
+    const { set, written } = adoptPlaceholder({ title: "🎤 Chadmax [Front] [placeholder]", notes: "[Placeholder] Date held.\nElias: open at 19:00\n" }, "Chadmax", "back", want);
+    expect(set.title).toBe("🎤 Chadmax [Front]");
+    expect(set.notes).toBe("Hosted by: A\nElias: open at 19:00");
+    expect(written.title).toBe("🎤 Chadmax [Back]");
+    expect(written.notes).toBe("Hosted by: A");
+    // the next run sees both fields as edited by a person and leaves them alone
+    expect(planUpdate(cal({ ...set }), written, want, null)).toEqual({ set: {}, human: ["title", "notes"] });
+  });
+  test("pinned: the sync takes a placeholder over before the hand-made twin rule can skip the show", () => {
+    const src = require("node:fs").readFileSync(require("node:path").join(import.meta.dir, "..", "robins-calendar.ts"), "utf8");
+    expect(src.indexOf("const placeholder = existing.find")).toBeGreaterThan(0);
+    expect(src.indexOf("const placeholder = existing.find")).toBeLessThan(src.indexOf("const twin = existing.find"));
   });
 });

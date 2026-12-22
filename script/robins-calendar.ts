@@ -28,6 +28,14 @@
 // "front" in its title or notes carries over as [Front] (recorded as a human edit, so it sticks). Hand-made
 // events that match no website show stay untouched. --keep-dates keeps a plain copy of a series occurrence.
 //
+// PLACEHOLDERS. A date ROBIN's has confirmed before the show has a ticket link is put into the calendar by
+// hand with "[Placeholder]" in its title (🎤 Chadmax [Back] [Placeholder]) and no url. The website only
+// knows shows with a ticket link, so the day a show turns up there on a placeholder's date, the script takes
+// the placeholder over: full title without the marker, the real times, notes, location and our key as url.
+// A room tag in the placeholder's title and note lines a person added (lines without the marker) carry over
+// as human edits. Placeholders are looked for PLACEHOLDER_DAYS ahead, well past --days, and a show taken
+// over that far out stays in the sync. A placeholder with no show yet is reported as waiting, never touched.
+//
 // Room: front matter `room: front|back` on the post wins; otherwise Front in July and August, Back the rest
 // of the year.
 
@@ -44,6 +52,8 @@ const EKCAL_SRC = join(REPO_ROOT, "script", "lib", "ekcal.swift");
 const EKCAL_BIN = join(OUT, "ekcal");
 const SALES_DAYS = 3;
 const SLOT_MINUTES = 120;                 // a keyless event starting this close to a show is the same show, made by a person
+const PLACEHOLDER = "[placeholder]";         // in a hand-made event's title, any case: a held date with no ticket link yet
+const PLACEHOLDER_DAYS = 400;             // how far ahead placeholders are looked for
 const FRONT_MONTHS = new Set([7, 8]);
 const ROOMS = { front: { tag: "Front" }, back: { tag: "Back" } } as const;   // front: the small room (30); back: the bar room (120)
 type RoomKey = keyof typeof ROOMS;
@@ -57,6 +67,9 @@ interface StateRow { id: string; written: Written; deleted_by_human?: boolean }
 type State = Record<string, Record<string, StateRow>>;   // calendar title, then key
 
 // ---------- pure parts (tested) ----------
+
+// Ours: the url is the show page plus #<date>. Anything else in the calendar was made by a person.
+export const isKeyed = (c: Pick<CalEvent, "url">): boolean => c.url.startsWith(`${SITE}/`) && c.url.includes("#");
 
 export function zurichParts(iso: string | Date): { date: string; month: number; stamp: string } {
   const d = new Date(iso);
@@ -96,6 +109,18 @@ export function withTicketsLine(notes: string, tickets: string | null): string {
   const i = lines.findIndex((l) => l.trimStart().startsWith("Tickets:"));
   if (i >= 0) lines[i] = tickets; else lines.push(tickets);
   return lines.join("\n").replace(/^\n+/, "");
+}
+
+export const isPlaceholder = (c: Pick<CalEvent, "title" | "url">): boolean => !isKeyed(c) && c.title.toLowerCase().includes(PLACEHOLDER);
+
+// Taking over a placeholder for a show that now has a ticket link. `set` is what goes into the event,
+// `written` what the state records as ours: where the two differ (a room the placeholder named, note lines
+// a person added) the field counts as edited by a person from then on, so it sticks.
+export function adoptPlaceholder(current: Pick<CalEvent, "title" | "notes">, name: string, room: RoomKey, desired: Written): { set: Written; written: Written } {
+  const tag = current.title.match(/\[(front|back)\]/i)?.[1].toLowerCase() as RoomKey | undefined;
+  const kept = current.notes.split("\n").filter((l) => l.trim() && !l.toLowerCase().includes(PLACEHOLDER) && !l.trimStart().startsWith("Tickets:"));
+  const notes = kept.length ? [desired.notes, ...kept].filter(Boolean).join("\n") : desired.notes;
+  return { set: { ...desired, title: titleFor(name, tag || room), notes }, written: { ...desired } };
 }
 
 const same = (field: Field, a: string, b: string) => (field === "start" || field === "end" ? Date.parse(a) === Date.parse(b) : a.trim() === b.trim());
@@ -193,8 +218,17 @@ async function main() {
 
   const now = new Date();
   const horizon = new Date(now.getTime() + days * 86_400_000);
+  const state: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
+  const rows = (state[calendar] ||= {});
+  // The calendar is read further ahead than the website window, for placeholders and the shows that took one over.
+  const ahead = firstLoad ? horizon : new Date(Math.max(horizon.getTime(), now.getTime() + PLACEHOLDER_DAYS * 86_400_000));
+  const from = new Date(now.getTime() - 86_400_000).toISOString().replace(/\.\d+Z$/, "Z"), to = ahead.toISOString().replace(/\.\d+Z$/, "Z");
+  let existing: CalEvent[] = ekcal(["list", calendar, from, to]);
+  const held = new Set(existing.filter(isPlaceholder).map((c) => zurichParts(c.start).date));
+
   const site = ((Bun.YAML.parse(readFileSync(join(REPO_ROOT, "_data", "calendar.yml"), "utf8")) as any)?.events || []) as any[];
-  const listed: SiteEvent[] = site.filter((e) => e.venue === VENUE && e.status !== "EventCancelled" && Date.parse(e.end || e.start) > now.getTime() && Date.parse(e.start) < horizon.getTime());
+  const listed: SiteEvent[] = site.filter((e) => e.venue === VENUE && e.status !== "EventCancelled" && Date.parse(e.end || e.start) > now.getTime()
+    && (Date.parse(e.start) < horizon.getTime() || (Date.parse(e.start) < ahead.getTime() && (held.has(zurichParts(e.start).date) || !!rows[keyOf(e)]))));
   const shows = listed.filter(oneNight), refused = listed.filter((e) => !oneNight(e));
   const posts = postsByPermalink(), location = venueAddress();
 
@@ -205,14 +239,9 @@ async function main() {
     catch (e: any) { ef = null; console.log(`sales unavailable: ${e.message}`); }
   }
 
-  const state: State = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
-  const rows = (state[calendar] ||= {});
-  const from = new Date(now.getTime() - 86_400_000).toISOString().replace(/\.\d+Z$/, "Z"), to = horizon.toISOString().replace(/\.\d+Z$/, "Z");
-  let existing: CalEvent[] = ekcal(["list", calendar, from, to]);
-
-  const ops: any[] = [], report: string[] = [], desiredByKey = new Map<string, Written>();
+  const ops: any[] = [], report: string[] = [], desiredByKey = new Map<string, Written>(), adopted = new Map<string, Written>(), taken = new Set<CalEvent>();
   for (const e of refused) report.push(`  REFUSED ${zurichParts(e.start).date} ${e.name}: the website says it runs to ${zurichParts(e.end).date}, a series not a night; not written (fix the scraper)`);
-  const keyed = (c: CalEvent) => c.url.startsWith(`${SITE}/`) && c.url.includes("#");
+  const keyed = isKeyed;
   const inSlot = (c: CalEvent, e: SiteEvent) => Math.abs(Date.parse(c.start) - Date.parse(e.start)) <= SLOT_MINUTES * 60_000;
   const frontKeys = new Set<string>(), defaultTitles = new Map<string, string>();
   if (firstLoad) {
@@ -265,14 +294,23 @@ async function main() {
       continue;
     }
     if (row) { row.deleted_by_human = true; report.push(`  skipped ${zurichParts(e.start).date} ${e.name}: a person deleted it from the calendar, not recreated`); continue; }
+    const placeholder = existing.find((c) => isPlaceholder(c) && !taken.has(c) && zurichParts(c.start).date === zurichParts(e.start).date);
+    if (placeholder) {
+      const plan = adoptPlaceholder(placeholder, e.name, room, desired);
+      taken.add(placeholder); adopted.set(key, plan.written);
+      ops.push({ op: "update", key, id: placeholder.id, url: key, ...plan.set });
+      report.push(`  adopt   ${zurichParts(e.start).date} "${placeholder.title}" becomes ${plan.set.title}: the show has a ticket link now`);
+      continue;
+    }
     const twin = existing.find((c) => !keyed(c) && inSlot(c, e));
     if (twin) { report.push(`  skipped ${zurichParts(e.start).date} ${e.name}: a hand-made event "${twin.title}" holds that slot, left alone`); continue; }
     ops.push({ op: "create", key, url: key, ...desired });
     report.push(`  create  ${zurichParts(e.start).date} ${desired.title}`);
   }
+  for (const c of existing) if (isPlaceholder(c) && !taken.has(c) && Date.parse(c.start) > now.getTime()) report.push(`  waiting ${zurichParts(c.start).date} ${c.title}: no ticket link on the website yet`);
   for (const [key, row] of Object.entries(rows)) if (!desiredByKey.has(key) && Date.parse(row.written.start) > now.getTime()) report.push(`  GONE FROM WEBSITE, still in the calendar (remove by hand if cancelled): ${row.written.title} ${zurichParts(row.written.start).date}`);
 
-  console.log(`${calendar}: ${shows.length} ROBIN's shows on the website in the next ${days} days, ${existing.length} events in the calendar, ${ops.length} to write${dryRun ? " (dry run)" : ""}`);
+  console.log(`${calendar}: ${shows.length} ROBIN's shows from the website (next ${days} days plus placeholder dates), ${existing.length} events in the calendar (read ${Math.round((ahead.getTime() - now.getTime()) / 86_400_000)} days ahead), ${ops.length} to write${dryRun ? " (dry run)" : ""}`);
   console.log(report.join("\n"));
   if (dryRun || !ops.length) { if (!dryRun) writeFileSync(STATE, JSON.stringify(state, null, 2)); return; }
 
@@ -286,6 +324,7 @@ async function main() {
     const written = { ...(before || desired) } as Written;
     for (const f of FIELDS) if (op[f] !== undefined && (op.op === "create" || before === undefined || f !== "notes" || same(f, op[f], desired[f]))) written[f] = op[f];
     if (defaultTitles.has(r.key)) written.title = defaultTitles.get(r.key)!;
+    if (adopted.has(r.key)) Object.assign(written, adopted.get(r.key));
     rows[r.key] = { id: r.id, written };
   }
   writeFileSync(STATE, JSON.stringify(state, null, 2));

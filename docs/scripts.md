@@ -999,6 +999,16 @@ no twin is made. A show that leaves the website is reported, never deleted: the 
 delete at all. `--force` is the way back: every field of the script's own events counts as ours
 again and is reset to the website's version (hand-made events stay untouched).
 
+Placeholders. A date ROBIN's has confirmed before the show has a ticket link goes into the calendar by
+hand: `[Placeholder]` somewhere in the title (`🎤 Chadmax [Back] [Placeholder]`), no url. The website
+only knows shows with a ticket link, so the day a show turns up in `_data/calendar.yml` on a
+placeholder's date, the script takes the placeholder over: the full title without the marker, the
+real times, notes, location, and the key as url. A room tag in the placeholder's title and note
+lines a person added (lines without the marker) carry over and count as human edits, so they stick.
+The calendar is read 400 days ahead for this, well past `--days`, and a show taken over that far out
+stays in the sync. A placeholder with no show yet is reported as `waiting` and never touched. Only
+the date is matched: move the placeholder if the date moves, and delete it by hand if the show is off.
+
 `--first-load` (with `--dry-run` first) is the one-time takeover of a calendar people filled by hand:
 every repeating series is ended from its next occurrence on (history stays), a hand-made one-off in
 the slot of a website show is replaced by ours, "front" in its title or notes carries over as
@@ -1030,4 +1040,4 @@ only when the text of `ekcal.swift` changes (a sha256 beside the binary); a rebu
 grant, so kickstart the agent once afterwards and answer the prompt. "calendar access denied" in
 the log means exactly that. A Mac asleep at 11:05 runs the job when it wakes.
 
-Tests: `script/__tests__/robins-calendar.test.ts` (room rule, title, key, notes, the human-edit rules, `--force`).
+Tests: `script/__tests__/robins-calendar.test.ts` (room rule, title, key, notes, the human-edit rules, `--force`, placeholders and their takeover).
