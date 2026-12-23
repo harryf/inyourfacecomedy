@@ -3,11 +3,11 @@
  "title": "Gratis Comedy Zum Mitnehmen",
  "ticket_url": "https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html",
  "event_type": "series",
- "generated_at": "2026-12-22T09:20:01.474Z",
+ "generated_at": "2026-12-23T09:20:01.720Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-22",
- "complete_through": "2026-12-20",
+ "through": "2026-12-23",
+ "complete_through": "2026-12-21",
  "totals": {
   "clicks": 77,
   "redirect": 13,
@@ -16,9 +16,9 @@
   "redirect_30d": 0,
   "click_30d": 4,
   "views": 93,
-  "views_30d": 3,
+  "views_30d": 2,
   "sessions": 90,
-  "sessions_30d": 4,
+  "sessions_30d": 3,
   "broken_links": 0,
   "untagged": 0
  },
@@ -964,11 +964,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-22",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-23",
    "redirect": 0,
    "click": 0,
    "views": 0,

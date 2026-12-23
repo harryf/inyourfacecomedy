@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2026-12-22T09:20:01.474Z",
+ "generated_at": "2026-12-23T09:20:01.720Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-22",
- "complete_through": "2026-12-20",
+ "through": "2026-12-23",
+ "complete_through": "2026-12-21",
  "totals": {
-  "clicks": 6728,
-  "redirect": 6654,
+  "clicks": 6729,
+  "redirect": 6655,
   "click": 74,
-  "clicks_30d": 1861,
-  "redirect_30d": 1838,
-  "click_30d": 23,
+  "clicks_30d": 1839,
+  "redirect_30d": 1817,
+  "click_30d": 22,
   "views": 185,
-  "views_30d": 64,
+  "views_30d": 62,
   "sessions": 175,
-  "sessions_30d": 60,
+  "sessions_30d": 58,
   "broken_links": 0,
   "untagged": 0
  },
@@ -964,11 +964,19 @@
    "redirect": 9,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-22",
+   "redirect": 1,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-23",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -987,7 +995,7 @@
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 162,
+   "clicks": 163,
    "views": 5,
    "sessions": 5
   },
@@ -1240,13 +1248,13 @@
    "campaign": "promessi-spassi",
    "source": "instagram",
    "medium": "social",
-   "clicks": 150,
+   "clicks": 151,
    "first": "2026-08-27",
-   "last": "2026-12-19",
+   "last": "2026-12-22",
    "content": [
     {
      "content": "link_in_bio",
-     "clicks": 137
+     "clicks": 138
     }
    ]
   },
