@@ -4,14 +4,6 @@
 # Eventfrog). Read ONLY by _includes/go-catalogs.liquid (so /go/?variant=<id> lands
 # on that listing's own date page), the link builder and the traffic report.
 # The calendar, the show pages and the staff calendar never read this file.
-generated_at: '2026-12-16T08:00:01+00:00'
-event_count: 1
-events:
-- show: jokesjokesjokes
-  variant: interactive
-  label: Interactive flyer
-  date: '2026-12-22'
-  start: '2026-12-22T20:00:00+01:00'
-  end: '2026-12-22T22:00:00+01:00'
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-interactive-english-stand-up-comedy-zuerich-7524099855796432488.html
-  eventfrog_name: Jokes, Jokes, Jokes - Interactive English Stand-up comedy
+generated_at: '2026-12-23T08:00:02+00:00'
+event_count: 0
+events: []
