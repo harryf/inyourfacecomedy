@@ -5,8 +5,8 @@
 #   unresolved:  ticket_urls that 404 — fix the post's ticket_url.
 #   no_upcoming: ticket_url resolved but found 0 future events (often a
 #                ticket_url pointing at one past event instead of the series).
-generated_at: '2026-12-23T08:00:02+00:00'
-event_count: 51
+generated_at: '2026-12-24T08:04:31+00:00'
+event_count: 54
 events:
 - show: comedybrew
   name: Comedy Brew
@@ -64,6 +64,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536426973658130521.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
+- show: jackpotcomedy
+  name: Jackpot Comedy
+  title: Jackpot Comedy - downstairs @ OTRO
+  url: "/jackpotcomedy/"
+  date: '2027-01-06'
+  start: '2027-01-06T20:00:00+01:00'
+  end: '2027-01-06T22:00:00+01:00'
+  venue: otro
+  venue_name: Bar OTRO
+  location: OTRO - Cocktailbar Zürich
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7541548981173658259.html
+  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -92,6 +106,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jokes-jokes-jokes-english-stand-up-comedy-show-zuerich-7536427086333925170.html
   eventfrog_name: Jokes, Jokes, Jokes - English Stand-up comedy show
+- show: jackpotcomedy
+  name: Jackpot Comedy
+  title: Jackpot Comedy - downstairs @ OTRO
+  url: "/jackpotcomedy/"
+  date: '2027-01-13'
+  start: '2027-01-13T20:00:00+01:00'
+  end: '2027-01-13T22:00:00+01:00'
+  venue: otro
+  venue_name: Bar OTRO
+  location: OTRO - Cocktailbar Zürich
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7541549114137296684.html
+  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -134,6 +162,20 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/promessi-spassi-stand-up-comedy-italiana-a-zurigo-zuerich-7523079901512996148.html
   eventfrog_name: PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
+- show: jackpotcomedy
+  name: Jackpot Comedy
+  title: Jackpot Comedy - downstairs @ OTRO
+  url: "/jackpotcomedy/"
+  date: '2027-01-20'
+  start: '2027-01-20T20:00:00+01:00'
+  end: '2027-01-20T22:00:00+01:00'
+  venue: otro
+  venue_name: Bar OTRO
+  location: OTRO - Cocktailbar Zürich
+  price_chf: 0
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/jackpot-comedy-zuerich-7541549230868985508.html
+  eventfrog_name: Jackpot Comedy
 - show: comedybrew
   name: Comedy Brew
   title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
@@ -739,8 +781,4 @@ unresolved:
   ticket_url: https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html
   reason: EventFrog error page https://eventfrog.ch/en/error404.html (event or series
     deleted? update ticket_url)
-no_upcoming:
-- show: jackpotcomedy
-  ticket_url: https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
-  resolved_to: https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
-  reason: resolved but no event links found at https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html
+no_upcoming: []
