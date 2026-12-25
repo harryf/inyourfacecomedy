@@ -3,9 +3,23 @@
 # EventFrog group pages only list upcoming instances, so past shows can't be
 # re-fetched — they are carried here as they roll out of calendar.yml.
 # Consumed by the crowdwork tool's `thanks` workflow (most-recent-past show).
-generated_at: '2026-12-24T08:04:31+00:00'
+generated_at: '2026-12-25T03:20:17+00:00'
 past_count: 19
 events:
+- show: comedybrew
+  name: Comedy Brew
+  title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
+  url: "/comedybrew/"
+  date: '2026-12-24'
+  start: '2026-12-24T19:30:00+01:00'
+  end: '2026-12-24T22:00:00+01:00'
+  venue: robins
+  venue_name: ROBIN's
+  location: ROBIN's Coffee
+  price_chf: 5
+  status: EventScheduled
+  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-stayed-for-the-thursdays-zuerich-7466832589996740615.html
+  eventfrog_name: 'Comedy Brew, English Stand-Up: Stayed for the Thursdays'
 - show: jokesjokesjokes
   name: Jokes, Jokes, Jokes
   title: Jokes, Jokes, Jokes - English Stand-up comedy show
@@ -257,17 +271,3 @@ events:
   status: EventScheduled
   ticket_url: https://eventfrog.ch/de/p/comedy/comedy-kabarett/gratis-comedy-zum-mitnehmen-free-entry-stand-up-comedy-zuerich-7492505145781047015.html
   eventfrog_name: Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy
-- show: comedybrew
-  name: Comedy Brew
-  title: 'Comedy Brew: Open Mic Zürich, English Stand-Up Every Thursday'
-  url: "/comedybrew/"
-  date: '2026-11-19'
-  start: '2026-11-19T19:30:00+01:00'
-  end: '2026-11-19T22:00:00+01:00'
-  venue: robins
-  venue_name: ROBIN's
-  location: ROBIN's Coffee
-  price_chf: 5
-  status: EventScheduled
-  ticket_url: https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-two-minutes-from-central-zuerich-7466831998151048185.html
-  eventfrog_name: 'Comedy Brew, English Stand-Up: Two minutes from Central'
