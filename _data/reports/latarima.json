@@ -3,11 +3,11 @@
  "title": "La Tarima",
  "ticket_url": "https://eventfrog.ch/en/p/groups/la-tarima-open-mic-7487916867123691072.html",
  "event_type": "monthly",
- "generated_at": "2026-12-24T09:20:01.947Z",
+ "generated_at": "2026-12-25T09:20:02.022Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-24",
- "complete_through": "2026-12-22",
+ "through": "2026-12-25",
+ "complete_through": "2026-12-23",
  "totals": {
   "clicks": 24,
   "redirect": 1,
@@ -980,11 +980,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-24",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-25",
    "redirect": 0,
    "click": 0,
    "views": 0,
