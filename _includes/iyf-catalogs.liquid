@@ -25,7 +25,7 @@
 [{% for c in site.comedians %}{"slug":{{ c.slug | jsonify }},"name":{{ c.title | jsonify }},"url":{{ c.url | jsonify }},"photo":{{ c.photo | jsonify }},"priority":{{ c.priority | jsonify }},"instagram":{{ c.instagram | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
 </script>
 
-{% assign iyf_backdrops = site.data.gallery | where: "type", "audience" | where_exp: "g", "g.faces >= 4 and g.aesthetic >= 0.45" %}
+{% assign iyf_backdrops = site.data.gallery | where: "type", "audience" | where_exp: "g", "g.faces >= 4" | where_exp: "g", "g.aesthetic >= 0.45" %}
 <script type="application/json" id="iyf-backdrops">
 [{% for g in iyf_backdrops %}{"src":{{ g.src | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
 </script>

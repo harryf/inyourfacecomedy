@@ -505,6 +505,19 @@ section "Script + data health"
     [st.success?, out.strip]
   end
 end
+# GitHub Pages still builds every push with its own Jekyll 3.10, and that one
+# cannot read `and` / `or` inside a where_exp (Jekyll 4 can). One such line kept
+# the Pages build red from September to December 2026. Chain two where_exp.
+check("templates: no and/or inside where_exp (GitHub Pages builds with Jekyll 3)") do
+  dirs  = %w[_includes _layouts pages _posts _comedians]
+  files = dirs.flat_map { |d| Dir.glob(File.join(ROOT, d, "**", "*.{html,liquid,md,xml,json,txt}")) } +
+          Dir.glob(File.join(ROOT, "*.{html,md,xml,json,txt}"))
+  bad = files.filter_map do |f|
+    n = File.read(f).lines.index { |l| l =~ /where_exp:\s*"[^"]*",\s*"[^"]*\s(and|or)\s[^"]*"/ }
+    n && "#{f.sub(ROOT + "/", "")}:#{n + 1}"
+  end
+  [bad.empty?, bad.join(", ")]
+end
 check("comedians-state.json is valid JSON") do
   JSON.parse(File.read(File.join(ROOT, "script", "comedians-state.json")))
   [true, nil]
