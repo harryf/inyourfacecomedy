@@ -15,7 +15,7 @@ hosts:
 ticket_url: https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html
 event_type: series
 venue_slug: natural-history-museum-of-the-university-of-zurich
-last_modified_at: 2026-10-13T07:00:01+00:00
+last_modified_at: 2026-12-25T09:50:00+00:00
 price_chf: 10
 ---
 Random Facts Exchange is what happens when you give nerds a microphone instead of telling them to stop.

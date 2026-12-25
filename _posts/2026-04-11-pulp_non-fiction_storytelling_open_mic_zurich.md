@@ -21,7 +21,7 @@ price_chf: 0
 performers:
   - Albert Louw
   - Various local and visiting storytellers
-last_modified_at: 2026-11-08T08:00:01+00:00
+last_modified_at: 2026-12-25T09:50:00+00:00
 ---
 **Storytelling is an art from that has evolved with us over millennia. It is in our DNA to share stories. Let's keep this ancient tradition alive in the funkiest way. Join us for an unforgettable evening where laughter intertwines with the strange and the surreal, as comedian Albert Louw and his extraordinary friends share their most captivating tales!**
 
