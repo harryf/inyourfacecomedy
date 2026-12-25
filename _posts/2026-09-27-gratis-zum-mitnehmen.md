@@ -19,8 +19,6 @@ venue: "ROBIN's"
 venue_slug: robins
 event_venue_filter: robins
 default_duration_minutes: 150
-next_event_date: 2026-11-22T20:00:00+01:00
-next_event_end_date: 2026-11-22T22:00:00+01:00
 price_chf: 0
 ---
 ## Gratis Comedy Zum Mitnehmen - Free Entry Stand Up Comedy

@@ -16,8 +16,6 @@ event_type: monthly
 language: es
 event_city_filter: Zürich
 venue_slug: yaman-caf-bar
-next_event_date: 2026-12-10T20:00:00+01:00
-next_event_end_date: 2026-12-10T22:00:00+01:00
 price_chf: 13
 ---
 ![La Tarima - Comedia en Español](/assets/img/uploads/last_one.png "La Tarima - Comedia en Español")

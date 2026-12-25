@@ -367,6 +367,10 @@ shows.select { |s| s[:dir] }.each do |s|
   name = s[:dir]
   html = (read_site(File.join(name, "index.html")) rescue nil)
   ev   = html && find_event(ld_json_blocks(html))
+  # A show with no next_event_date is between dates (the refresh job gives it one
+  # again when Eventfrog has a night): its page rightly carries no Event block.
+  next if ev.nil? && s[:fm]["next_event_date"].nil?
+
   check("#{name}: emits Event JSON-LD")        { [!ev.nil?, "no Event block"] }
   next unless ev
 

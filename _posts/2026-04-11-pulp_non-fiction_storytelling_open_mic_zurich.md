@@ -17,8 +17,6 @@ event_type: monthly
 venue_slug: robins
 recurrence_time: "19:00"
 default_duration_minutes: 150
-next_event_date: 2026-12-06T19:00:00+01:00
-next_event_end_date: 2026-12-06T21:00:00+01:00
 price_chf: 0
 performers:
   - Albert Louw
