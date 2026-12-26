@@ -3,17 +3,17 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-25T09:20:02.022Z",
+ "generated_at": "2026-12-26T09:20:02.548Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-25",
- "complete_through": "2026-12-23",
+ "through": "2026-12-26",
+ "complete_through": "2026-12-24",
  "totals": {
   "clicks": 2234,
   "redirect": 2044,
   "click": 190,
-  "clicks_30d": 807,
-  "redirect_30d": 764,
+  "clicks_30d": 797,
+  "redirect_30d": 754,
   "click_30d": 43,
   "views": 260,
   "views_30d": 45,
@@ -988,11 +988,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-25",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-26",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1381,7 +1389,7 @@
   {
    "variant": "interactive",
    "clicks": 468,
-   "clicks_30d": 1,
+   "clicks_30d": 0,
    "first": "2026-11-05",
    "last": "2026-11-26"
   }
