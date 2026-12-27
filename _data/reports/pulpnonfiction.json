@@ -3,22 +3,22 @@
  "title": "Pulp Non-Fiction",
  "ticket_url": "https://eventfrog.ch/en/p/groups/pulp-non-fiction-storytelling-open-mic-zurich-7447274382609654226.html",
  "event_type": "monthly",
- "generated_at": "2026-12-26T09:20:02.548Z",
+ "generated_at": "2026-12-27T09:29:29.201Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-26",
- "complete_through": "2026-12-24",
+ "through": "2026-12-27",
+ "complete_through": "2026-12-25",
  "totals": {
-  "clicks": 107,
+  "clicks": 108,
   "redirect": 32,
-  "click": 75,
-  "clicks_30d": 28,
+  "click": 76,
+  "clicks_30d": 29,
   "redirect_30d": 2,
-  "click_30d": 26,
-  "views": 162,
-  "views_30d": 14,
-  "sessions": 159,
-  "sessions_30d": 16,
+  "click_30d": 27,
+  "views": 164,
+  "views_30d": 16,
+  "sessions": 160,
+  "sessions_30d": 17,
   "broken_links": 0,
   "untagged": 0
  },
@@ -996,11 +996,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-26",
+   "redirect": 0,
+   "click": 1,
+   "views": 2,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-27",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1012,9 +1020,9 @@
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 25,
-   "views": 33,
-   "sessions": 34
+   "clicks": 26,
+   "views": 35,
+   "sessions": 35
   },
   {
    "source": "(direct)",

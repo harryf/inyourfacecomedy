@@ -3,22 +3,22 @@
  "title": "The NERDY COMEDY Show",
  "ticket_url": "https://eventfrog.ch/de/p/gruppen/nerdy-stand-up-comedy-en-7284304661632248367.html",
  "event_type": "series",
- "generated_at": "2026-12-26T09:20:02.548Z",
+ "generated_at": "2026-12-27T09:29:29.201Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-26",
- "complete_through": "2026-12-24",
+ "through": "2026-12-27",
+ "complete_through": "2026-12-25",
  "totals": {
-  "clicks": 568,
-  "redirect": 461,
-  "click": 107,
-  "clicks_30d": 27,
-  "redirect_30d": 4,
-  "click_30d": 23,
-  "views": 184,
-  "views_30d": 29,
-  "sessions": 189,
-  "sessions_30d": 29,
+  "clicks": 574,
+  "redirect": 462,
+  "click": 112,
+  "clicks_30d": 32,
+  "redirect_30d": 5,
+  "click_30d": 27,
+  "views": 187,
+  "views_30d": 26,
+  "sessions": 193,
+  "sessions_30d": 26,
   "broken_links": 0,
   "untagged": 0
  },
@@ -996,13 +996,21 @@
    "redirect": 0,
    "click": 0,
    "views": 3,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-26",
+   "redirect": 1,
+   "click": 4,
+   "views": 3,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-27",
    "redirect": 0,
-   "click": 0,
+   "click": 1,
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
@@ -1012,23 +1020,23 @@
   {
    "source": "instagram",
    "medium": "social",
-   "clicks": 437,
+   "clicks": 438,
    "views": 2,
    "sessions": 2
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 50,
-   "views": 80,
-   "sessions": 82
+   "clicks": 51,
+   "views": 83,
+   "sessions": 85
   },
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 26,
+   "clicks": 30,
    "views": 34,
-   "sessions": 35
+   "sessions": 36
   },
   {
    "source": "meetup",
@@ -1148,9 +1156,9 @@
    "campaign": "nerdycomedyshow-20261031",
    "source": "instagram",
    "medium": "social",
-   "clicks": 420,
+   "clicks": 421,
    "first": "2026-10-15",
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "content": [
     {
      "content": "120251288382680219",
