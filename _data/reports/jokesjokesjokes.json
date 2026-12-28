@@ -3,18 +3,18 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2026-12-27T09:29:29.201Z",
+ "generated_at": "2026-12-28T09:20:02.017Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-27",
- "complete_through": "2026-12-25",
+ "through": "2026-12-28",
+ "complete_through": "2026-12-26",
  "totals": {
-  "clicks": 2234,
-  "redirect": 2044,
-  "click": 190,
-  "clicks_30d": 787,
-  "redirect_30d": 744,
-  "click_30d": 43,
+  "clicks": 2237,
+  "redirect": 2046,
+  "click": 191,
+  "clicks_30d": 759,
+  "redirect_30d": 715,
+  "click_30d": 44,
   "views": 261,
   "views_30d": 45,
   "sessions": 252,
@@ -1004,11 +1004,19 @@
    "redirect": 0,
    "click": 0,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-27",
+   "redirect": 2,
+   "click": 1,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-28",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1020,14 +1028,14 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1973,
+   "clicks": 1975,
    "views": 0,
    "sessions": 0
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 95,
+   "clicks": 96,
    "views": 82,
    "sessions": 78
   },
@@ -1170,9 +1178,9 @@
    "campaign": "jokesjokesjokes",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1505,
+   "clicks": 1507,
    "first": "2026-10-13",
-   "last": "2026-12-22",
+   "last": "2026-12-27",
    "content": [
     {
      "content": "52679097035400",
