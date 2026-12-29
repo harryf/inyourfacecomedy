@@ -3,21 +3,21 @@
  "title": "Gratis Comedy Zum Mitnehmen",
  "ticket_url": "https://eventfrog.ch/de/p/gruppen/gratis-zurich-7495107963884945951.html",
  "event_type": "series",
- "generated_at": "2026-12-28T09:20:02.017Z",
+ "generated_at": "2026-12-29T09:20:01.805Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-28",
- "complete_through": "2026-12-26",
+ "through": "2026-12-29",
+ "complete_through": "2026-12-27",
  "totals": {
-  "clicks": 77,
+  "clicks": 79,
   "redirect": 13,
-  "click": 64,
-  "clicks_30d": 3,
+  "click": 66,
+  "clicks_30d": 5,
   "redirect_30d": 0,
-  "click_30d": 3,
-  "views": 93,
-  "views_30d": 2,
-  "sessions": 90,
+  "click_30d": 5,
+  "views": 95,
+  "views_30d": 3,
+  "sessions": 91,
   "sessions_30d": 2,
   "broken_links": 0,
   "untagged": 0
@@ -1012,11 +1012,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-28",
+   "redirect": 0,
+   "click": 2,
+   "views": 2,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-29",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1061,6 +1069,13 @@
    "sessions": 0
   },
   {
+   "source": "duckduckgo",
+   "medium": "organic",
+   "clicks": 2,
+   "views": 3,
+   "sessions": 2
+  },
+  {
    "source": "perplexity",
    "medium": "(none)",
    "clicks": 2,
@@ -1098,13 +1113,6 @@
   {
    "source": "debug",
    "medium": "(none)",
-   "clicks": 0,
-   "views": 1,
-   "sessions": 1
-  },
-  {
-   "source": "duckduckgo",
-   "medium": "organic",
    "clicks": 0,
    "views": 1,
    "sessions": 1
