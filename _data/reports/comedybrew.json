@@ -3,22 +3,22 @@
  "title": "Comedy Brew",
  "ticket_url": "https://eventfrog.ch/en/p/groups/comedy-brew-english-stand-up-open-mic-every-thursday-7132091334890862636.html",
  "event_type": "series",
- "generated_at": "2026-12-29T09:20:01.805Z",
+ "generated_at": "2026-12-30T09:20:01.779Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-29",
- "complete_through": "2026-12-27",
+ "through": "2026-12-30",
+ "complete_through": "2026-12-28",
  "totals": {
-  "clicks": 9763,
-  "redirect": 9195,
+  "clicks": 9798,
+  "redirect": 9230,
   "click": 568,
-  "clicks_30d": 2671,
-  "redirect_30d": 2556,
+  "clicks_30d": 2676,
+  "redirect_30d": 2561,
   "click_30d": 115,
-  "views": 1391,
-  "views_30d": 274,
-  "sessions": 1318,
-  "sessions_30d": 263,
+  "views": 1423,
+  "views_30d": 303,
+  "sessions": 1350,
+  "sessions_30d": 292,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1020,14 +1020,22 @@
    "redirect": 42,
    "click": 7,
    "views": 8,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-29",
-   "redirect": 11,
+   "redirect": 29,
    "click": 3,
-   "views": 7,
+   "views": 8,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-30",
+   "redirect": 17,
+   "click": 0,
+   "views": 31,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -1036,7 +1044,7 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 9002,
+   "clicks": 9037,
    "views": 10,
    "sessions": 10
   },
@@ -1051,8 +1059,8 @@
    "source": "instagram",
    "medium": "social",
    "clicks": 184,
-   "views": 96,
-   "sessions": 87
+   "views": 97,
+   "sessions": 88
   },
   {
    "source": "(direct)",
@@ -1149,8 +1157,8 @@
    "source": "eventfrog",
    "medium": "referral",
    "clicks": 1,
-   "views": 54,
-   "sessions": 52
+   "views": 85,
+   "sessions": 83
   },
   {
    "source": "meetup.com",
@@ -1263,13 +1271,13 @@
    "campaign": "comedybrew",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 2026,
+   "clicks": 2034,
    "first": "2026-08-26",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "content": [
     {
      "content": "120203748201470314",
-     "clicks": 1968
+     "clicks": 1976
     }
    ]
   },
@@ -1327,13 +1335,13 @@
    "campaign": "cold",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1382,
+   "clicks": 1391,
    "first": "2026-09-13",
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "content": [
     {
      "content": "cold-C13",
-     "clicks": 764
+     "clicks": 773
     },
     {
      "content": "cold-C7",
@@ -1385,9 +1393,9 @@
    "campaign": "cold-tomorrow",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 856,
+   "clicks": 860,
    "first": "2026-10-04",
-   "last": "2026-12-23",
+   "last": "2026-12-30",
    "content": [
     {
      "content": "cold-C30",
@@ -1418,11 +1426,11 @@
      "clicks": 47
     },
     {
-     "content": "cold-C23",
-     "clicks": 6
+     "content": "cold-C36",
+     "clicks": 9
     },
     {
-     "content": "cold-C36",
+     "content": "cold-C23",
      "clicks": 6
     },
     {
@@ -1435,13 +1443,13 @@
    "campaign": "warm",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 843,
+   "clicks": 850,
    "first": "2026-09-13",
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "content": [
     {
      "content": "warm-W6",
-     "clicks": 647
+     "clicks": 654
     },
     {
      "content": "warm-W9",
@@ -1557,9 +1565,9 @@
    "campaign": "warm-tomorrow",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 414,
+   "clicks": 421,
    "first": "2026-10-04",
-   "last": "2026-12-23",
+   "last": "2026-12-30",
    "content": [
     {
      "content": "warm-W24",
@@ -1590,12 +1598,12 @@
      "clicks": 16
     },
     {
-     "content": "warm-W32",
-     "clicks": 11
+     "content": "warm-W30",
+     "clicks": 12
     },
     {
-     "content": "warm-W30",
-     "clicks": 6
+     "content": "warm-W32",
+     "clicks": 11
     },
     {
      "content": "warm-W17",

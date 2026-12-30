@@ -3,17 +3,17 @@
  "title": "Jackpot Comedy",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jackpot-comedy-7413646370706339342.html",
  "event_type": "series",
- "generated_at": "2026-12-29T09:20:01.805Z",
+ "generated_at": "2026-12-30T09:20:01.779Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-29",
- "complete_through": "2026-12-27",
+ "through": "2026-12-30",
+ "complete_through": "2026-12-28",
  "totals": {
   "clicks": 1449,
   "redirect": 1323,
   "click": 126,
-  "clicks_30d": 221,
-  "redirect_30d": 206,
+  "clicks_30d": 205,
+  "redirect_30d": 190,
   "click_30d": 15,
   "views": 300,
   "views_30d": 21,
@@ -1020,7 +1020,7 @@
    "redirect": 0,
    "click": 0,
    "views": 2,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
@@ -1028,6 +1028,14 @@
    "redirect": 0,
    "click": 0,
    "views": 5,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-30",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }

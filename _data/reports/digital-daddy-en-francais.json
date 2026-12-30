@@ -3,11 +3,11 @@
  "title": "Digital Daddy (en français)",
  "ticket_url": "https://eventfrog.ch/fr/p/humour/humour-cabaret/digital-daddy-en-francais-zuerich-7521622522732761079.html",
  "event_type": "one-off",
- "generated_at": "2026-12-29T09:20:01.805Z",
+ "generated_at": "2026-12-30T09:20:01.779Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-29",
- "complete_through": "2026-12-27",
+ "through": "2026-12-30",
+ "complete_through": "2026-12-28",
  "totals": {
   "clicks": 0,
   "redirect": 0,
@@ -1020,11 +1020,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-29",
+   "redirect": 0,
+   "click": 0,
+   "views": 0,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-30",
    "redirect": 0,
    "click": 0,
    "views": 0,
