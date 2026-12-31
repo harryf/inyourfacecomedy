@@ -16,7 +16,9 @@
 // show day, read fresh on every run), or any; the others are paused. A run that does not happen
 // leaves the last pick, never a wrong line. Budgets: meta-ads/config.yml `moments:` (envelope,
 // Cold share, split by moment, boosts), the evergreen Cold and Warm daily budgets included. The
-// old carousel is never touched.
+// old carousel is never touched. Sold out: on the show day and the two days before, Eventfrog is
+// asked for seats and tickets (read only); a full night pauses its tomorrow and tonight sets, a
+// freed seat brings them back, a failed read changes nothing (moments-lib.ts, "sold out").
 //
 //   bun script/meta-moments.ts --setup --validate   # Meta checks the planner ad sets, nothing written
 //   bun script/meta-moments.ts --setup              # create the planner ad sets (paused) and their ads
@@ -37,7 +39,8 @@ import { join } from "node:path";
 import { fail, flagBool, flagString, log, parseArgs, warn } from "./lib/email/cli";
 import { OUT_DIR, REPO_ROOT, chfToMinor, healthcheck, loadConfig, metaFromEnv, minorToChf, type MetaConfig } from "./lib/meta-api";
 import { CREATIVE_DIR, adName, creativeSpec, imageFiles, loadBank, patient, uploadImage, writeBoard, type Bank, type Concept } from "./meta-bank";
-import { AUDIENCES, PERSISTENT_PHASES, WINDOWED_PHASES, adsetKey, budgetPlan, cityEventFor, csvRows, holidaysFromApi, inSeason, isLongWeekend, runsFor, migrateState, aheadShows, nextShow, openWindow, orphanWindows, pickWhen, wetVerdict, windowAdsetName, windowBudgetChf, windowFor, windowStart, windowsFor, zurichHolidays, zurichParts, type Audience, type CityEvent, type MomentPhase, type MomentsConfig, type MomentsState, type WeatherVerdict, type WindowSet } from "./lib/moments-lib";
+import { eventfrogFromEnv } from "./lib/eventfrog-api";
+import { SOLD_OUT_CHECK_DAYS, AUDIENCES, PERSISTENT_PHASES, WINDOWED_PHASES, adsetKey, budgetPlan, cityEventFor, csvRows, holidaysFromApi, inSeason, isLongWeekend, runsFor, migrateState, aheadShows, nextShow, openWindow, orphanWindows, pickWhen, seatsFrom, soldOutCheckDue, soldOutVerdict, wetVerdict, windowStatusFor, windowAdsetName, windowBudgetChf, windowFor, windowStart, windowsFor, zurichHolidays, zurichParts, type Audience, type CityEvent, type MomentPhase, type MomentsConfig, type MomentsState, type Seats, type SoldOut, type WeatherVerdict, type WindowSet } from "./lib/moments-lib";
 
 const USAGE = `usage: bun script/meta-moments.ts [--setup [--validate]] [--dry-run [--validate]] [--at ISO] | --refresh --only IDS [--dry-run | --validate] | --ahead DATES [--dry-run [--validate]]`;
 const STATE_FILE = join(CREATIVE_DIR, "moments-state.json");   // gitignored with the rest of creative/
@@ -63,7 +66,7 @@ export function loadCityEvents(file = CITY_EVENTS_FILE): CityEvent[] {
   return rows || [];
 }
 function cityLine(show: string, city: CityEvent | null): string {
-  return city ? `City event on ${show}: ${city.name}. Moment budgets times ${city.factor}.` : `City events: none on ${show}.`;
+  return city?.sold_out ? `Sold out on ${show}: ${city.name}. The tomorrow and tonight ad sets stay paused.` : city ? `City event on ${show}: ${city.name}. Moment budgets times ${city.factor}.` : `City events: none on ${show}.`;
 }
 
 function momentsConfig(config: MetaConfig): MomentsConfig {
@@ -252,6 +255,20 @@ async function weather(show: string, mc: MomentsConfig): Promise<WeatherVerdict 
   return { ...v, run: rain.run };
 }
 
+// Seats and live tickets of the Comedy Brew on this date, from Eventfrog (read only, three calls).
+// The event is found by the group id in config (comedybrew.group_id) and its start date.
+async function eventfrogSeats(config: MetaConfig, show: string): Promise<Seats> {
+  const brew = ((config as any).comedybrew || {}) as { group_id?: string; capacity_override?: number };
+  if (!brew.group_id) throw new Error("config comedybrew.group_id is missing");
+  const ef = eventfrogFromEnv();
+  const { data } = await ef.getAll<any>("/organizer/v1/events", {});
+  const ev = data.find((e: any) => String(e.groupId || "") === String(brew.group_id) && e.beginDate && zurichParts(new Date(e.beginDate)).date === show);
+  if (!ev) throw new Error(`no event on ${show} in the Comedy Brew group`);
+  const cats = await ef.get<{ data: any[] }>(`/organizer/v1/events/${ev.id}/ticketcategories`);
+  const tx = await ef.getAll<any>(`/organizer/v1/events/${ev.id}/tickettransactions`);
+  return seatsFrom(cats.data || [], tx.data, Number(brew.capacity_override || 0));
+}
+
 // ---------- the daily run ----------
 
 interface Change { what: string; from: string; to: string }
@@ -274,13 +291,25 @@ async function run(dryRun: boolean, validate: boolean, atIso: string | undefined
   say(show ? `Next Comedy Brew: ${show}. Windows: ${windowsFor(show).map((w) => `${w.phase} ${w.from}${w.until !== w.from ? ` to ${w.until}` : ""} until ${w.endIso.slice(11, 16)}`).join("; ")}.` : "No Comedy Brew in the next six days: the planner ad sets paused, no week's ad sets to make.");
   say(`Open now: ${window ? window.phase : "none"}.`);
 
-  let longWeekend = false, wet = false, city: CityEvent | null = null;
+  let longWeekend = false, wet = false, city: CityEvent | null = null, soldOut: SoldOut = "not_checked";
   if (show) {
     const h = await holidaysAround(show);
     longWeekend = isLongWeekend(show, h.dates);
     say(`Holidays (${h.source}): the Friday after the show is ${longWeekend ? "a holiday: long weekend" : "a working day"}.`);
     city = cityEventFor(show, loadCityEvents());
     say(cityLine(show, city));
+    // Sold out on Eventfrog: the tomorrow and tonight sets of this show go off (and come back if a seat frees up).
+    if (soldOutCheckDue(z.date, show)) {
+      try {
+        const seats = await eventfrogSeats(config, show);
+        soldOut = soldOutVerdict(seats);
+        say(`Eventfrog: ${seats.tickets} of ${seats.capacity} seats sold for ${show}. ${soldOut === "yes" ? "Sold out: the tomorrow and tonight ad sets are paused." : soldOut === "no" ? "Seats left: the ads run." : "No capacity read: the ad sets keep their status."}`);
+      } catch (e: any) {
+        soldOut = "unknown";
+        warn(`sold-out check: ${e.message}; the ad sets keep their status`);
+        say(`Eventfrog: sold-out check failed (${e.message}); the tomorrow and tonight ad sets keep their status.`);
+      }
+    } else say(`Eventfrog: no sold-out check, ${show} is more than ${SOLD_OUT_CHECK_DAYS} days away.`);
     try {
       const w = await weather(show, mc);
       wet = w.wet;
@@ -377,10 +406,11 @@ async function run(dryRun: boolean, validate: boolean, atIso: string | undefined
     if (started) wantChf = Math.max(wantChf, minorToChf(cur.lifetime_budget));
     if (Number(cur.lifetime_budget) !== chfToMinor(wantChf)) body.lifetime_budget = chfToMinor(wantChf);
     if (!cur.end_time || Date.parse(cur.end_time) !== Date.parse(w.endIso)) body.end_time = w.endIso;
-    if (cur.status !== "ACTIVE") body.status = "ACTIVE";
+    const wantStatus = windowStatusFor(city, soldOut, cur.status);   // PAUSED on a sold-out night
+    if (cur.status !== wantStatus) body.status = wantStatus;
     if (!Object.keys(body).length) { changes.push({ what: `${set.name} (${when})`, from: "as wanted", to: "no change" }); continue; }
     try {
-      await write(set.adset_id, `${set.name} (${when})`, body, `${cur.status}, lifetime CHF ${minorToChf(cur.lifetime_budget)}, ends ${cur.end_time || "never"}`, `ACTIVE, lifetime CHF ${wantChf}, ends ${w.endIso}`);
+      await write(set.adset_id, `${set.name} (${when})`, body, `${cur.status}, lifetime CHF ${minorToChf(cur.lifetime_budget)}, ends ${cur.end_time || "never"}`, `${wantStatus}, lifetime CHF ${wantChf}, ends ${w.endIso}`);
     } catch (e: any) {
       // The ads are already right; a refused budget or end on a running set is worth a line, not a dead run.
       warn(`${set.name}: Meta refused ${JSON.stringify(body)}: ${e.message}`);

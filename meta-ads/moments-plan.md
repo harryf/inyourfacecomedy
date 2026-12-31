@@ -142,8 +142,7 @@ weather pick) and Thursday (tonight opens, weather checked again on the morning 
 rather than three named days, so a Mac asleep on Saturday is caught on Sunday, and the 12:30 run
 catches a sleeping 07:30 and re-reads the forecast. A run with nothing to change changes nothing.
 Each run appends to `script/meta-out/moments-<date>.md` and rebuilds the local board.
-Healthchecks: `META_MOMENTS_HEALTHCHECKS_URL`. Not built yet: the sold-out check (the sales
-tracker's guard is not on cron); until then a sold-out night still gets its tonight ads.
+Healthchecks: `META_MOMENTS_HEALTHCHECKS_URL`. The sold-out check (built 31 December 2026): On the show day and the two days before it, every run asks Eventfrog for the seats and the live tickets of that night (read only, the `comedybrew.group_id` event on that date). Every seat sold: the show's tomorrow and tonight ad sets are paused. A seat freed by a cancellation: the next run switches them back on. A failed read changes no status. A dated entry with `sold_out: true` in `meta-ads/city-events.yml` is the switch by hand and wins over seats left. The evergreen sets and other weeks are never touched. A third cron run at 15:00 (added 31 December 2026) is there for this check: a night that sells out after 15:00 keeps its tonight ads until 18:00.
 
 ## 7. Knowing whether it works
 
@@ -161,4 +160,4 @@ tracker's guard is not on cron); until then a sold-out night still gets its toni
    18 ads on Meta; the board labels each ad's ad set and reads its state from Meta.
 2. Next: the readout (`meta-insights.ts`) gains the six moment ad sets and a per-moment table.
 3. Weather backtest (read-only) before the wet boost is trusted.
-4. The sold-out check before tonight opens.
+4. Done 31 December 2026: the sold-out check (above), with a 15:00 run for nights that sell out after 12:30.

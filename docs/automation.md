@@ -137,6 +137,7 @@ job lines as installed (comments shortened here):
 40 9 * * * cd /Users/harry/Code/personal/inyourfacecomedy && /Users/harry/.rbenv/versions/3.2.4/bin/ruby script/reviews-from-google.rb >> script/gbp-reviews.log 2>&1
 # IYF: Meta moment ads (meta-ads/moments-plan.md): planner, tomorrow and tonight ad sets, weather and holidays re-read every run. No git. Twice a day so a sleeping Mac at 07:30 is caught at 12:30; a second run changes nothing unless the forecast did. Installed 2026-10-04
 30 7,12 * * * cd /Users/harry/Code/personal/inyourfacecomedy && /Users/harry/.bun/bin/bun script/meta-moments.ts >> script/meta-moments.log 2>&1
+0 15 * * * cd /Users/harry/Code/personal/inyourfacecomedy && /Users/harry/.bun/bin/bun script/meta-moments.ts >> script/meta-moments.log 2>&1
 # IYF: Grist to _comedians/, clear of the other git jobs so two pushes never race
 5 10 * * * cd /Users/harry/Code/personal/inyourfacecomedy && /Users/harry/.rbenv/versions/3.2.4/bin/ruby script/sync-comedians.rb >> script/sync-comedians.log 2>&1
 # IYF: GA reports
@@ -255,7 +256,7 @@ script whose variable is unset skips the ping silently; nothing else changes.
 | `GSC_HEALTHCHECKS_URL` | the Search Console loop, check "IYF gsc-report" (created 2026-09-18) | `gsc-report.ts`, weekly: `/start`, the page summary on success, `/fail` with the error (period 7 days, grace 1 day, so a missed Monday alerts Tuesday). A push that fails for a transient reason is retried four times, 30 seconds apart, before the run counts as failed |
 | `EVENTFROG_HEALTHCHECKS_URL` | Comedy Brew sales | `eventfrog-sales.ts`: success per run, readout lines to `/log` (recorded, no alarm), `/fail` on a guard action, a sold-out show or a rejected key |
 | `META_ADS_HEALTHCHECKS_URL` | the Meta jobs, one check to start | `meta-lineup-ad.ts`, `meta-adsets.ts`, `meta-insights.ts` |
-| `META_MOMENTS_HEALTHCHECKS_URL` | the moment scheduler, its own check (it writes to Meta twice a day) | `meta-moments.ts`; schedule `30 7,12 * * *`, grace 6 hours |
+| `META_MOMENTS_HEALTHCHECKS_URL` | the moment scheduler, its own check (it writes to Meta three times a day) | `meta-moments.ts`; schedule `30 7,12 * * *` plus `0 15 * * *`, grace 6 hours |
 | none yet | the staff calendar | `robins-calendar.ts` does not ping. Its failures are only in `script/robins-calendar.log` |
 
 The signals in use: the bare URL is success, `/start` marks the beginning of a run (so a job that

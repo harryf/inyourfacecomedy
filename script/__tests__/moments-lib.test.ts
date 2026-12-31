@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { runsFor, aheadShows, budgetPlan, cityEventFor, csvRows, easter, holidaysFromApi, inSeason, isLongWeekend, nextShow, nthWeekdayOfMonth, openWindow, pickWhen, wetVerdict, windowsFor, zurichHolidays, zurichIso, type CityEvent, type MomentsConfig } from "../lib/moments-lib";
+import { runsFor, aheadShows, budgetPlan, cityEventFor, windowStatusFor, seatsFrom, soldOutCheckDue, soldOutVerdict, csvRows, easter, holidaysFromApi, inSeason, isLongWeekend, nextShow, nthWeekdayOfMonth, openWindow, pickWhen, wetVerdict, windowsFor, zurichHolidays, zurichIso, type CityEvent, type MomentsConfig } from "../lib/moments-lib";
 
 const at = (iso: string) => new Date(iso);
 const CFG: MomentsConfig = { weekly_envelope_chf: 91, cold_share: 0.7, split: { planner: 0.2, evergreen: 0.2, tomorrow: 0.2, tonight: 0.4 }, wet_boost: 1.5, long_weekend_boost: 1.5, max_boost: 1.75, floor_chf: 1, old_set_month_chf: 130, postcode_point: "800100", station_point: "71" };
@@ -239,5 +239,42 @@ describe("which lines run for a show", () => {
     expect(runsFor({ status: "live", moment: { when: "season", season: { from: "2026-12-17", until: "2026-12-17" } } }, "2026-12-17")).toBe(true);
     expect(runsFor({ status: "live", moment: { when: "season", season } }, null)).toBe(false);
     expect(runsFor({ status: "live" }, null)).toBe(true);
+  });
+});
+
+describe("sold-out night", () => {
+  const sold: CityEvent = { name: "Sold out", factor: 1, dates: ["2026-12-31"], sold_out: true };
+  const cats = [{ id: "1", totalNumberOfTickets: 30 }, { id: "2", parentId: "1", totalNumberOfTickets: 0 }];
+  const order = (live: number, cancelled = 0) => ({ tickets: [...Array(live).fill({ categoryId: "1" }), ...Array(cancelled).fill({ categoryId: "1", cancelled: true })] });
+  test("Eventfrog is asked on the show day and the two days before", () => {
+    expect(soldOutCheckDue("2026-12-31", "2026-12-31")).toBe(true);
+    expect(soldOutCheckDue("2026-12-29", "2026-12-31")).toBe(true);
+    expect(soldOutCheckDue("2026-12-28", "2026-12-31")).toBe(false);
+    expect(soldOutCheckDue("2027-01-01", "2026-12-31")).toBe(false);
+  });
+  test("seats: one pool, cancelled tickets free their seat", () => {
+    expect(seatsFrom(cats, [order(28), order(2, 1)])).toEqual({ capacity: 30, tickets: 30 });
+    expect(seatsFrom(cats, [order(2, 3)])).toEqual({ capacity: 30, tickets: 2 });
+    expect(seatsFrom(cats, [order(5)], 4)).toEqual({ capacity: 4, tickets: 5 });
+    expect(seatsFrom([], [])).toEqual({ capacity: 0, tickets: 0 });
+  });
+  test("verdict: full is yes, one seat left is no, no capacity is unknown", () => {
+    expect(soldOutVerdict({ capacity: 30, tickets: 30 })).toBe("yes");
+    expect(soldOutVerdict({ capacity: 30, tickets: 31 })).toBe("yes");
+    expect(soldOutVerdict({ capacity: 30, tickets: 29 })).toBe("no");
+    expect(soldOutVerdict({ capacity: 0, tickets: 0 })).toBe("unknown");
+    expect(soldOutVerdict(null)).toBe("unknown");
+  });
+  test("ad set status: off when sold out, back on when a seat frees up, untouched on a failed read", () => {
+    expect(windowStatusFor(null, "yes", "ACTIVE")).toBe("PAUSED");
+    expect(windowStatusFor(null, "no", "PAUSED")).toBe("ACTIVE");
+    expect(windowStatusFor(null, "not_checked", "PAUSED")).toBe("ACTIVE");
+    expect(windowStatusFor(null, "unknown", "PAUSED")).toBe("PAUSED");
+    expect(windowStatusFor(null, "unknown", "ACTIVE")).toBe("ACTIVE");
+  });
+  test("the hand switch in city-events.yml wins over seats left", () => {
+    expect(windowStatusFor(cityEventFor("2026-12-31", [sold]), "no", "ACTIVE")).toBe("PAUSED");
+    expect(windowStatusFor(cityEventFor("2027-01-07", [sold]), "no", "ACTIVE")).toBe("ACTIVE");
+    expect(windowStatusFor({ name: "Lucy", factor: 0.25, dates: ["2026-11-19"] }, "not_checked", "ACTIVE")).toBe("ACTIVE");
   });
 });

@@ -176,7 +176,42 @@ export function isLongWeekend(show: string, holidays: string[]): boolean {
 // A rule is the nth weekday of a month (weekday 1 = Monday to 7 = Sunday; nth 1 = first, -1 =
 // last, -2 = second-to-last); explicit dates win for their year.
 export interface CityEventRule { month: number; weekday: number; nth: number }
-export interface CityEvent { name: string; factor: number; rule?: CityEventRule; dates?: string[] }
+export interface CityEvent { name: string; factor: number; rule?: CityEventRule; dates?: string[]; sold_out?: boolean }
+
+// ---------- sold out ----------
+
+// Comedy Brew has never sold out more than two days ahead (Harry, 2026-12-31), so Eventfrog is
+// asked only on the show day and the two days before it.
+export const SOLD_OUT_CHECK_DAYS = 2;
+export function soldOutCheckDue(today: string, show: string): boolean {
+  const d = daysBetween(today, show);
+  return d >= 0 && d <= SOLD_OUT_CHECK_DAYS;
+}
+export interface Seats { capacity: number; tickets: number }
+// Eventfrog's ticket categories and ticket transactions of one event. Capacity is one pool: a
+// sub-category (parentId set) draws from its parent (the rule of capacityOf in eventfrog-sales.ts).
+// A cancelled ticket frees its seat.
+export function seatsFrom(categories: any[], orders: any[], capacityOverride = 0): Seats {
+  const capacity = capacityOverride > 0 ? capacityOverride : categories.filter((c) => !c.parentId).reduce((n, c) => n + Number(c.totalNumberOfTickets || 0), 0);
+  const tickets = orders.reduce((n, o) => n + ((o.tickets || []) as any[]).filter((t) => !t.cancelled).length, 0);
+  return { capacity, tickets };
+}
+// yes: every seat is sold. no: seats are left. unknown: the read failed or gave no capacity.
+// not_checked: the show is more than SOLD_OUT_CHECK_DAYS away.
+export type SoldOut = "yes" | "no" | "unknown" | "not_checked";
+export function soldOutVerdict(seats: Seats | null): "yes" | "no" | "unknown" {
+  if (!seats || !(seats.capacity > 0)) return "unknown";
+  return seats.tickets >= seats.capacity ? "yes" : "no";
+}
+// The status a tomorrow or tonight ad set should have. Sold out, by Eventfrog or by hand
+// (sold_out: true on a dated entry in city-events.yml): off. Seats left, or too early to ask: on
+// (Meta waits for the start), so a set comes back when a cancellation frees a seat. A failed
+// read decides nothing: the set keeps the status it has.
+export function windowStatusFor(city: CityEvent | null, soldOut: SoldOut, current: string): "ACTIVE" | "PAUSED" {
+  if (city?.sold_out === true || soldOut === "yes") return "PAUSED";
+  if (soldOut === "unknown") return current === "PAUSED" ? "PAUSED" : "ACTIVE";
+  return "ACTIVE";
+}
 export function nthWeekdayOfMonth(year: number, rule: CityEventRule): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   const wd = (d: string) => { const w = new Date(`${d}T12:00:00Z`).getUTCDay(); return w === 0 ? 7 : w; };
