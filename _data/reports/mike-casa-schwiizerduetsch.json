@@ -3,11 +3,11 @@
  "title": "Mike Casa uf Schwiizerdütsch",
  "ticket_url": "https://eventfrog.ch/de/p/comedy/comedy-kabarett/30-jan-mike-casa-uf-schwiizerduetsch-tryout-robin-s-zurich-zuerich-7524856337496327654.html",
  "event_type": "one-off",
- "generated_at": "2026-12-30T09:20:01.779Z",
+ "generated_at": "2026-12-31T09:20:02.030Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2026-12-30",
- "complete_through": "2026-12-28",
+ "through": "2026-12-31",
+ "complete_through": "2026-12-29",
  "totals": {
   "clicks": 10,
   "redirect": 0,
@@ -15,10 +15,10 @@
   "clicks_30d": 5,
   "redirect_30d": 0,
   "click_30d": 5,
-  "views": 26,
-  "views_30d": 6,
-  "sessions": 29,
-  "sessions_30d": 6,
+  "views": 27,
+  "views_30d": 7,
+  "sessions": 30,
+  "sessions_30d": 7,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1028,11 +1028,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2026-12-30",
+   "redirect": 0,
+   "click": 0,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2026-12-31",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1059,8 +1067,8 @@
    "source": "chatgpt.com",
    "medium": "ai-assistant",
    "clicks": 0,
-   "views": 1,
-   "sessions": 2
+   "views": 2,
+   "sessions": 3
   },
   {
    "source": "instagram",
