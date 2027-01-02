@@ -5,7 +5,7 @@ nav_title: Calendar
 title_override: IN YOUR FACE Comedy Calendar
 subtitle: Upcoming English Stand Up Comedy Shows in Zurich
 description: "Every comedy show in Zürich from IN YOUR FACE, month by month through 2026: English comedy nights, open mics and one-off shows with dates, venues and ticket links. Comedy Veranstaltungen in Zürich auf Englisch. Updated weekly."
-last_modified_at: 2026-12-27T10:03:46+00:00
+last_modified_at: 2027-01-02T10:00:01+00:00
 permalink: /calendar/
 redirect_from:   # every removed show lands here (CLAUDE.md, Removing a show)
   # Mike Casa, English show (removed 2026-12-05)
@@ -80,20 +80,6 @@ Whether you are looking for open mics, featured shows or touring comedians, you 
 
 Auf Deutsch: alle Comedy Veranstaltungen und Auftritte von IN YOUR FACE in Zürich 2026 auf einen Blick, gespielt auf Englisch (kein Schweizerdeutsch nötig).
 
-<h2 class="iyf-month-heading">December 2026</h2>
-<p class="iyf-month-flavor">Forget the Christmas markets for one evening and let someone professionally ruin the carol that has been stuck in your head since November.</p>
-
-<div class="iyf-calendar" markdown="1">
-
-| Date | Day | Show | Info | Tickets |
-|------|-----|------|------|---------|
-| Dec 27 | Sun | [The NERDY COMEDY Show](https://inyourfacecomedy.ch/nerdycomedyshow/) | Stand-up for multiverse explainers, uninvited 🦸 | [Get Tickets](https://eventfrog.ch/de/p/comedy/comedy-kabarett/the-nerdy-comedy-show-x-mas-sidequest-en-zurich-zuerich-7501658845556549750.html) |
-| Dec 31 | Thu | [Comedy Brew](https://inyourfacecomedy.ch/comedybrew/) | Thursday nights just got a whole lot funnier 🍺 | [Get Tickets](https://eventfrog.ch/en/p/comedy/comedy-cabaret/comedy-brew-english-stand-up-fix-your-thursday-boredom-zuerich-7521657850856244379.html) |
-
-</div>
-
-{% include review-quote.liquid offset="half" %}
-
 <h2 class="iyf-month-heading">January 2027</h2>
 <p class="iyf-month-flavor">January in Zürich: the resolutions are cracking, the days are short, and a night of laughing is the one plan that makes it to February.</p>
 
@@ -117,6 +103,8 @@ Auf Deutsch: alle Comedy Veranstaltungen und Auftritte von IN YOUR FACE in Züri
 | Jan 30 | Sat | [Mike Casa uf Schwiizerdütsch](https://inyourfacecomedy.ch/mike-casa-schwiizerduetsch/) | Mike Casas Stand-up, diesmal komplett uf Schwiizerdütsch 🎤 | [Get Tickets](https://eventfrog.ch/de/p/comedy/comedy-kabarett/30-jan-mike-casa-uf-schwiizerduetsch-tryout-robin-s-zurich-zuerich-7524856337496327654.html) |
 
 </div>
+
+{% include review-quote.liquid offset="half" %}
 
 <h2 class="iyf-month-heading">February 2027</h2>
 <p class="iyf-month-flavor">Live English stand-up comedy in Zürich — February 2027.</p>
