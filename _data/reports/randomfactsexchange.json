@@ -3,22 +3,22 @@
  "title": "Random Facts Exchange",
  "ticket_url": "https://eventfrog.ch/en/p/groups/random-facts-exchange-7434337254674303477.html",
  "event_type": "series",
- "generated_at": "2027-01-01T09:20:00.967Z",
+ "generated_at": "2027-01-02T09:20:03.269Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2027-01-01",
- "complete_through": "2026-12-30",
+ "through": "2027-01-02",
+ "complete_through": "2026-12-31",
  "totals": {
-  "clicks": 100,
+  "clicks": 101,
   "redirect": 0,
-  "click": 100,
-  "clicks_30d": 12,
+  "click": 101,
+  "clicks_30d": 5,
   "redirect_30d": 0,
-  "click_30d": 12,
-  "views": 186,
-  "views_30d": 20,
-  "sessions": 178,
-  "sessions_30d": 22,
+  "click_30d": 5,
+  "views": 187,
+  "views_30d": 9,
+  "sessions": 179,
+  "sessions_30d": 8,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1044,7 +1044,7 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
@@ -1054,15 +1054,23 @@
    "views": 0,
    "provisional": true,
    "clicks_tracked": true
+  },
+  {
+   "date": "2027-01-02",
+   "redirect": 0,
+   "click": 1,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
   }
  ],
  "by_source": [
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 60,
-   "views": 100,
-   "sessions": 94
+   "clicks": 61,
+   "views": 101,
+   "sessions": 95
   },
   {
    "source": "(direct)",

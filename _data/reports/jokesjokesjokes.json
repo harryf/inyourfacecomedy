@@ -3,22 +3,22 @@
  "title": "Jokes, Jokes, Jokes",
  "ticket_url": "https://eventfrog.ch/en/p/groups/jokes-jokes-jokes-english-stand-up-comedy-show-7519756165535785039.html",
  "event_type": "series",
- "generated_at": "2027-01-01T09:20:00.967Z",
+ "generated_at": "2027-01-02T09:20:03.269Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2027-01-01",
- "complete_through": "2026-12-30",
+ "through": "2027-01-02",
+ "complete_through": "2026-12-31",
  "totals": {
   "clicks": 2237,
   "redirect": 2046,
   "click": 191,
-  "clicks_30d": 522,
-  "redirect_30d": 490,
+  "clicks_30d": 513,
+  "redirect_30d": 481,
   "click_30d": 32,
-  "views": 264,
-  "views_30d": 32,
-  "sessions": 254,
-  "sessions_30d": 30,
+  "views": 265,
+  "views_30d": 33,
+  "sessions": 255,
+  "sessions_30d": 31,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1044,11 +1044,19 @@
    "redirect": 0,
    "click": 0,
    "views": 0,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2027-01-01",
+   "redirect": 0,
+   "click": 0,
+   "views": 1,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2027-01-02",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1068,8 +1076,8 @@
    "source": "google",
    "medium": "organic",
    "clicks": 96,
-   "views": 83,
-   "sessions": 79
+   "views": 84,
+   "sessions": 80
   },
   {
    "source": "instagram",

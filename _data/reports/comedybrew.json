@@ -3,22 +3,22 @@
  "title": "Comedy Brew",
  "ticket_url": "https://eventfrog.ch/en/p/groups/comedy-brew-english-stand-up-open-mic-every-thursday-7132091334890862636.html",
  "event_type": "series",
- "generated_at": "2027-01-01T09:20:00.967Z",
+ "generated_at": "2027-01-02T09:20:03.269Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2027-01-01",
- "complete_through": "2026-12-30",
+ "through": "2027-01-02",
+ "complete_through": "2026-12-31",
  "totals": {
-  "clicks": 9908,
-  "redirect": 9325,
-  "click": 583,
-  "clicks_30d": 2578,
-  "redirect_30d": 2459,
-  "click_30d": 119,
-  "views": 1438,
-  "views_30d": 297,
-  "sessions": 1364,
-  "sessions_30d": 294,
+  "clicks": 9975,
+  "redirect": 9388,
+  "click": 587,
+  "clicks_30d": 2456,
+  "redirect_30d": 2338,
+  "click_30d": 118,
+  "views": 1443,
+  "views_30d": 293,
+  "sessions": 1368,
+  "sessions_30d": 289,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1044,14 +1044,22 @@
    "redirect": 0,
    "click": 8,
    "views": 7,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2027-01-01",
-   "redirect": 0,
-   "click": 1,
-   "views": 1,
+   "redirect": 57,
+   "click": 5,
+   "views": 6,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2027-01-02",
+   "redirect": 6,
+   "click": 0,
+   "views": 0,
    "provisional": true,
    "clicks_tracked": true
   }
@@ -1060,16 +1068,16 @@
   {
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 9125,
+   "clicks": 9188,
    "views": 10,
    "sessions": 10
   },
   {
    "source": "google",
    "medium": "organic",
-   "clicks": 293,
-   "views": 524,
-   "sessions": 500
+   "clicks": 295,
+   "views": 526,
+   "sessions": 502
   },
   {
    "source": "instagram",
@@ -1081,9 +1089,9 @@
   {
    "source": "(direct)",
    "medium": "(none)",
-   "clicks": 132,
-   "views": 408,
-   "sessions": 381
+   "clicks": 133,
+   "views": 410,
+   "sessions": 382
   },
   {
    "source": "meetup",
@@ -1102,9 +1110,9 @@
   {
    "source": "chatgpt.com",
    "medium": "ai-assistant",
-   "clicks": 26,
-   "views": 25,
-   "sessions": 18
+   "clicks": 27,
+   "views": 26,
+   "sessions": 19
   },
   {
    "source": "IN YOUR FACE Comedy",
@@ -1287,13 +1295,13 @@
    "campaign": "comedybrew",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 2037,
+   "clicks": 2060,
    "first": "2026-08-26",
-   "last": "2026-12-30",
+   "last": "2027-01-02",
    "content": [
     {
      "content": "120203748201470314",
-     "clicks": 1979
+     "clicks": 2002
     }
    ]
   },
@@ -1351,13 +1359,13 @@
    "campaign": "cold",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 1396,
+   "clicks": 1424,
    "first": "2026-09-13",
-   "last": "2026-12-30",
+   "last": "2027-01-02",
    "content": [
     {
      "content": "cold-C13",
-     "clicks": 778
+     "clicks": 806
     },
     {
      "content": "cold-C7",
@@ -1459,13 +1467,13 @@
    "campaign": "warm",
    "source": "meta",
    "medium": "paid_social",
-   "clicks": 850,
+   "clicks": 862,
    "first": "2026-09-13",
-   "last": "2026-12-30",
+   "last": "2027-01-02",
    "content": [
     {
      "content": "warm-W6",
-     "clicks": 654
+     "clicks": 666
     },
     {
      "content": "warm-W9",

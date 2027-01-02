@@ -3,22 +3,22 @@
  "title": "PROMESSI SPASSI",
  "ticket_url": "https://eventfrog.ch/en/p/groups/promessi-spassi-stand-up-comedy-italiana-a-zurigo-7478864081056758243.html",
  "event_type": "monthly",
- "generated_at": "2027-01-01T09:20:00.967Z",
+ "generated_at": "2027-01-02T09:20:03.269Z",
  "since": "2026-08-26",
  "pages_since": "2026-08-26",
- "through": "2027-01-01",
- "complete_through": "2026-12-30",
+ "through": "2027-01-02",
+ "complete_through": "2026-12-31",
  "totals": {
   "clicks": 6733,
   "redirect": 6658,
   "click": 75,
-  "clicks_30d": 1680,
-  "redirect_30d": 1659,
+  "clicks_30d": 1651,
+  "redirect_30d": 1630,
   "click_30d": 21,
-  "views": 190,
-  "views_30d": 63,
-  "sessions": 180,
-  "sessions_30d": 59,
+  "views": 192,
+  "views_30d": 65,
+  "sessions": 182,
+  "sessions_30d": 61,
   "broken_links": 0,
   "untagged": 0
  },
@@ -1044,11 +1044,19 @@
    "redirect": 0,
    "click": 0,
    "views": 1,
-   "provisional": true,
+   "provisional": false,
    "clicks_tracked": true
   },
   {
    "date": "2027-01-01",
+   "redirect": 0,
+   "click": 0,
+   "views": 2,
+   "provisional": true,
+   "clicks_tracked": true
+  },
+  {
+   "date": "2027-01-02",
    "redirect": 0,
    "click": 0,
    "views": 0,
@@ -1082,15 +1090,15 @@
    "source": "google",
    "medium": "organic",
    "clicks": 24,
-   "views": 72,
-   "sessions": 69
+   "views": 73,
+   "sessions": 70
   },
   {
    "source": "(direct)",
    "medium": "(none)",
    "clicks": 24,
-   "views": 69,
-   "sessions": 60
+   "views": 70,
+   "sessions": 61
   },
   {
    "source": "dolcevita",
